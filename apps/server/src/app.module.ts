@@ -9,6 +9,7 @@ import { AppResolver } from "./app.resolver.js";
 import { PrismaModule } from "./database/prisma.module.js";
 import { AuthModule } from "./features/auth/auth.module.js";
 import { ClassesModule } from "./features/classes/classes.module.js";
+import { StudentsModule } from "./features/students/students.module.js";
 import { UsersModule } from "./features/users/users.module.js";
 
 @Module({
@@ -23,6 +24,7 @@ import { UsersModule } from "./features/users/users.module.js";
     AuthModule,
     UsersModule,
     ClassesModule,
+    StudentsModule,
   ],
   controllers: [AppController],
   providers: [AppResolver],
