@@ -72,6 +72,13 @@ Available GraphQL operations include:
 - `mySessions`, `revokeSession`, `revokeSessions`
 - Admin-only `users`, `user`, `updateUser`, `deleteUser`, `updateUserRole`
 
+### Students
+
+Teachers can manage their own student records with `students`, `student`,
+`createStudent`, `updateStudent`, and `deleteStudent`. Student lists support
+name search and pagination. Phone fields accept an optional leading `+` and
+7 to 15 digits.
+
 Schema details are generated in `apps/server/schema.gql` at startup.
 
 ## Commands

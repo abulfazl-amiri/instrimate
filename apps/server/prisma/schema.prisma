@@ -28,6 +28,7 @@ model User {
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
   classes         Class[]
+  students        Student[]
 }
 
 enum ClassStatus {
@@ -44,6 +45,20 @@ model Class {
   status      ClassStatus @default(ACTIVE)
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
+
+  @@index([teacherId])
+}
+
+model Student {
+  id            String   @id @default(uuid()) @db.Uuid
+  teacherId     String   @db.Uuid
+  teacher       User     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  name          String   @db.VarChar(100)
+  phone         String?  @db.VarChar(32)
+  guardianName  String?  @db.VarChar(100)
+  guardianPhone String? @db.VarChar(32)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   @@index([teacherId])
 }

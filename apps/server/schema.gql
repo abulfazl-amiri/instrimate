@@ -51,6 +51,13 @@ input CreateClassInput {
   name: String!
 }
 
+input CreateStudentInput {
+  guardianName: String
+  guardianPhone: String
+  name: String!
+  phone: String
+}
+
 """
 A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
 """
@@ -73,13 +80,16 @@ type LogoutSessionsResult {
 type Mutation {
   changeMyPassword(input: ChangePasswordInput!): Boolean!
   createClass(input: CreateClassInput!): Class!
+  createStudent(input: CreateStudentInput!): Student!
   deleteClass(id: ID!): Boolean!
   deleteMe: Boolean!
+  deleteStudent(id: ID!): Boolean!
   deleteUser(id: ID!): Boolean!
   revokeSession(sessionId: ID!): LogoutSessionsResult!
   revokeSessions(includeCurrentSession: Boolean! = false): LogoutSessionsResult!
   updateClass(id: ID!, input: UpdateClassInput!): Class!
   updateMe(input: UpdateMeInput!): User!
+  updateStudent(id: ID!, input: UpdateStudentInput!): Student!
   updateUser(id: ID!, input: UpdateUserInput!): User!
   updateUserRole(id: ID!, input: UpdateRoleInput!): User!
 }
@@ -90,8 +100,39 @@ type Query {
   health: String!
   me: User!
   mySessions: [DeviceSession!]!
+  student(id: ID!): Student!
+  students(filter: StudentFilterInput): StudentsResult!
   user(id: ID!): User!
   users(filter: UserFilterInput): UsersResult!
+}
+
+type Student {
+  createdAt: DateTime!
+  guardianName: String
+  guardianPhone: String
+  id: ID!
+  name: String!
+  phone: String
+  teacherId: ID!
+  updatedAt: DateTime!
+}
+
+input StudentFilterInput {
+  limit: Int
+  page: Int
+  search: String
+  sort: String
+}
+
+type StudentsResult {
+  data: [Student!]!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  limit: Int!
+  page: Int!
+  results: Int!
+  totalCount: Int!
+  totalPages: Int!
 }
 
 input UpdateClassInput {
@@ -106,6 +147,13 @@ input UpdateMeInput {
 
 input UpdateRoleInput {
   role: UserRole!
+}
+
+input UpdateStudentInput {
+  guardianName: String
+  guardianPhone: String
+  name: String
+  phone: String
 }
 
 input UpdateUserInput {
