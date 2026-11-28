@@ -13,6 +13,44 @@ input ChangePasswordInput {
   oldPassword: String!
 }
 
+type Class {
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  name: String!
+  status: ClassStatus!
+  teacherId: ID!
+  updatedAt: DateTime!
+}
+
+input ClassFilterInput {
+  limit: Int
+  page: Int
+  sort: String
+  status: ClassStatus
+}
+
+enum ClassStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+type ClassesResult {
+  data: [Class!]!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  limit: Int!
+  page: Int!
+  results: Int!
+  totalCount: Int!
+  totalPages: Int!
+}
+
+input CreateClassInput {
+  description: String
+  name: String!
+}
+
 """
 A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
 """
@@ -34,21 +72,32 @@ type LogoutSessionsResult {
 
 type Mutation {
   changeMyPassword(input: ChangePasswordInput!): Boolean!
+  createClass(input: CreateClassInput!): Class!
+  deleteClass(id: ID!): Boolean!
   deleteMe: Boolean!
   deleteUser(id: ID!): Boolean!
   revokeSession(sessionId: ID!): LogoutSessionsResult!
   revokeSessions(includeCurrentSession: Boolean! = false): LogoutSessionsResult!
+  updateClass(id: ID!, input: UpdateClassInput!): Class!
   updateMe(input: UpdateMeInput!): User!
   updateUser(id: ID!, input: UpdateUserInput!): User!
   updateUserRole(id: ID!, input: UpdateRoleInput!): User!
 }
 
 type Query {
+  class(id: ID!): Class!
+  classes(filter: ClassFilterInput): ClassesResult!
   health: String!
   me: User!
   mySessions: [DeviceSession!]!
   user(id: ID!): User!
   users(filter: UserFilterInput): UsersResult!
+}
+
+input UpdateClassInput {
+  description: String
+  name: String
+  status: ClassStatus
 }
 
 input UpdateMeInput {
