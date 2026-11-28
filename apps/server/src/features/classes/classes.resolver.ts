@@ -3,7 +3,7 @@ import { Args, ID, Mutation, Query, Resolver } from "@nestjs/graphql";
 
 import { ZodValidationPipe } from "../../common/pipes/zod-validation.pipe.js";
 import type { AuthUser } from "../../common/security/auth-user.type.js";
-import { AccessTokenGuard } from "../../common/security/auth.guards.js";
+import { AccessTokenGuard, TeacherGuard } from "../../common/security/auth.guards.js";
 import { CurrentUser } from "../../common/security/current-user.decorator.js";
 import {
   Class,
@@ -21,7 +21,7 @@ import {
 import { ClassesService } from "./classes.service.js";
 
 @Resolver(() => Class)
-@UseGuards(AccessTokenGuard)
+@UseGuards(AccessTokenGuard, TeacherGuard)
 export class ClassesResolver {
   constructor(private readonly classesService: ClassesService) {}
 

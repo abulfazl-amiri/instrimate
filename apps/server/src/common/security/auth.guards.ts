@@ -117,6 +117,18 @@ export class AdminGuard implements CanActivate {
 }
 
 @Injectable()
+export class TeacherGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    const request = getAuthenticatedRequest(context);
+    if (request.user?.role !== "TEACHER") {
+      throw new AppError("You do not have permission", 403);
+    }
+
+    return true;
+  }
+}
+
+@Injectable()
 export class SudoTokenGuard implements CanActivate {
   constructor(private readonly redis: RedisService) {}
 
