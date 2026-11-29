@@ -1,4 +1,11 @@
-import { Field, GraphQLISODateTime, ID, InputType, Int, ObjectType } from "@nestjs/graphql";
+import {
+  Field,
+  GraphQLISODateTime,
+  ID,
+  InputType,
+  Int,
+  ObjectType,
+} from "@nestjs/graphql";
 
 @ObjectType()
 export class Student {
