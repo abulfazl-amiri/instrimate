@@ -45,11 +45,8 @@ export class ClassSession {
 
 @ObjectType()
 export class ClassSessionsResult {
-  @Field(() => Int)
-  results!: number;
-
   @Field(() => [ClassSession])
-  data!: ClassSession[];
+  items!: ClassSession[];
 
   @Field(() => Int)
   totalCount!: number;
@@ -59,15 +56,6 @@ export class ClassSessionsResult {
 
   @Field(() => Int)
   limit!: number;
-
-  @Field(() => Int)
-  totalPages!: number;
-
-  @Field()
-  hasNextPage!: boolean;
-
-  @Field()
-  hasPreviousPage!: boolean;
 }
 
 @InputType()

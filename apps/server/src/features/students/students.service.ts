@@ -12,14 +12,10 @@ import type {
 } from "./student.schema.js";
 
 type PaginatedStudents = {
-  results: number;
-  data: Student[];
+  items: Student[];
   totalCount: number;
   page: number;
   limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
 };
 type StudentSortField = "id" | "name" | "createdAt" | "updatedAt";
 
@@ -59,17 +55,11 @@ export class StudentsService {
       }),
       this.prisma.student.count({ where }),
     ]);
-    const totalPages = Math.ceil(totalCount / limit);
-
     return {
-      results: students.length,
-      data: students,
+      items: students,
       totalCount,
       page,
       limit,
-      totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
     };
   }
 

@@ -12,14 +12,10 @@ import type {
 } from "./class-session.schema.js";
 
 type PaginatedClassSessions = {
-  results: number;
-  data: ClassSession[];
+  items: ClassSession[];
   totalCount: number;
   page: number;
   limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
 };
 
 const CLASS_NOT_FOUND = "Class not found";
@@ -72,17 +68,11 @@ export class ClassSessionsService {
       }),
       this.prisma.classSession.count({ where }),
     ]);
-    const totalPages = Math.ceil(totalCount / limit);
-
     return {
-      results: sessions.length,
-      data: sessions,
+      items: sessions,
       totalCount,
       page,
       limit,
-      totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
     };
   }
 

@@ -57,14 +57,10 @@ enum ClassSessionStatus {
 }
 
 type ClassSessionsResult {
-  data: [ClassSession!]!
-  hasNextPage: Boolean!
-  hasPreviousPage: Boolean!
+  items: [ClassSession!]!
   limit: Int!
   page: Int!
-  results: Int!
   totalCount: Int!
-  totalPages: Int!
 }
 
 enum ClassStatus {
@@ -73,14 +69,10 @@ enum ClassStatus {
 }
 
 type ClassesResult {
-  data: [Class!]!
-  hasNextPage: Boolean!
-  hasPreviousPage: Boolean!
+  items: [Class!]!
   limit: Int!
   page: Int!
-  results: Int!
   totalCount: Int!
-  totalPages: Int!
 }
 
 input CreateClassInput {
@@ -178,14 +170,10 @@ input StudentFilterInput {
 }
 
 type StudentsResult {
-  data: [Student!]!
-  hasNextPage: Boolean!
-  hasPreviousPage: Boolean!
+  items: [Student!]!
   limit: Int!
   page: Int!
-  results: Int!
   totalCount: Int!
-  totalPages: Int!
 }
 
 input UpdateClassInput {
@@ -247,12 +235,8 @@ enum UserRole {
 }
 
 type UsersResult {
-  data: [User!]!
-  hasNextPage: Boolean!
-  hasPreviousPage: Boolean!
+  items: [User!]!
   limit: Int!
   page: Int!
-  results: Int!
   totalCount: Int!
-  totalPages: Int!
 }

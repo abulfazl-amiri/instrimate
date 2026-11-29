@@ -42,8 +42,7 @@ const CREATE_CLASS = /* GraphQL */ `
 const CLASSES = /* GraphQL */ `
   query ($filter: ClassFilterInput) {
     classes(filter: $filter) {
-      results
-      data {
+      items {
         id
         name
         description
@@ -52,9 +51,6 @@ const CLASSES = /* GraphQL */ `
       totalCount
       page
       limit
-      totalPages
-      hasNextPage
-      hasPreviousPage
     }
   }
 `;
@@ -84,13 +80,10 @@ describe("classes", () => {
     const firstPage = expectGqlOk(
       await gql<{
         classes: {
-          results: number;
-          data: GqlClass[];
+          items: GqlClass[];
           totalCount: number;
           page: number;
           limit: number;
-          totalPages: number;
-          hasNextPage: boolean;
         };
       }>(t, CLASSES, {
         token: teacher.accessToken,
@@ -98,13 +91,11 @@ describe("classes", () => {
       }),
     ).classes;
     expect(firstPage).toMatchObject({
-      results: 1,
       totalCount: 2,
       page: 1,
       limit: 1,
-      totalPages: 2,
-      hasNextPage: true,
     });
+    expect(firstPage.items).toHaveLength(1);
 
     const update = await gql<{ updateClass: GqlClass }>(
       t,
@@ -129,13 +120,13 @@ describe("classes", () => {
     });
 
     const archived = expectGqlOk(
-      await gql<{ classes: { data: GqlClass[]; totalCount: number } }>(t, CLASSES, {
+      await gql<{ classes: { items: GqlClass[]; totalCount: number } }>(t, CLASSES, {
         token: teacher.accessToken,
         variables: { filter: { status: "ARCHIVED" } },
       }),
     ).classes;
     expect(archived.totalCount).toBe(1);
-    expect(archived.data[0]?.id).toBe(first.id);
+    expect(archived.items[0]?.id).toBe(first.id);
 
     const viewed = expectGqlOk(
       await gql<{ class: GqlClass }>(t, `query ($id: ID!) {

@@ -36,11 +36,8 @@ export class Student {
 
 @ObjectType()
 export class StudentsResult {
-  @Field(() => Int)
-  results!: number;
-
   @Field(() => [Student])
-  data!: Student[];
+  items!: Student[];
 
   @Field(() => Int)
   totalCount!: number;
@@ -50,15 +47,6 @@ export class StudentsResult {
 
   @Field(() => Int)
   limit!: number;
-
-  @Field(() => Int)
-  totalPages!: number;
-
-  @Field()
-  hasNextPage!: boolean;
-
-  @Field()
-  hasPreviousPage!: boolean;
 }
 
 @InputType()

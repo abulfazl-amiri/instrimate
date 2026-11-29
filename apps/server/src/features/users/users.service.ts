@@ -17,14 +17,10 @@ type UserListQuery = {
   sort?: string;
 };
 type PaginatedUsers = {
-  results: number;
-  data: PublicUser[];
+  items: PublicUser[];
   totalCount: number;
   page: number;
   limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
 };
 type PublicUser = Omit<User, "passwordHash">;
 type UserSortField = "id" | "name" | "email" | "role" | "createdAt" | "updatedAt";
@@ -121,17 +117,11 @@ export class UsersService {
       }),
       this.prisma.user.count({ where }),
     ]);
-    const totalPages = Math.ceil(totalCount / limit);
-
     return {
-      results: users.length,
-      data: users.map((user) => this.toPublicUser(user)),
+      items: users.map((user) => this.toPublicUser(user)),
       totalCount,
       page,
       limit,
-      totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
     };
   }
 

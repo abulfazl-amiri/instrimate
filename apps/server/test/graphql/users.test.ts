@@ -168,18 +168,14 @@ describe("admin operations", () => {
   const USERS = /* GraphQL */ `
     query ($filter: UserFilterInput) {
       users(filter: $filter) {
-        results
-        totalCount
-        page
-        limit
-        totalPages
-        hasNextPage
-        hasPreviousPage
-        data {
+        items {
           id
           email
           role
         }
+        totalCount
+        page
+        limit
       }
     }
   `;
@@ -233,22 +229,19 @@ describe("admin operations", () => {
     for (let index = 0; index < 3; index += 1) await createVerifiedUser(t);
 
     const page = expectGqlOk(
-      await gql<{ users: Record<string, unknown> & { data: GqlUser[] } }>(t, USERS, {
+      await gql<{ users: Record<string, unknown> & { items: GqlUser[] } }>(t, USERS, {
         token: admin.accessToken,
         variables: { filter: { role: "TEACHER", limit: 2, page: 1 } },
       }),
     );
 
     expect(page.users).toMatchObject({
-      results: 2,
       totalCount: 3,
       page: 1,
       limit: 2,
-      totalPages: 2,
-      hasNextPage: true,
-      hasPreviousPage: false,
     });
-    expect(page.users.data.every((user) => user.role === "TEACHER")).toBe(true);
+    expect(page.users.items).toHaveLength(2);
+    expect(page.users.items.every((user) => user.role === "TEACHER")).toBe(true);
   });
 
   it("look up a user by id", async () => {

@@ -31,14 +31,10 @@ type GqlClassSession = {
 };
 
 type GqlClassSessionsResult = {
-  results: number;
-  data: GqlClassSession[];
+  items: GqlClassSession[];
   totalCount: number;
   page: number;
   limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
 };
 
 const CREATE_SESSION = /* GraphQL */ `
@@ -57,14 +53,10 @@ const CREATE_SESSION = /* GraphQL */ `
 const SESSION_LIST = /* GraphQL */ `
   query ($classId: ID!, $filter: ClassSessionFilterInput) {
     classSessions(classId: $classId, filter: $filter) {
-      results
-      data { id classId startsAt endsAt topic status }
+      items { id classId startsAt endsAt topic status }
       totalCount
       page
       limit
-      totalPages
-      hasNextPage
-      hasPreviousPage
     }
   }
 `;
@@ -122,7 +114,7 @@ describe("class sessions", () => {
       }),
     ).classSessions;
     expect(ranged.totalCount).toBe(1);
-    expect(ranged.data[0].id).toBe(first.id);
+    expect(ranged.items[0].id).toBe(first.id);
 
     const updated = expectGqlOk(
       await gql<{ updateClassSession: GqlClassSession }>(
