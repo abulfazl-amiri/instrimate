@@ -31,6 +31,42 @@ input ClassFilterInput {
   status: ClassStatus
 }
 
+type ClassSession {
+  classId: ID!
+  createdAt: DateTime!
+  endsAt: DateTime
+  id: ID!
+  startsAt: DateTime!
+  status: ClassSessionStatus!
+  topic: String
+  updatedAt: DateTime!
+}
+
+input ClassSessionFilterInput {
+  from: DateTime
+  limit: Int
+  page: Int
+  sort: String
+  to: DateTime
+}
+
+enum ClassSessionStatus {
+  CANCELLED
+  HELD
+  SCHEDULED
+}
+
+type ClassSessionsResult {
+  data: [ClassSession!]!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  limit: Int!
+  page: Int!
+  results: Int!
+  totalCount: Int!
+  totalPages: Int!
+}
+
 enum ClassStatus {
   ACTIVE
   ARCHIVED
@@ -50,6 +86,14 @@ type ClassesResult {
 input CreateClassInput {
   description: String
   name: String!
+}
+
+input CreateClassSessionInput {
+  classId: ID!
+  endsAt: DateTime
+  startsAt: DateTime!
+  status: ClassSessionStatus
+  topic: String
 }
 
 input CreateStudentInput {
@@ -81,8 +125,10 @@ type LogoutSessionsResult {
 type Mutation {
   changeMyPassword(input: ChangePasswordInput!): Boolean!
   createClass(input: CreateClassInput!): Class!
+  createClassSession(input: CreateClassSessionInput!): ClassSession!
   createStudent(input: CreateStudentInput!): Student!
   deleteClass(id: ID!): Boolean!
+  deleteClassSession(id: ID!): Boolean!
   deleteMe: Boolean!
   deleteStudent(id: ID!): Boolean!
   deleteUser(id: ID!): Boolean!
@@ -91,6 +137,7 @@ type Mutation {
   revokeSessions(includeCurrentSession: Boolean! = false): LogoutSessionsResult!
   unenrollStudent(classId: ID!, studentId: ID!): Boolean!
   updateClass(id: ID!, input: UpdateClassInput!): Class!
+  updateClassSession(id: ID!, input: UpdateClassSessionInput!): ClassSession!
   updateMe(input: UpdateMeInput!): User!
   updateStudent(id: ID!, input: UpdateStudentInput!): Student!
   updateUser(id: ID!, input: UpdateUserInput!): User!
@@ -99,6 +146,8 @@ type Mutation {
 
 type Query {
   class(id: ID!): Class!
+  classSession(id: ID!): ClassSession!
+  classSessions(classId: ID!, filter: ClassSessionFilterInput): ClassSessionsResult!
   classes(filter: ClassFilterInput): ClassesResult!
   health: String!
   me: User!
@@ -143,6 +192,13 @@ input UpdateClassInput {
   description: String
   name: String
   status: ClassStatus
+}
+
+input UpdateClassSessionInput {
+  endsAt: DateTime
+  startsAt: DateTime
+  status: ClassSessionStatus
+  topic: String
 }
 
 input UpdateMeInput {

@@ -46,8 +46,29 @@ model Class {
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
   enrollments Enrollment[]
+  sessions    ClassSession[]
 
   @@index([teacherId])
+}
+
+enum ClassSessionStatus {
+  SCHEDULED
+  HELD
+  CANCELLED
+}
+
+model ClassSession {
+  id        String             @id @default(uuid()) @db.Uuid
+  classId   String             @db.Uuid
+  class     Class              @relation(fields: [classId], references: [id], onDelete: Cascade)
+  startsAt  DateTime
+  endsAt    DateTime?
+  topic     String?            @db.VarChar(200)
+  status    ClassSessionStatus @default(SCHEDULED)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([classId])
 }
 
 model Student {
