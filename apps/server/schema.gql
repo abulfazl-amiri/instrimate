@@ -19,6 +19,7 @@ type Class {
   id: ID!
   name: String!
   status: ClassStatus!
+  students: [Student!]!
   teacherId: ID!
   updatedAt: DateTime!
 }
@@ -85,8 +86,10 @@ type Mutation {
   deleteMe: Boolean!
   deleteStudent(id: ID!): Boolean!
   deleteUser(id: ID!): Boolean!
+  enrollStudent(classId: ID!, studentId: ID!): Boolean!
   revokeSession(sessionId: ID!): LogoutSessionsResult!
   revokeSessions(includeCurrentSession: Boolean! = false): LogoutSessionsResult!
+  unenrollStudent(classId: ID!, studentId: ID!): Boolean!
   updateClass(id: ID!, input: UpdateClassInput!): Class!
   updateMe(input: UpdateMeInput!): User!
   updateStudent(id: ID!, input: UpdateStudentInput!): Student!
@@ -107,6 +110,7 @@ type Query {
 }
 
 type Student {
+  classes: [Class!]!
   createdAt: DateTime!
   guardianName: String
   guardianPhone: String

@@ -45,6 +45,7 @@ model Class {
   status      ClassStatus @default(ACTIVE)
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
+  enrollments Enrollment[]
 
   @@index([teacherId])
 }
@@ -59,6 +60,20 @@ model Student {
   guardianPhone String? @db.VarChar(32)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+  enrollments   Enrollment[]
 
   @@index([teacherId])
+}
+
+model Enrollment {
+  id        String   @id @default(uuid()) @db.Uuid
+  classId   String   @db.Uuid
+  class     Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  studentId String   @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([classId, studentId])
+  @@index([classId])
+  @@index([studentId])
 }

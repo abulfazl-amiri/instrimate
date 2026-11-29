@@ -1,5 +1,5 @@
 import { UseGuards } from "@nestjs/common";
-import { Args, ID, Mutation, Query, Resolver } from "@nestjs/graphql";
+import { Args, ID, Mutation, Parent, Query, ResolveField, Resolver } from "@nestjs/graphql";
 
 import { ZodValidationPipe } from "../../common/pipes/zod-validation.pipe.js";
 import type { AuthUser } from "../../common/security/auth-user.type.js";
@@ -19,11 +19,21 @@ import {
   updateClassSchema,
 } from "./class.schema.js";
 import { ClassesService } from "./classes.service.js";
+import { EnrollmentsService } from "../enrollments/enrollments.service.js";
+import { Student } from "../students/student.graphql.js";
 
 @Resolver(() => Class)
 @UseGuards(AccessTokenGuard, TeacherGuard)
 export class ClassesResolver {
-  constructor(private readonly classesService: ClassesService) {}
+  constructor(
+    private readonly classesService: ClassesService,
+    private readonly enrollmentsService: EnrollmentsService,
+  ) {}
+
+  @ResolveField(() => [Student])
+  students(@CurrentUser() user: AuthUser, @Parent() classRecord: Class) {
+    return this.enrollmentsService.getStudents(user.id, classRecord.id);
+  }
 
   @Query(() => ClassesResult)
   classes(
