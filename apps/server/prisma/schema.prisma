@@ -67,6 +67,7 @@ model ClassSession {
   status    ClassSessionStatus @default(SCHEDULED)
   createdAt DateTime           @default(now())
   updatedAt DateTime           @updatedAt
+  attendance Attendance[]
 
   @@index([classId])
 }
@@ -82,6 +83,7 @@ model Student {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   enrollments   Enrollment[]
+  attendance    Attendance[]
 
   @@index([teacherId])
 }
@@ -96,5 +98,27 @@ model Enrollment {
 
   @@unique([classId, studentId])
   @@index([classId])
+  @@index([studentId])
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+model Attendance {
+  id             String           @id @default(uuid()) @db.Uuid
+  classSessionId String           @db.Uuid
+  classSession   ClassSession     @relation(fields: [classSessionId], references: [id], onDelete: Cascade)
+  studentId      String           @db.Uuid
+  student        Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status         AttendanceStatus
+  note           String?          @db.VarChar(200)
+  markedAt       DateTime         @default(now())
+
+  @@unique([classSessionId, studentId])
+  @@index([classSessionId])
   @@index([studentId])
 }

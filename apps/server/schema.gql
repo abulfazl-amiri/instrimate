@@ -8,6 +8,27 @@ enum AccountStatus {
   SUSPENDED
 }
 
+type AttendanceRecord {
+  markedAt: DateTime
+  note: String
+  status: AttendanceStatus
+  studentId: ID!
+  studentName: String!
+}
+
+input AttendanceRecordInput {
+  note: String
+  status: AttendanceStatus!
+  studentId: ID!
+}
+
+enum AttendanceStatus {
+  ABSENT
+  EXCUSED
+  LATE
+  PRESENT
+}
+
 input ChangePasswordInput {
   newPassword: String!
   oldPassword: String!
@@ -125,6 +146,7 @@ type Mutation {
   deleteStudent(id: ID!): Boolean!
   deleteUser(id: ID!): Boolean!
   enrollStudent(classId: ID!, studentId: ID!): Boolean!
+  markAttendance(classSessionId: ID!, records: [AttendanceRecordInput!]!): Boolean!
   revokeSession(sessionId: ID!): LogoutSessionsResult!
   revokeSessions(includeCurrentSession: Boolean! = false): LogoutSessionsResult!
   unenrollStudent(classId: ID!, studentId: ID!): Boolean!
@@ -137,6 +159,7 @@ type Mutation {
 }
 
 type Query {
+  attendance(classSessionId: ID!): [AttendanceRecord!]!
   class(id: ID!): Class!
   classSession(id: ID!): ClassSession!
   classSessions(classId: ID!, filter: ClassSessionFilterInput): ClassSessionsResult!
