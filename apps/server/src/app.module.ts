@@ -8,6 +8,7 @@ import { AppController } from "./app.controller.js";
 import { AppResolver } from "./app.resolver.js";
 import { PrismaModule } from "./database/prisma.module.js";
 import { AuthModule } from "./features/auth/auth.module.js";
+import { AttendanceModule } from "./features/attendance/attendance.module.js";
 import { ClassesModule } from "./features/classes/classes.module.js";
 import { ClassSessionsModule } from "./features/class-sessions/class-sessions.module.js";
 import { EnrollmentsModule } from "./features/enrollments/enrollments.module.js";
@@ -24,6 +25,7 @@ import { UsersModule } from "./features/users/users.module.js";
     }),
     PrismaModule,
     AuthModule,
+    AttendanceModule,
     UsersModule,
     ClassesModule,
     ClassSessionsModule,
