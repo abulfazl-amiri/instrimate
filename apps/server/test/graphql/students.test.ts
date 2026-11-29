@@ -45,8 +45,7 @@ const CREATE_STUDENT = /* GraphQL */ `
 const STUDENTS = /* GraphQL */ `
   query ($filter: StudentFilterInput) {
     students(filter: $filter) {
-      results
-      data {
+      items {
         id
         teacherId
         name
@@ -57,9 +56,6 @@ const STUDENTS = /* GraphQL */ `
       totalCount
       page
       limit
-      totalPages
-      hasNextPage
-      hasPreviousPage
     }
   }
 `;
@@ -99,13 +95,10 @@ describe("students", () => {
     const page = expectGqlOk(
       await gql<{
         students: {
-          results: number;
-          data: GqlStudent[];
+          items: GqlStudent[];
           totalCount: number;
           page: number;
           limit: number;
-          totalPages: number;
-          hasNextPage: boolean;
         };
       }>(t, STUDENTS, {
         token: teacher.accessToken,
@@ -113,22 +106,20 @@ describe("students", () => {
       }),
     ).students;
     expect(page).toMatchObject({
-      results: 1,
       totalCount: 2,
       page: 1,
       limit: 1,
-      totalPages: 2,
-      hasNextPage: true,
     });
+    expect(page.items).toHaveLength(1);
 
     const searched = expectGqlOk(
-      await gql<{ students: { totalCount: number; data: GqlStudent[] } }>(t, STUDENTS, {
+      await gql<{ students: { totalCount: number; items: GqlStudent[] } }>(t, STUDENTS, {
         token: teacher.accessToken,
         variables: { filter: { search: "AMINA" } },
       }),
     ).students;
     expect(searched.totalCount).toBe(1);
-    expect(searched.data[0]?.id).toBe(first.id);
+    expect(searched.items[0]?.id).toBe(first.id);
 
     const updated = expectGqlOk(
       await gql<{ updateStudent: GqlStudent }>(

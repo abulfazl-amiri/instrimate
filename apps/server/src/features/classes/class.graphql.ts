@@ -41,11 +41,8 @@ export class Class {
 
 @ObjectType()
 export class ClassesResult {
-  @Field(() => Int)
-  results!: number;
-
   @Field(() => [Class])
-  data!: Class[];
+  items!: Class[];
 
   @Field(() => Int)
   totalCount!: number;
@@ -55,15 +52,6 @@ export class ClassesResult {
 
   @Field(() => Int)
   limit!: number;
-
-  @Field(() => Int)
-  totalPages!: number;
-
-  @Field()
-  hasNextPage!: boolean;
-
-  @Field()
-  hasPreviousPage!: boolean;
 }
 
 @InputType()

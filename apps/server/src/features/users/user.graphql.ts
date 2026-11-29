@@ -44,11 +44,8 @@ export class User {
 
 @ObjectType()
 export class UsersResult {
-  @Field(() => Int)
-  results!: number;
-
   @Field(() => [User])
-  data!: User[];
+  items!: User[];
 
   @Field(() => Int)
   totalCount!: number;
@@ -58,15 +55,6 @@ export class UsersResult {
 
   @Field(() => Int)
   limit!: number;
-
-  @Field(() => Int)
-  totalPages!: number;
-
-  @Field()
-  hasNextPage!: boolean;
-
-  @Field()
-  hasPreviousPage!: boolean;
 }
 
 @InputType()
