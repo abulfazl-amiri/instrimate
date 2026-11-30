@@ -3,6 +3,7 @@
   "private": true,
   "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0",
   "scripts": {
+    "prepare": "husky",
     "dev": "pnpm --parallel --filter ./apps/server --filter ./apps/web dev",
     "dev:server": "pnpm --filter ./apps/server dev",
     "dev:web": "pnpm --filter ./apps/web dev",
@@ -11,5 +12,13 @@
     "lint": "pnpm --recursive --if-present lint",
     "test:integration": "pnpm --filter ./apps/server test:integration",
     "test:integration:watch": "pnpm --filter ./apps/server test:integration:watch"
+  },
+  "lint-staged": {
+    "apps/server/**/*.{js,mjs,cjs,ts}": "pnpm --filter ./apps/server exec eslint",
+    "apps/web/**/*.{js,mjs,cjs,ts,tsx}": "pnpm --filter ./apps/web exec eslint"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3"
   }
 }
