@@ -1,10 +1,11 @@
 # Instrimate
 
-Instrimate is a pnpm monorepo containing the NestJS API and Next.js web app.
+Instrimate is a pnpm monorepo containing the NestJS API, Next.js web app, and Expo mobile app.
 
 ```text
 apps/server/  NestJS API
 apps/web/     Next.js web app
+apps/mobile/  Expo / React Native mobile app
 packages/     Shared workspace code
 ```
 
@@ -49,7 +50,11 @@ Or run one application:
 ```bash
 pnpm dev:server
 pnpm dev:web
+pnpm dev:mobile
 ```
+
+The mobile app runs through Expo. Open it in Expo Go or a configured simulator
+after starting the development server.
 
 Stop the infrastructure with:
 
