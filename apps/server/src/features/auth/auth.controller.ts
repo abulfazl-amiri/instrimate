@@ -62,9 +62,16 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async resendVerification(
     @Body(new ZodValidationPipe(forgotPasswordSchema)) body: ForgotPasswordInput,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    await this.authService.resendVerificationCode(body.email);
-    return { message: "If the account needs verification, a code has been sent" };
+    const retryAfterSeconds = await this.authService.resendVerificationCode(body.email);
+    if (retryAfterSeconds > 0) {
+      response.setHeader("Retry-After", retryAfterSeconds.toString());
+    }
+    return {
+      message: "If the account needs verification, a code has been sent",
+      retryAfterSeconds,
+    };
   }
 
   @Post("signin")

@@ -64,6 +64,18 @@ POST /api/v1/auth/password/reset
 POST /api/v1/auth/confirm-password
 ```
 
+`POST /api/v1/auth/resend-verification` returns:
+
+```json
+{
+  "message": "If the account needs verification, a code has been sent",
+  "retryAfterSeconds": 60
+}
+```
+
+`retryAfterSeconds` is the remaining resend cooldown. The response also
+includes the standard `Retry-After` header while a cooldown is active.
+
 ### Users
 
 Available GraphQL operations include:

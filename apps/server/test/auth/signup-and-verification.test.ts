@@ -176,10 +176,18 @@ describe("POST /auth/resend-verification", () => {
     const { credentials, response } = signup(t);
     await response;
 
-    const res = await post(t, `${AUTH}/resend-verification`, { email: credentials.email });
+    const first = await post(t, `${AUTH}/resend-verification`, { email: credentials.email });
+    const second = await post(t, `${AUTH}/resend-verification`, { email: credentials.email });
 
-    expect(res.status).toBe(200);
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
     expect(t.inbox.sentTo(credentials.email)).toHaveLength(1);
+    expect(first.body.retryAfterSeconds).toBeGreaterThan(0);
+    expect(first.body.retryAfterSeconds).toBeLessThanOrEqual(60);
+    expect(Number(first.headers["retry-after"])).toBe(first.body.retryAfterSeconds);
+    expect(second.body.retryAfterSeconds).toBeGreaterThan(0);
+    expect(second.body.retryAfterSeconds).toBeLessThanOrEqual(first.body.retryAfterSeconds);
+    expect(Number(second.headers["retry-after"])).toBe(second.body.retryAfterSeconds);
   });
 
   it("sends a new code after the cooldown and invalidates the old one", async () => {
@@ -194,6 +202,9 @@ describe("POST /auth/resend-verification", () => {
 
     expect(res.status).toBe(200);
     expect(t.inbox.sentTo(credentials.email)).toHaveLength(2);
+    expect(res.body.retryAfterSeconds).toBeGreaterThan(0);
+    expect(res.body.retryAfterSeconds).toBeLessThanOrEqual(60);
+    expect(Number(res.headers["retry-after"])).toBe(res.body.retryAfterSeconds);
     const newCode = t.inbox.verificationCode(credentials.email);
 
     if (newCode !== oldCode) {
@@ -217,6 +228,7 @@ describe("POST /auth/resend-verification", () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual({
       message: "If the account needs verification, a code has been sent",
+      retryAfterSeconds: 0,
     });
     expect(t.inbox.sent).toHaveLength(0);
   });
