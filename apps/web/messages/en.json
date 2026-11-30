@@ -1,0 +1,20 @@
+{
+  "Metadata": {
+    "title": "Instrimate",
+    "description": "Instrimate helps teachers manage their classes wisely and efficiently."
+  },
+  "Home": {
+    "title": "Instrimate",
+    "description": "Helps teachers manage their classes wisely and efficiently."
+  },
+  "ApiStatus": {
+    "checking": "Checking API…",
+    "ok": "API is reachable",
+    "down": "API is not reachable"
+  },
+  "LanguageSwitcher": {
+    "label": "Choose language",
+    "persian": "فارسی",
+    "english": "English"
+  }
+}
