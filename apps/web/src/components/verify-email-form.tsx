@@ -19,14 +19,17 @@ import { authRequest } from "@/lib/auth-api";
 import { useAuth } from "@/lib/auth-context";
 
 type VerifyInput = { email: string; code: string };
-const RESEND_COOLDOWN_SECONDS = 60;
+type ResendVerificationResponse = {
+  retryAfterSeconds: number;
+};
+const INITIAL_RESEND_COOLDOWN_SECONDS = 60;
 
 export function VerifyEmailForm({ initialEmail }: Readonly<{ initialEmail: string }>) {
   const t = useTranslations("Auth");
   const locale = useLocale();
   const router = useRouter();
   const { authenticate } = useAuth();
-  const [secondsLeft, setSecondsLeft] = useState(RESEND_COOLDOWN_SECONDS);
+  const [secondsLeft, setSecondsLeft] = useState(INITIAL_RESEND_COOLDOWN_SECONDS);
   const schema = useMemo(
     () =>
       z.object({
@@ -52,8 +55,10 @@ export function VerifyEmailForm({ initialEmail }: Readonly<{ initialEmail: strin
     },
   });
   const resend = useMutation({
-    mutationFn: (email: string) => authRequest("resend-verification", { email }),
-    onSuccess: () => setSecondsLeft(RESEND_COOLDOWN_SECONDS),
+    mutationFn: (email: string) =>
+      authRequest<ResendVerificationResponse>("resend-verification", { email }),
+    onSuccess: ({ retryAfterSeconds }) =>
+      setSecondsLeft(Math.max(0, retryAfterSeconds)),
   });
 
   useEffect(() => {
@@ -107,7 +112,11 @@ export function VerifyEmailForm({ initialEmail }: Readonly<{ initialEmail: strin
           <SubmitButton busy={verify.isPending}>{t("verifyAction")}</SubmitButton>
           <div className="text-center text-sm">
             {secondsLeft > 0 ? (
-              <p className="text-gray-600">{t("resendCountdown", { seconds: formattedSeconds })}</p>
+              <p className="text-gray-600">
+                {t("resendCountdownBefore")}
+                <span className="tabular-nums">{formattedSeconds}</span>
+                {t("resendCountdownAfter")}
+              </p>
             ) : (
               <button
                 type="button"
