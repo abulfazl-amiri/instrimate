@@ -9,3 +9,4 @@ allowBuilds:
   "@swc/core": true
   argon2: true
   "@apollo/protobufjs": true
+  '@parcel/watcher': true
