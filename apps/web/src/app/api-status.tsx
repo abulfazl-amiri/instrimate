@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 type Status = "checking" | "ok" | "down";
 
 // Temporary check that the web app can reach the API through the /graphql proxy.
 export function ApiStatus() {
   const [status, setStatus] = useState<Status>("checking");
+  const t = useTranslations("ApiStatus");
 
   useEffect(() => {
     fetch("/graphql", {
@@ -19,7 +21,11 @@ export function ApiStatus() {
       .catch(() => setStatus("down"));
   }, []);
 
-  const label = { checking: "Checking API…", ok: "API is reachable", down: "API is not reachable" }[status];
+  const label = {
+    checking: t("checking"),
+    ok: t("ok"),
+    down: t("down"),
+  }[status];
 
   return <p className="mt-6 text-sm">{label}</p>;
 }

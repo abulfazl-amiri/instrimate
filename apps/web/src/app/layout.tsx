@@ -1,15 +1,22 @@
-import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
+import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Instrimate",
-  description: "Instrimate helps teachers manage their classes wisely and efficiently",
-};
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  display: "swap",
+});
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
+
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-white text-gray-900 antialiased">{children}</body>
+    <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
+      <body className={`${vazirmatn.className} min-h-screen bg-white text-gray-900 antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }
