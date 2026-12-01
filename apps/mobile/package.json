@@ -19,8 +19,9 @@
     "android": "expo start --tunnel --android",
     "ios": "expo start --tunnel --ios",
     "web": "expo start --web",
+    "build": "expo export --platform android",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint"
+    "lint": "expo lint --max-warnings=0"
   },
   "private": true
 }

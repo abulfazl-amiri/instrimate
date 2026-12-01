@@ -194,8 +194,10 @@ export class UsersService {
     return email.trim().toLowerCase();
   }
 
-  private toPublicUser({ passwordHash: _passwordHash, ...user }: User): PublicUser {
-    return user;
+  private toPublicUser(user: User): PublicUser {
+    const publicUser = { ...user };
+    Reflect.deleteProperty(publicUser, "passwordHash");
+    return publicUser;
   }
 
   private getOrderBy(value: unknown): Prisma.UserOrderByWithRelationInput[] {

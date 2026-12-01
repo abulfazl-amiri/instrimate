@@ -71,6 +71,7 @@ pnpm build
 pnpm typecheck
 pnpm lint
 pnpm test:integration
+pnpm test:integration:coverage
 pnpm test:integration:watch
 ```
 
@@ -81,6 +82,9 @@ Start PostgreSQL and Redis, then run:
 ```bash
 pnpm test:integration
 ```
+
+Use `pnpm test:integration:coverage` to run the same suite with coverage
+thresholds and generate an LCOV report.
 
 The suite uses isolated test targets derived from the development settings:
 
