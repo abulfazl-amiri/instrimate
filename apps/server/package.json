@@ -15,12 +15,13 @@
     "debug": "nest start --debug --watch",
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:sync": "prisma db push && prisma generate",
     "db:deploy": "prisma migrate deploy",
     "test:integration": "vitest run",
+    "test:integration:coverage": "vitest run --coverage",
     "test:integration:watch": "vitest"
   },
   "dependencies": {
@@ -62,6 +63,7 @@
     "@types/node": "^24.19.2",
     "@types/nodemailer": "^8.0.2",
     "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
     "prisma": "^7.10.1",

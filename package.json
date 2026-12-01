@@ -12,6 +12,7 @@
     "typecheck": "pnpm --recursive --if-present typecheck",
     "lint": "pnpm --recursive --if-present lint",
     "test:integration": "pnpm --filter ./apps/server test:integration",
+    "test:integration:coverage": "pnpm --filter ./apps/server test:integration:coverage",
     "test:integration:watch": "pnpm --filter ./apps/server test:integration:watch"
   },
   "lint-staged": {

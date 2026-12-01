@@ -13,5 +13,16 @@ export default defineConfig({
     fileParallelism: false,
     testTimeout: 30_000,
     hookTimeout: 60_000,
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.ts"],
+      reporter: ["text", "lcov"],
+      thresholds: {
+        statements: 75,
+        branches: 60,
+        functions: 85,
+        lines: 80,
+      },
+    },
   },
 });

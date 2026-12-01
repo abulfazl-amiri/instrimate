@@ -102,4 +102,5 @@ pnpm --filter ./apps/server start
 pnpm --filter ./apps/server typecheck
 pnpm --filter ./apps/server lint
 pnpm test:integration
+pnpm test:integration:coverage
 ```
