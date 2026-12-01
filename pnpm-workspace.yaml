@@ -4,7 +4,6 @@ packages:
 overrides:
   "@expo/fingerprint>minimatch": "11.0.1"
   "@swc/cli>minimatch": "11.0.1"
-  "uuid": "11.1.0"
 allowBuilds:
   esbuild: true
   "@prisma/client": true
