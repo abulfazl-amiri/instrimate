@@ -32,7 +32,6 @@ export class ClassSchedule {
   @Field(() => GraphQLISODateTime) startsAt!: Date;
   @Field(() => GraphQLISODateTime, { nullable: true }) endsAt!: Date | null;
   @Field(() => String) timezone!: string;
-  @Field(() => String, { nullable: true }) topic!: string | null;
   @Field(() => Int, { nullable: true }) durationMinutes!: number | null;
   @Field(() => ClassScheduleStatus) status!: ClassScheduleStatus;
   @Field(() => GraphQLISODateTime) createdAt!: Date;
@@ -48,7 +47,6 @@ export class CreateClassScheduleInput {
   @Field(() => GraphQLISODateTime) startsAt!: Date;
   @Field(() => GraphQLISODateTime, { nullable: true }) endsAt?: Date | null;
   @Field(() => String) timezone!: string;
-  @Field(() => String, { nullable: true }) topic?: string | null;
   @Field(() => Int, { nullable: true }) durationMinutes?: number | null;
 }
 
@@ -60,6 +58,5 @@ export class UpdateClassScheduleInput {
   @Field(() => GraphQLISODateTime, { nullable: true }) startsAt?: Date;
   @Field(() => GraphQLISODateTime, { nullable: true }) endsAt?: Date | null;
   @Field(() => String, { nullable: true }) timezone?: string;
-  @Field(() => String, { nullable: true }) topic?: string | null;
   @Field(() => Int, { nullable: true }) durationMinutes?: number | null;
 }

@@ -73,7 +73,6 @@ model ClassSchedule {
   startsAt        DateTime
   endsAt          DateTime?
   timezone        String                 @db.VarChar(100)
-  topic           String?                @db.VarChar(200)
   durationMinutes Int?
   status          ClassScheduleStatus    @default(ACTIVE)
   createdAt       DateTime               @default(now())

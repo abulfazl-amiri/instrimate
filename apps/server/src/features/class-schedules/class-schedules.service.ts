@@ -29,7 +29,6 @@ export class ClassSchedulesService {
         startsAt: input.startsAt,
         endsAt: input.endsAt ?? null,
         timezone: input.timezone,
-        topic: input.topic ?? null,
         durationMinutes: input.durationMinutes ?? null,
       },
     });
@@ -86,7 +85,6 @@ export class ClassSchedulesService {
     if (input.startsAt !== undefined) data.startsAt = input.startsAt;
     if (input.endsAt !== undefined) data.endsAt = input.endsAt;
     if (input.timezone !== undefined) data.timezone = input.timezone;
-    if (input.topic !== undefined) data.topic = input.topic;
     if (input.durationMinutes !== undefined) data.durationMinutes = input.durationMinutes;
     if (Object.keys(data).length === 0) return existing;
     const schedule = await this.prisma.classSchedule.update({ where: { id }, data });
@@ -127,7 +125,7 @@ export class ClassSchedulesService {
       endsAt: schedule.durationMinutes
         ? new Date(occurrence.getTime() + schedule.durationMinutes * 60_000)
         : null,
-      topic: schedule.topic,
+      topic: null,
     }));
     const result = await this.prisma.classSession.createMany({
       data,

@@ -11,7 +11,6 @@ export const createClassScheduleSchema = z
     startsAt: z.date(),
     endsAt: z.date().nullish(),
     timezone: z.string().trim().min(1).max(100),
-    topic: z.string().trim().max(200).nullish(),
     durationMinutes: z.number().int().min(1).max(1440).nullish(),
   })
   .superRefine((input, ctx) => {
@@ -39,7 +38,6 @@ export const updateClassScheduleSchema = z
     startsAt: z.date().optional(),
     endsAt: z.date().nullish(),
     timezone: z.string().trim().min(1).max(100).optional(),
-    topic: z.string().trim().max(200).nullish(),
     durationMinutes: z.number().int().min(1).max(1440).nullish(),
   });
 

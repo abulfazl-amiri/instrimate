@@ -105,6 +105,8 @@ Available GraphQL operations include:
 
 Occurrence generation creates at most 180 days of future sessions. Repeated
 generation is safe: `(scheduleId, occurrenceKey)` prevents duplicate sessions.
+Generated sessions have no default topic. Teachers can assign and change each
+session topic independently through the existing `updateClassSession` operation.
 Existing and manually created sessions remain standalone with no schedule
 relationship.
 

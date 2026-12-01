@@ -41,7 +41,6 @@ describe("class schedules", () => {
             startsAt: "2026-12-01T09:00:00.000Z",
             endsAt: "2026-12-04T09:00:00.000Z",
             timezone: "UTC",
-            topic: "Practice",
             durationMinutes: 60,
           },
         },
@@ -59,6 +58,54 @@ describe("class schedules", () => {
       where: { scheduleId: schedule.id },
     });
     expect(initialCount).toBeGreaterThanOrEqual(3);
+    await expect(
+      t.prisma.classSession.findMany({
+        where: { scheduleId: schedule.id },
+        select: { topic: true },
+      }),
+    ).resolves.toEqual(expect.arrayContaining([{ topic: null }]));
+
+    const generatedSessions = await t.prisma.classSession.findMany({
+      where: { scheduleId: schedule.id },
+      orderBy: { startsAt: "asc" },
+    });
+    expect(generatedSessions.every((session) => session.topic === null)).toBe(true);
+
+    expectGqlOk(await gql(t, `
+      mutation ($id: ID!, $input: UpdateClassSessionInput!) {
+        updateClassSession(id: $id, input: $input) { id topic }
+      }
+    `, {
+      token: teacher.accessToken,
+      variables: {
+        id: generatedSessions[0].id,
+        input: { topic: "  Linear equations  " },
+      },
+    }));
+    expectGqlOk(await gql(t, `
+      mutation ($id: ID!, $input: UpdateClassSessionInput!) {
+        updateClassSession(id: $id, input: $input) { id topic }
+      }
+    `, {
+      token: teacher.accessToken,
+      variables: {
+        id: generatedSessions[1].id,
+        input: { topic: "Quadratics" },
+      },
+    }));
+
+    await expect(
+      t.prisma.classSession.findUnique({
+        where: { id: generatedSessions[0].id },
+        select: { topic: true },
+      }),
+    ).resolves.toEqual({ topic: "Linear equations" });
+    await expect(
+      t.prisma.classSession.findUnique({
+        where: { id: generatedSessions[1].id },
+        select: { topic: true },
+      }),
+    ).resolves.toEqual({ topic: "Quadratics" });
 
     const regenerated = expectGqlOk(
       await gql<{ generateClassScheduleOccurrences: number }>(

@@ -63,7 +63,6 @@ type ClassSchedule {
   startsAt: DateTime!
   status: ClassScheduleStatus!
   timezone: String!
-  topic: String
   updatedAt: DateTime!
   weekdays: [Int!]!
 }
@@ -136,7 +135,6 @@ input CreateClassScheduleInput {
   interval: Int! = 1
   startsAt: DateTime!
   timezone: String!
-  topic: String
   weekdays: [Int!]! = []
 }
 
@@ -258,7 +256,6 @@ input UpdateClassScheduleInput {
   interval: Int
   startsAt: DateTime
   timezone: String
-  topic: String
   weekdays: [Int!]
 }
 
