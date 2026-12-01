@@ -91,6 +91,25 @@ Teachers can manage their own student records with `students`, `student`,
 name search and pagination. Phone fields accept an optional leading `+` and
 7 to 15 digits.
 
+### Class schedules
+
+Teachers can create daily, weekly, and monthly recurring class schedules
+independently of individual sessions. Schedule timestamps use an IANA timezone
+and stored occurrences are generated in UTC.
+
+Available GraphQL operations include:
+
+- `classSchedules`, `classSchedule`, `createClassSchedule`,
+  `updateClassSchedule`, `cancelClassSchedule`, and `deleteClassSchedule`
+- `generateClassScheduleOccurrences` for an idempotent bounded-horizon refresh
+
+Occurrence generation creates at most 180 days of future sessions. Repeated
+generation is safe: `(scheduleId, occurrenceKey)` prevents duplicate sessions.
+Generated sessions have no default topic. Teachers can assign and change each
+session topic independently through the existing `updateClassSession` operation.
+Existing and manually created sessions remain standalone with no schedule
+relationship.
+
 Schema details are generated in `apps/server/schema.gql` at startup.
 
 ## Commands
