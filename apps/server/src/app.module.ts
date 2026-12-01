@@ -11,6 +11,7 @@ import { AuthModule } from "./features/auth/auth.module.js";
 import { AttendanceModule } from "./features/attendance/attendance.module.js";
 import { ClassesModule } from "./features/classes/classes.module.js";
 import { ClassSessionsModule } from "./features/class-sessions/class-sessions.module.js";
+import { ClassSchedulesModule } from "./features/class-schedules/class-schedules.module.js";
 import { EnrollmentsModule } from "./features/enrollments/enrollments.module.js";
 import { StudentsModule } from "./features/students/students.module.js";
 import { UsersModule } from "./features/users/users.module.js";
@@ -29,6 +30,7 @@ import { UsersModule } from "./features/users/users.module.js";
     UsersModule,
     ClassesModule,
     ClassSessionsModule,
+    ClassSchedulesModule,
     StudentsModule,
     EnrollmentsModule,
   ],

@@ -52,6 +52,33 @@ input ClassFilterInput {
   status: ClassStatus
 }
 
+type ClassSchedule {
+  classId: ID!
+  createdAt: DateTime!
+  durationMinutes: Int
+  endsAt: DateTime
+  frequency: ClassScheduleFrequency!
+  id: ID!
+  interval: Int!
+  startsAt: DateTime!
+  status: ClassScheduleStatus!
+  timezone: String!
+  topic: String
+  updatedAt: DateTime!
+  weekdays: [Int!]!
+}
+
+enum ClassScheduleFrequency {
+  DAILY
+  MONTHLY
+  WEEKLY
+}
+
+enum ClassScheduleStatus {
+  ACTIVE
+  CANCELLED
+}
+
 type ClassSession {
   classId: ID!
   createdAt: DateTime!
@@ -101,6 +128,18 @@ input CreateClassInput {
   name: String!
 }
 
+input CreateClassScheduleInput {
+  classId: ID!
+  durationMinutes: Int
+  endsAt: DateTime
+  frequency: ClassScheduleFrequency!
+  interval: Int! = 1
+  startsAt: DateTime!
+  timezone: String!
+  topic: String
+  weekdays: [Int!]! = []
+}
+
 input CreateClassSessionInput {
   classId: ID!
   endsAt: DateTime
@@ -136,21 +175,26 @@ type LogoutSessionsResult {
 }
 
 type Mutation {
+  cancelClassSchedule(id: ID!): ClassSchedule!
   changeMyPassword(input: ChangePasswordInput!): Boolean!
   createClass(input: CreateClassInput!): Class!
+  createClassSchedule(input: CreateClassScheduleInput!): ClassSchedule!
   createClassSession(input: CreateClassSessionInput!): ClassSession!
   createStudent(input: CreateStudentInput!): Student!
   deleteClass(id: ID!): Boolean!
+  deleteClassSchedule(id: ID!): Boolean!
   deleteClassSession(id: ID!): Boolean!
   deleteMe: Boolean!
   deleteStudent(id: ID!): Boolean!
   deleteUser(id: ID!): Boolean!
   enrollStudent(classId: ID!, studentId: ID!): Boolean!
+  generateClassScheduleOccurrences(id: ID!): Int!
   markAttendance(classSessionId: ID!, records: [AttendanceRecordInput!]!): Boolean!
   revokeSession(sessionId: ID!): LogoutSessionsResult!
   revokeSessions(includeCurrentSession: Boolean! = false): LogoutSessionsResult!
   unenrollStudent(classId: ID!, studentId: ID!): Boolean!
   updateClass(id: ID!, input: UpdateClassInput!): Class!
+  updateClassSchedule(id: ID!, input: UpdateClassScheduleInput!): ClassSchedule!
   updateClassSession(id: ID!, input: UpdateClassSessionInput!): ClassSession!
   updateMe(input: UpdateMeInput!): User!
   updateStudent(id: ID!, input: UpdateStudentInput!): Student!
@@ -161,6 +205,8 @@ type Mutation {
 type Query {
   attendance(classSessionId: ID!): [AttendanceRecord!]!
   class(id: ID!): Class!
+  classSchedule(id: ID!): ClassSchedule!
+  classSchedules(classId: ID!): [ClassSchedule!]!
   classSession(id: ID!): ClassSession!
   classSessions(classId: ID!, filter: ClassSessionFilterInput): ClassSessionsResult!
   classes(filter: ClassFilterInput): ClassesResult!
@@ -203,6 +249,17 @@ input UpdateClassInput {
   description: String
   name: String
   status: ClassStatus
+}
+
+input UpdateClassScheduleInput {
+  durationMinutes: Int
+  endsAt: DateTime
+  frequency: ClassScheduleFrequency
+  interval: Int
+  startsAt: DateTime
+  timezone: String
+  topic: String
+  weekdays: [Int!]
 }
 
 input UpdateClassSessionInput {
