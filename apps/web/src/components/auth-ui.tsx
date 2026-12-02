@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -21,8 +22,15 @@ export function AuthCard({
   return (
     <main className="mx-auto flex min-h-screen max-w-md items-center px-5 py-12">
       <section className="w-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <Link className="text-sm font-semibold text-indigo-700" href="/">
-          Instrimate
+        <Link className="inline-flex" href="/">
+          <Image
+            src="/brand/logo-primary-transparent.png"
+            alt="Instrimate"
+            width={672}
+            height={116}
+            priority
+            className="h-auto w-40"
+          />
         </Link>
         <h1 className="mt-6 text-2xl font-semibold">{title}</h1>
         <p className="mt-2 text-sm leading-6 text-gray-600">{description}</p>

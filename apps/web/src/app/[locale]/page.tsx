@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -39,9 +40,16 @@ export default async function Home({
           <Link
             href={`/${locale}`}
             aria-label={t("brandHome")}
-            className="text-xl font-bold tracking-tight text-[#0b1c30]"
+            className="inline-flex shrink-0"
           >
-            instrimate<span className="text-[#006a61]">.</span>
+            <Image
+              src="/brand/logo-primary-transparent.png"
+              alt="Instrimate"
+              width={672}
+              height={116}
+              priority
+              className="h-auto w-32 sm:w-40"
+            />
           </Link>
 
           <nav aria-label={t("mainNavigation")} className="hidden items-center gap-8 text-sm text-[#45464d] md:flex">
@@ -251,8 +259,18 @@ export default async function Home({
 
       <footer className="border-t border-[#e2e8f0] bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-sm text-[#64748b] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href={`/${locale}`} className="font-semibold text-[#0b1c30]">
-            instrimate<span className="text-[#006a61]">.</span>
+          <Link
+            href={`/${locale}`}
+            aria-label={t("brandHome")}
+            className="inline-flex shrink-0"
+          >
+            <Image
+              src="/brand/logo-primary-transparent.png"
+              alt="Instrimate"
+              width={672}
+              height={116}
+              className="h-auto w-36"
+            />
           </Link>
           <div className="flex items-center justify-between gap-5 sm:justify-end">
             <p>{t("footerText")}</p>

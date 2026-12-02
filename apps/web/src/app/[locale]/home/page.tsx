@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -63,9 +64,17 @@ export default function HomePage() {
         <aside className="fixed inset-y-0 start-0 z-20 hidden w-64 border-e border-[#e2e8f0] bg-white px-5 py-6 lg:flex lg:flex-col">
           <Link
             href={`/${locale}/home`}
-            className="text-lg font-bold tracking-tight text-[#0f172a]"
+            aria-label="Instrimate"
+            className="inline-flex"
           >
-            Instrimate
+            <Image
+              src="/brand/logo-primary-transparent.png"
+              alt="Instrimate"
+              width={672}
+              height={116}
+              priority
+              className="h-auto w-48"
+            />
           </Link>
           <nav aria-label={t("navigation")} className="mt-10 space-y-1">
             {[
@@ -101,8 +110,19 @@ export default function HomePage() {
         <main className="lg:ms-64">
           <header className="border-b border-[#e2e8f0] bg-white px-4 py-4 sm:px-6 lg:px-10">
             <div className="mx-auto flex max-w-6xl items-center justify-between">
-              <Link href={`/${locale}/home`} className="font-bold lg:hidden">
-                Instrimate
+              <Link
+                href={`/${locale}/home`}
+                aria-label="Instrimate"
+                className="inline-flex lg:hidden"
+              >
+                <Image
+                  src="/brand/symbol-only-transparent.png"
+                  alt="Instrimate"
+                  width={169}
+                  height={132}
+                  priority
+                  className="h-8 w-auto"
+                />
               </Link>
               <nav aria-label={t("navigation")} className="flex gap-1 text-xs sm:text-sm lg:hidden">
                 {[
