@@ -1,36 +1,251 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { FormError, RequireAuth } from "@/components/auth-ui";
 import { useAuth } from "@/lib/auth-context";
+import { fetchTeacherDashboard, type DashboardSession } from "@/lib/dashboard-operations";
+import { queryKeys } from "@/lib/query-keys";
+
+function formatSessionDate(value: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", {
+    calendar: locale === "fa" ? "persian" : "gregory",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
+function sessionStatus(
+  session: DashboardSession,
+  now: number,
+): "upcoming" | "recent" {
+  return session.status === "SCHEDULED" && new Date(session.startsAt).getTime() >= now
+    ? "upcoming"
+    : "recent";
+}
 
 export default function HomePage() {
-  const { user, signOut } = useAuth();
+  const {
+    user,
+    token,
+    signOut,
+    refreshAccessToken,
+    handleUnauthorized,
+  } = useAuth();
   const locale = useLocale();
   const router = useRouter();
-  const t = useTranslations("Auth");
+  const [currentTime] = useState(() => Date.now());
+  const authT = useTranslations("Auth");
+  const t = useTranslations("Dashboard");
   const logout = useMutation({
     mutationFn: signOut,
     onSuccess: () => router.replace(`/${locale}/signin`),
   });
+  const dashboard = useQuery({
+    queryKey: queryKeys.teacherDashboard(token ?? ""),
+    queryFn: () =>
+      fetchTeacherDashboard(
+        token!,
+        refreshAccessToken,
+        handleUnauthorized,
+      ),
+    enabled: Boolean(token),
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: true,
+  });
 
   return (
     <RequireAuth>
-      <main className="mx-auto max-w-xl p-8">
-        <h1 className="text-2xl font-semibold">{t("welcome", { name: user?.name ?? "" })}</h1>
-        <p className="mt-2 text-gray-600">{user?.email}</p>
-        <FormError message={logout.error instanceof Error ? logout.error.message : null} />
-        <button
-          type="button"
-          disabled={logout.isPending}
-          className="mt-6 rounded-md bg-indigo-700 px-4 py-2 text-white disabled:opacity-60"
-          onClick={() => logout.mutate()}
-        >
-          {logout.isPending ? "…" : t("signoutAction")}
-        </button>
-      </main>
+      <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
+        <aside className="fixed inset-y-0 start-0 z-20 hidden w-64 border-e border-[#e2e8f0] bg-white px-5 py-6 lg:flex lg:flex-col">
+          <Link
+            href={`/${locale}/home`}
+            className="text-lg font-bold tracking-tight text-[#0f172a]"
+          >
+            Instrimate
+          </Link>
+          <nav aria-label={t("navigation")} className="mt-10 space-y-1">
+            {[
+              ["overview", "#overview"],
+              ["classes", "#classes"],
+              ["students", "#students"],
+              ["sessions", "#sessions"],
+              ["account", "#account"],
+            ].map(([label, hash]) => (
+              <Link
+                key={label}
+                href={`/${locale}/home${hash}`}
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]"
+              >
+                {t(label)}
+              </Link>
+            ))}
+          </nav>
+          <div id="account" className="mt-auto border-t border-[#e2e8f0] pt-5">
+            <p className="truncate text-sm font-semibold">{user?.name}</p>
+            <p className="mt-1 truncate text-xs text-[#64748b]">{user?.email}</p>
+            <button
+              type="button"
+              disabled={logout.isPending}
+              className="mt-4 rounded-lg border border-[#e2e8f0] px-3 py-2 text-sm font-medium hover:bg-[#f8fafc] disabled:opacity-60"
+              onClick={() => logout.mutate()}
+            >
+              {logout.isPending ? "…" : authT("signoutAction")}
+            </button>
+          </div>
+        </aside>
+
+        <main className="lg:ms-64">
+          <header className="border-b border-[#e2e8f0] bg-white px-4 py-4 sm:px-6 lg:px-10">
+            <div className="mx-auto flex max-w-6xl items-center justify-between">
+              <Link href={`/${locale}/home`} className="font-bold lg:hidden">
+                Instrimate
+              </Link>
+              <nav aria-label={t("navigation")} className="flex gap-1 text-xs sm:text-sm lg:hidden">
+                {[
+                  ["overview", "#overview"],
+                  ["classes", "#classes"],
+                  ["students", "#students"],
+                  ["sessions", "#sessions"],
+                ].map(([label, hash]) => (
+                  <Link
+                    key={label}
+                    href={`/${locale}/home${hash}`}
+                    className="rounded-md px-2 py-2 text-[#475569]"
+                  >
+                    {t(label)}
+                  </Link>
+                ))}
+              </nav>
+              <p className="hidden text-sm text-[#64748b] lg:block">
+                {authT("welcome", { name: user?.name ?? "" })}
+              </p>
+            </div>
+          </header>
+
+          <div id="overview" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+            <div>
+              <p className="text-sm font-medium text-[#64748b]">{t("eyebrow")}</p>
+              <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+                {authT("welcome", { name: user?.name ?? "" })}
+              </h1>
+            </div>
+
+            {dashboard.isLoading ? (
+              <div className="mt-8 grid gap-4 sm:grid-cols-2" aria-label={t("loading")}>
+                {[0, 1].map((item) => (
+                  <div key={item} className="h-32 animate-pulse rounded-xl border border-[#e2e8f0] bg-white" />
+                ))}
+              </div>
+            ) : null}
+
+            {dashboard.isError ? (
+              <section role="alert" className="mt-8 rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-5">
+                <h2 className="font-semibold text-[#9f1239]">{t("loadErrorTitle")}</h2>
+                <p className="mt-1 text-sm text-[#9f1239]">
+                  {dashboard.error instanceof Error ? dashboard.error.message : t("loadError")}
+                </p>
+                <button
+                  type="button"
+                  className="mt-4 rounded-lg border border-[#fecdd3] bg-white px-4 py-2 text-sm font-medium"
+                  onClick={() => dashboard.refetch()}
+                >
+                  {t("retry")}
+                </button>
+              </section>
+            ) : null}
+
+            {dashboard.data ? (
+              <>
+                <section id="classes" className="mt-8 grid gap-4 sm:grid-cols-2">
+                  <article className="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+                    <p className="text-sm font-medium text-[#64748b]">{t("classCount")}</p>
+                    <p className="mt-3 text-4xl font-semibold tabular-nums">{dashboard.data.classCount}</p>
+                    {dashboard.data.classCount === 0 ? (
+                      <p className="mt-3 text-sm text-[#64748b]">{t("noClasses")}</p>
+                    ) : null}
+                  </article>
+                  <article id="students" className="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+                    <p className="text-sm font-medium text-[#64748b]">{t("studentCount")}</p>
+                    <p className="mt-3 text-4xl font-semibold tabular-nums">{dashboard.data.studentCount}</p>
+                    {dashboard.data.studentCount === 0 ? (
+                      <p className="mt-3 text-sm text-[#64748b]">{t("noStudents")}</p>
+                    ) : null}
+                  </article>
+                </section>
+
+                {dashboard.data.classCount === 0 ? (
+                  <section className="mt-6 rounded-xl border border-[#dce9ff] bg-[#eff4ff] p-6">
+                    <h2 className="text-lg font-semibold">{t("getStartedTitle")}</h2>
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-[#475569]">
+                      {t("getStartedDescription")}
+                    </p>
+                  </section>
+                ) : null}
+
+                <section id="sessions" className="mt-8">
+                  <div className="flex items-end justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-medium text-[#64748b]">{t("sessionsEyebrow")}</p>
+                      <h2 className="mt-1 text-xl font-semibold">{t("sessionsTitle")}</h2>
+                    </div>
+                  </div>
+
+                  {dashboard.data.sessions.length === 0 ? (
+                    <div className="mt-4 rounded-xl border border-[#e2e8f0] bg-white p-6">
+                      <p className="font-medium">{t("noSessions")}</p>
+                      {dashboard.data.classCount > 0 ? (
+                        <p className="mt-1 text-sm text-[#64748b]">{t("noSessionsDescription")}</p>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <div className="mt-4 grid gap-4 xl:grid-cols-2">
+                      {dashboard.data.sessions
+                        .slice()
+                        .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime())
+                        .map((session) => {
+                          const kind = sessionStatus(session, currentTime);
+                          return (
+                            <article
+                              key={session.id}
+                              className="rounded-xl border border-[#e2e8f0] bg-white p-5"
+                            >
+                              <div className="flex items-start justify-between gap-4">
+                                <div>
+                                  <p className="font-semibold">{session.className}</p>
+                                  {session.topic ? (
+                                    <p className="mt-1 text-sm text-[#64748b]">{session.topic}</p>
+                                  ) : null}
+                                </div>
+                                <span
+                                  className={
+                                    kind === "upcoming"
+                                      ? "rounded-full border border-[#fde68a] bg-[#fffbeb] px-2.5 py-1 text-xs font-semibold text-[#92400e]"
+                                      : "rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-1 text-xs font-semibold text-[#065f46]"
+                                  }
+                                >
+                                  {kind === "upcoming" ? t("upcoming") : t("recent")}
+                                </span>
+                              </div>
+                              <time className="mt-4 block text-sm tabular-nums text-[#475569]" dateTime={session.startsAt}>
+                                {formatSessionDate(session.startsAt, locale)}
+                              </time>
+                            </article>
+                          );
+                        })}
+                    </div>
+                  )}
+                </section>
+
+                <FormError message={logout.error instanceof Error ? logout.error.message : null} />
+              </>
+            ) : null}
+          </div>
+        </main>
+      </div>
     </RequireAuth>
   );
 }
