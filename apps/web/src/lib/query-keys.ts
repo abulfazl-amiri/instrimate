@@ -7,6 +7,11 @@ export const queryKeys = {
   students: (token: string, page?: number, search?: string) =>
     ["students", token, page, search] as const,
   studentDetail: (token: string, id: string) => ["student-detail", token, id] as const,
+  classSessions: (token: string, classId: string, page?: number, from?: string, to?: string) =>
+    ["class-sessions", token, classId, page, from, to] as const,
+  classSessionDetail: (token: string, id: string) => ["class-session-detail", token, id] as const,
+  attendance: (token: string, classSessionId: string) =>
+    ["attendance", token, classSessionId] as const,
 };
 
 export const mutationKeys = {
