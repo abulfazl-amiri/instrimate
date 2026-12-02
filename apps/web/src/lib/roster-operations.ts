@@ -15,6 +15,29 @@ export type StudentRecord = {
   guardianPhone: string | null;
 };
 
+export type ClassSessionStatus = "SCHEDULED" | "HELD" | "CANCELLED";
+
+export type ClassSessionRecord = {
+  id: string;
+  classId: string;
+  startsAt: string;
+  endsAt: string | null;
+  topic: string | null;
+  status: ClassSessionStatus;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type AttendanceStatus = "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
+
+export type AttendanceRecord = {
+  studentId: string;
+  studentName: string;
+  status: AttendanceStatus | null;
+  note: string | null;
+  markedAt: string | null;
+};
+
 export type PaginatedResult<T> = {
   items: T[];
   totalCount: number;
@@ -209,6 +232,131 @@ export async function unenrollStudent(context: RequestContext, classId: string, 
       unenrollStudent(classId: $classId, studentId: $studentId)
     }`,
     { classId, studentId },
+    requestOptions(context),
+  );
+}
+
+const CLASS_SESSION_FIELDS = `
+  id
+  classId
+  startsAt
+  endsAt
+  topic
+  status
+  createdAt
+  updatedAt
+`;
+
+export async function fetchClassSessions(
+  context: RequestContext,
+  classId: string,
+  filter: { page: number; limit: number; from?: string; to?: string },
+) {
+  return graphqlRequest<
+    { classSessions: PaginatedResult<ClassSessionRecord> },
+    { classId: string; filter: typeof filter }
+  >(
+    `query RosterClassSessions($classId: ID!, $filter: ClassSessionFilterInput) {
+      classSessions(classId: $classId, filter: $filter) {
+        items { ${CLASS_SESSION_FIELDS} }
+        totalCount page limit
+      }
+    }`,
+    { classId, filter },
+    requestOptions(context),
+  ).then(({ classSessions }) => classSessions);
+}
+
+export async function fetchClassSession(context: RequestContext, id: string) {
+  return graphqlRequest<{ classSession: ClassSessionRecord }, { id: string }>(
+    `query RosterClassSession($id: ID!) {
+      classSession(id: $id) { ${CLASS_SESSION_FIELDS} }
+    }`,
+    { id },
+    requestOptions(context),
+  ).then(({ classSession }) => classSession);
+}
+
+export async function createClassSession(
+  context: RequestContext,
+  input: {
+    classId: string;
+    startsAt: string;
+    endsAt: string | null;
+    topic: string | null;
+    status?: ClassSessionStatus;
+  },
+) {
+  return graphqlRequest<{ createClassSession: ClassSessionRecord }, { input: typeof input }>(
+    `mutation RosterCreateClassSession($input: CreateClassSessionInput!) {
+      createClassSession(input: $input) { ${CLASS_SESSION_FIELDS} }
+    }`,
+    { input },
+    requestOptions(context),
+  ).then(({ createClassSession: record }) => record);
+}
+
+export async function updateClassSession(
+  context: RequestContext,
+  id: string,
+  input: {
+    startsAt?: string;
+    endsAt?: string | null;
+    topic?: string | null;
+    status?: ClassSessionStatus;
+  },
+) {
+  return graphqlRequest<
+    { updateClassSession: ClassSessionRecord },
+    { id: string; input: typeof input }
+  >(
+    `mutation RosterUpdateClassSession($id: ID!, $input: UpdateClassSessionInput!) {
+      updateClassSession(id: $id, input: $input) { ${CLASS_SESSION_FIELDS} }
+    }`,
+    { id, input },
+    requestOptions(context),
+  ).then(({ updateClassSession: record }) => record);
+}
+
+export async function deleteClassSession(context: RequestContext, id: string) {
+  await graphqlRequest<{ deleteClassSession: boolean }, { id: string }>(
+    `mutation RosterDeleteClassSession($id: ID!) {
+      deleteClassSession(id: $id)
+    }`,
+    { id },
+    requestOptions(context),
+  );
+}
+
+export async function fetchAttendance(context: RequestContext, classSessionId: string) {
+  return graphqlRequest<{ attendance: AttendanceRecord[] }, { classSessionId: string }>(
+    `query RosterAttendance($classSessionId: ID!) {
+      attendance(classSessionId: $classSessionId) {
+        studentId
+        studentName
+        status
+        note
+        markedAt
+      }
+    }`,
+    { classSessionId },
+    requestOptions(context),
+  ).then(({ attendance }) => attendance);
+}
+
+export async function markAttendance(
+  context: RequestContext,
+  classSessionId: string,
+  records: Array<{ studentId: string; status: AttendanceStatus; note: string | null }>,
+) {
+  await graphqlRequest<
+    { markAttendance: boolean },
+    { classSessionId: string; records: typeof records }
+  >(
+    `mutation RosterMarkAttendance($classSessionId: ID!, $records: [AttendanceRecordInput!]!) {
+      markAttendance(classSessionId: $classSessionId, records: $records)
+    }`,
+    { classSessionId, records },
     requestOptions(context),
   );
 }

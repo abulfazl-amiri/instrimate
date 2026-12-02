@@ -215,7 +215,12 @@ export default function HomePage() {
                             >
                               <div className="flex items-start justify-between gap-4">
                                 <div>
-                                  <p className="font-semibold">{session.className}</p>
+                                  <Link
+                                    href={`/${locale}/home/classes/${session.classId}/sessions/${session.id}`}
+                                    className="font-semibold text-indigo-700"
+                                  >
+                                    {session.className}
+                                  </Link>
                                   {session.topic ? (
                                     <p className="mt-1 text-sm text-[#64748b]">{session.topic}</p>
                                   ) : null}

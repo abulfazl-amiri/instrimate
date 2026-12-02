@@ -4,17 +4,40 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
+import { useState } from "react";
 import { FormError, RequireAuth } from "@/components/auth-ui";
 import { useAuth } from "@/lib/auth-context";
 import {
+  createClassSession,
+  deleteClassSession,
   deleteClass,
   enrollStudent,
   fetchClass,
+  fetchClassSessions,
   fetchStudents,
+  updateClassSession,
   unenrollStudent,
   updateClass,
+  type ClassSessionRecord,
+  type ClassSessionStatus,
 } from "@/lib/roster-operations";
 import { queryKeys } from "@/lib/query-keys";
+
+const SESSION_LIMIT = 10;
+
+function formatSessionDate(value: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", {
+    calendar: locale === "fa" ? "persian" : "gregory",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
+function toDateTimeLocal(value: string): string {
+  const date = new Date(value);
+  const offset = date.getTimezoneOffset() * 60_000;
+  return new Date(date.getTime() - offset).toISOString().slice(0, 16);
+}
 
 export default function ClassDetailPage() {
   const { token, refreshAccessToken, handleUnauthorized } = useAuth();
@@ -23,6 +46,16 @@ export default function ClassDetailPage() {
   const router = useRouter();
   const t = useTranslations("Roster");
   const queryClient = useQueryClient();
+  const [sessionPage, setSessionPage] = useState(1);
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [creatingSession, setCreatingSession] = useState(false);
+  const [editingSession, setEditingSession] = useState<ClassSessionRecord | null>(null);
+  const [sessionStartsAt, setSessionStartsAt] = useState("");
+  const [sessionEndsAt, setSessionEndsAt] = useState("");
+  const [sessionTopic, setSessionTopic] = useState("");
+  const [sessionStatus, setSessionStatus] = useState<ClassSessionStatus>("SCHEDULED");
+  const [sessionFormError, setSessionFormError] = useState("");
   const context = token
     ? { accessToken: token, refreshAccessToken, onUnauthorized: handleUnauthorized }
     : null;
@@ -35,6 +68,23 @@ export default function ClassDetailPage() {
   const students = useQuery({
     queryKey: [...queryKeys.students(token ?? ""), "all"],
     queryFn: () => fetchStudents(context!, { page: 1, limit: 100, sort: "name" }),
+    enabled: Boolean(context),
+  });
+  const sessions = useQuery({
+    queryKey: queryKeys.classSessions(
+      token ?? "",
+      params.id,
+      sessionPage,
+      from,
+      to,
+    ),
+    queryFn: () =>
+      fetchClassSessions(context!, params.id, {
+        page: sessionPage,
+        limit: SESSION_LIMIT,
+        ...(from ? { from: new Date(`${from}T00:00:00`).toISOString() } : {}),
+        ...(to ? { to: new Date(`${to}T23:59:59`).toISOString() } : {}),
+      }),
     enabled: Boolean(context),
   });
 
@@ -73,6 +123,85 @@ export default function ClassDetailPage() {
       router.replace(`/${locale}/home/classes`);
     },
   });
+  const refreshSessions = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: queryKeys.classSessions(token ?? "", params.id) }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.teacherDashboard(token ?? "") }),
+    ]);
+  };
+  const saveSessionMutation = useMutation({
+    mutationFn: () => {
+      if (!context) throw new Error(t("sessionEnded"));
+      if (!sessionStartsAt) throw new Error(t("startsAtRequired"));
+      if (sessionTopic.trim().length > 200) throw new Error(t("topicTooLong"));
+      const startsAt = new Date(sessionStartsAt).toISOString();
+      const endsAt = sessionEndsAt ? new Date(sessionEndsAt).toISOString() : null;
+      if (endsAt && new Date(endsAt) <= new Date(startsAt)) {
+        throw new Error(t("endsAtInvalid"));
+      }
+      if (editingSession) {
+        return updateClassSession(context, editingSession.id, {
+          startsAt,
+          endsAt,
+          topic: sessionTopic.trim() || null,
+          status: sessionStatus,
+        });
+      }
+      return createClassSession(context, {
+        classId: params.id,
+        startsAt,
+        endsAt,
+        topic: sessionTopic.trim() || null,
+        status: sessionStatus,
+      });
+    },
+    onSuccess: async () => {
+      closeSessionForm();
+      await refreshSessions();
+    },
+    onError: (error) =>
+      setSessionFormError(error instanceof Error ? error.message : t("unexpectedError")),
+  });
+  const cancelSessionMutation = useMutation({
+    mutationFn: (session: ClassSessionRecord) => {
+      if (!context) throw new Error(t("sessionEnded"));
+      return updateClassSession(context, session.id, { status: "CANCELLED" });
+    },
+    onSuccess: refreshSessions,
+  });
+  const deleteSessionMutation = useMutation({
+    mutationFn: (id: string) => {
+      if (!context) throw new Error(t("sessionEnded"));
+      return deleteClassSession(context, id);
+    },
+    onSuccess: refreshSessions,
+  });
+
+  function openCreateSession() {
+    setEditingSession(null);
+    setSessionStartsAt("");
+    setSessionEndsAt("");
+    setSessionTopic("");
+    setSessionStatus("SCHEDULED");
+    setSessionFormError("");
+    setCreatingSession(true);
+  }
+
+  function openEditSession(record: ClassSessionRecord) {
+    setCreatingSession(false);
+    setEditingSession(record);
+    setSessionStartsAt(toDateTimeLocal(record.startsAt));
+    setSessionEndsAt(record.endsAt ? toDateTimeLocal(record.endsAt) : "");
+    setSessionTopic(record.topic ?? "");
+    setSessionStatus(record.status);
+    setSessionFormError("");
+  }
+
+  function closeSessionForm() {
+    setCreatingSession(false);
+    setEditingSession(null);
+    setSessionFormError("");
+  }
 
   return (
     <RequireAuth>
@@ -118,6 +247,211 @@ export default function ClassDetailPage() {
                 </button>
               </div>
             </div>
+
+            <section className="mt-8">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h2 className="text-xl font-semibold">{t("sessions")}</h2>
+                <button
+                  type="button"
+                  onClick={openCreateSession}
+                  className="rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-medium text-white"
+                >
+                  {t("createSession")}
+                </button>
+              </div>
+
+              {creatingSession || editingSession ? (
+                <form
+                  className="mt-4 rounded-xl border border-[#e2e8f0] bg-white p-5"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    setSessionFormError("");
+                    saveSessionMutation.mutate();
+                  }}
+                >
+                  <h3 className="font-semibold">{editingSession ? t("editSession") : t("createSession")}</h3>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <label className="text-sm font-medium">
+                      {t("startsAt")}
+                      <input
+                        type="datetime-local"
+                        value={sessionStartsAt}
+                        onChange={(event) => setSessionStartsAt(event.target.value)}
+                        className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                      />
+                    </label>
+                    <label className="text-sm font-medium">
+                      {t("endsAt")}
+                      <input
+                        type="datetime-local"
+                        value={sessionEndsAt}
+                        onChange={(event) => setSessionEndsAt(event.target.value)}
+                        className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                      />
+                    </label>
+                    <label className="text-sm font-medium">
+                      {t("status")}
+                      <select
+                        value={sessionStatus}
+                        onChange={(event) => setSessionStatus(event.target.value as ClassSessionStatus)}
+                        className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                      >
+                        <option value="SCHEDULED">{t("scheduled")}</option>
+                        <option value="HELD">{t("held")}</option>
+                        <option value="CANCELLED">{t("cancelled")}</option>
+                      </select>
+                    </label>
+                    <label className="text-sm font-medium">
+                      {t("topic")}
+                      <input
+                        value={sessionTopic}
+                        maxLength={201}
+                        onChange={(event) => setSessionTopic(event.target.value)}
+                        className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                      />
+                    </label>
+                  </div>
+                  <FormError message={sessionFormError} />
+                  <div className="mt-4 flex gap-2">
+                    <button
+                      type="submit"
+                      disabled={saveSessionMutation.isPending}
+                      className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+                    >
+                      {saveSessionMutation.isPending ? t("saving") : t("save")}
+                    </button>
+                    <button type="button" onClick={closeSessionForm} className="rounded-lg border border-[#cbd5e1] px-4 py-2 text-sm">
+                      {t("cancel")}
+                    </button>
+                  </div>
+                </form>
+              ) : null}
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <label className="text-sm font-medium">
+                  {t("from")}
+                  <input
+                    type="date"
+                    value={from}
+                    onChange={(event) => {
+                      setSessionPage(1);
+                      setFrom(event.target.value);
+                    }}
+                    className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                  />
+                </label>
+                <label className="text-sm font-medium">
+                  {t("to")}
+                  <input
+                    type="date"
+                    value={to}
+                    onChange={(event) => {
+                      setSessionPage(1);
+                      setTo(event.target.value);
+                    }}
+                    className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                  />
+                </label>
+              </div>
+
+              {sessions.isLoading ? <p className="mt-4 text-sm text-[#64748b]">{t("loading")}</p> : null}
+              {sessions.isError ? (
+                <section role="alert" className="mt-4 rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-5">
+                  <FormError message={sessions.error instanceof Error ? sessions.error.message : t("loadError")} />
+                  <button type="button" onClick={() => sessions.refetch()} className="mt-3 text-sm font-medium underline">
+                    {t("retry")}
+                  </button>
+                </section>
+              ) : null}
+              {sessions.data ? (
+                <>
+                  {sessions.data.items.length === 0 ? (
+                    <div className="mt-4 rounded-xl border border-[#e2e8f0] bg-white p-5">
+                      <p className="font-medium">{t("noSessions")}</p>
+                      <p className="mt-1 text-sm text-[#64748b]">{t("noSessionsDescription")}</p>
+                    </div>
+                  ) : (
+                    <div className="mt-4 overflow-hidden rounded-xl border border-[#e2e8f0] bg-white">
+                      {sessions.data.items.map((record) => (
+                        <article key={record.id} className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e2e8f0] p-4 last:border-b-0">
+                          <div>
+                            <Link
+                              href={`/${locale}/home/classes/${params.id}/sessions/${record.id}`}
+                              className="font-semibold text-indigo-700"
+                            >
+                              {record.topic || t("session")}
+                            </Link>
+                            <time className="mt-1 block text-sm text-[#64748b]" dateTime={record.startsAt}>
+                              {formatSessionDate(record.startsAt, locale)}
+                              {record.endsAt ? ` – ${formatSessionDate(record.endsAt, locale)}` : ""}
+                            </time>
+                            <span className="mt-2 inline-block rounded-full bg-[#f1f5f9] px-2.5 py-1 text-xs font-medium">
+                              {record.status === "HELD" ? t("held") : record.status === "CANCELLED" ? t("cancelled") : t("scheduled")}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            <Link
+                              href={`/${locale}/home/classes/${params.id}/sessions/${record.id}`}
+                              className="rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
+                            >
+                              {t("viewAttendance")}
+                            </Link>
+                            <button type="button" onClick={() => openEditSession(record)} className="rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm">
+                              {t("edit")}
+                            </button>
+                            {record.status !== "CANCELLED" ? (
+                              <button
+                                type="button"
+                                disabled={cancelSessionMutation.isPending}
+                                onClick={() => {
+                                  if (window.confirm(t("cancelSessionConfirm"))) cancelSessionMutation.mutate(record);
+                                }}
+                                className="rounded-lg border border-[#fde68a] px-3 py-2 text-sm text-[#92400e]"
+                              >
+                                {t("cancelSession")}
+                              </button>
+                            ) : null}
+                            <button
+                              type="button"
+                              disabled={deleteSessionMutation.isPending}
+                              onClick={() => {
+                                if (window.confirm(t("deleteSessionConfirm"))) deleteSessionMutation.mutate(record.id);
+                              }}
+                              className="rounded-lg border border-[#fecdd3] px-3 py-2 text-sm text-[#be123c]"
+                            >
+                              {t("delete")}
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-4 flex items-center justify-between text-sm">
+                    <span>{t("totalCount", { count: sessions.data.totalCount })}</span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        disabled={sessionPage <= 1}
+                        onClick={() => setSessionPage((value) => value - 1)}
+                        className="rounded-lg border px-3 py-2 disabled:opacity-40"
+                      >
+                        {t("previous")}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={sessionPage * SESSION_LIMIT >= sessions.data.totalCount}
+                        onClick={() => setSessionPage((value) => value + 1)}
+                        className="rounded-lg border px-3 py-2 disabled:opacity-40"
+                      >
+                        {t("next")}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : null}
+              <FormError message={cancelSessionMutation.error instanceof Error ? cancelSessionMutation.error.message : null} />
+              <FormError message={deleteSessionMutation.error instanceof Error ? deleteSessionMutation.error.message : null} />
+            </section>
 
             <section className="mt-8">
               <h2 className="text-xl font-semibold">{t("enrolledStudents")}</h2>
