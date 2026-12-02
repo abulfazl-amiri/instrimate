@@ -13,9 +13,11 @@ import {
 import {
   AuthApiError,
   authRequest,
-  fetchCurrentUser,
   type AuthUser,
 } from "./auth-api";
+import { GraphQLRequestError } from "./graphql-client";
+import { queryKeys } from "./query-keys";
+import { fetchCurrentUser } from "./user-operations";
 
 type AuthStatus = "loading" | "authenticated" | "unauthenticated" | "error";
 
@@ -24,9 +26,12 @@ type AuthContextValue = {
   token: string | null;
   user: AuthUser | null;
   error: string | null;
+  updateUser: (user: AuthUser, expectedUserId: string) => void;
   authenticate: (token: string) => Promise<void>;
   signOut: () => Promise<void>;
   retrySession: () => void;
+  refreshAccessToken: (failedToken: string) => Promise<string>;
+  handleUnauthorized: (failedToken: string) => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -39,6 +44,85 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const sessionRequest = useRef(0);
+  const tokenRef = useRef<string | null>(null);
+  const refreshRequest = useRef<Promise<string> | null>(null);
+  const userRef = useRef<AuthUser | null>(null);
+
+  const updateToken = useCallback((nextToken: string | null) => {
+    tokenRef.current = nextToken;
+    setToken(nextToken);
+  }, []);
+
+  const updateCurrentUserState = useCallback((nextUser: AuthUser | null) => {
+    userRef.current = nextUser;
+    setUser(nextUser);
+  }, []);
+
+  const refreshAccessToken = useCallback(
+    async (failedToken: string): Promise<string> => {
+      const currentToken = tokenRef.current;
+      if (!currentToken) throw new AuthApiError("Your session has ended", 401);
+      if (currentToken !== failedToken) return currentToken;
+      if (refreshRequest.current) return refreshRequest.current;
+
+      const requestId = sessionRequest.current;
+      const refresh = (async () => {
+        try {
+          const tokens = await authRequest<{ token: string }>("refresh");
+          if (requestId !== sessionRequest.current) {
+            throw new Error("The session changed while refreshing the access token");
+          }
+          updateToken(tokens.token);
+          setError(null);
+          setStatus("authenticated");
+          return tokens.token;
+        } catch (cause) {
+          if (requestId === sessionRequest.current) {
+            if (cause instanceof AuthApiError && (cause.status === 401 || cause.status === 403)) {
+              updateToken(null);
+              updateCurrentUserState(null);
+              setStatus("unauthenticated");
+              queryClient.removeQueries();
+            } else {
+              setError(cause instanceof Error ? cause.message : "Unable to refresh the session");
+              setStatus("error");
+            }
+          }
+          throw cause;
+        }
+      })();
+      refreshRequest.current = refresh;
+
+      try {
+        return await refresh;
+      } finally {
+        if (refreshRequest.current === refresh) refreshRequest.current = null;
+      }
+    },
+    [queryClient, updateCurrentUserState, updateToken],
+  );
+
+  const handleUnauthorized = useCallback(
+    (failedToken: string) => {
+      if (tokenRef.current !== failedToken) return;
+      sessionRequest.current += 1;
+      updateToken(null);
+      updateCurrentUserState(null);
+      setError(null);
+      setStatus("unauthenticated");
+      queryClient.removeQueries();
+    },
+    [queryClient, updateCurrentUserState, updateToken],
+  );
+
+  const updateUser = useCallback(
+    (nextUser: AuthUser, expectedUserId: string) => {
+      if (userRef.current?.id !== expectedUserId) return;
+      updateCurrentUserState(nextUser);
+      queryClient.setQueryData(queryKeys.currentUser, nextUser);
+    },
+    [queryClient, updateCurrentUserState],
+  );
 
   useEffect(() => {
     let active = true;
@@ -51,21 +135,27 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
         const tokens = await authRequest<{ token: string }>("refresh");
         const currentUser = await fetchCurrentUser(tokens.token);
         if (!active || requestId !== sessionRequest.current) return;
-        setToken(tokens.token);
-        setUser(currentUser);
+        updateToken(tokens.token);
+        updateCurrentUserState(currentUser);
         setStatus("authenticated");
-        queryClient.setQueryData(["current-user"], currentUser);
+        queryClient.setQueryData(queryKeys.currentUser, currentUser);
       } catch (cause) {
         if (!active || requestId !== sessionRequest.current) return;
-        if (!(cause instanceof AuthApiError) || (cause.status !== 401 && cause.status !== 403)) {
+        const unauthorized =
+          (cause instanceof AuthApiError && (cause.status === 401 || cause.status === 403)) ||
+          (cause instanceof GraphQLRequestError &&
+            (cause.isUnauthorized || cause.graphQLErrors.some(
+              ({ extensions }) => extensions?.statusCode === 403 || extensions?.code === "FORBIDDEN",
+            )));
+        if (!unauthorized) {
           setError(cause instanceof Error ? cause.message : "Unable to restore the session");
           setStatus("error");
           return;
         }
-        setToken(null);
-        setUser(null);
+        updateToken(null);
+        updateCurrentUserState(null);
         setStatus("unauthenticated");
-        queryClient.removeQueries({ queryKey: ["current-user"] });
+        queryClient.removeQueries();
       }
     }
 
@@ -73,7 +163,7 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
     return () => {
       active = false;
     };
-  }, [queryClient, retryCount]);
+  }, [queryClient, retryCount, updateCurrentUserState, updateToken]);
 
   const authenticate = useCallback(
     async (accessToken: string) => {
@@ -82,17 +172,21 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
       try {
         currentUser = await fetchCurrentUser(accessToken);
       } catch (cause) {
-        if (requestId === sessionRequest.current) setStatus("unauthenticated");
+        if (requestId === sessionRequest.current) {
+          updateToken(null);
+          updateCurrentUserState(null);
+          setStatus("unauthenticated");
+        }
         throw cause;
       }
       if (requestId !== sessionRequest.current) return;
-      setToken(accessToken);
-      setUser(currentUser);
+      updateToken(accessToken);
+      updateCurrentUserState(currentUser);
       setError(null);
       setStatus("authenticated");
-      queryClient.setQueryData(["current-user"], currentUser);
+      queryClient.setQueryData(queryKeys.currentUser, currentUser);
     },
-    [queryClient],
+    [queryClient, updateCurrentUserState, updateToken],
   );
 
   const signOut = useCallback(async () => {
@@ -103,18 +197,40 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
       if (!(cause instanceof AuthApiError) || cause.status !== 401) throw cause;
     }
     if (requestId !== sessionRequest.current) return;
-    setToken(null);
-    setUser(null);
+    updateToken(null);
+    updateCurrentUserState(null);
     setError(null);
     setStatus("unauthenticated");
-    queryClient.removeQueries({ queryKey: ["current-user"] });
-  }, [queryClient]);
+    queryClient.removeQueries();
+  }, [queryClient, updateCurrentUserState, updateToken]);
 
   const retrySession = useCallback(() => setRetryCount((count) => count + 1), []);
 
   const value = useMemo(
-    () => ({ status, token, user, error, authenticate, signOut, retrySession }),
-    [status, token, user, error, authenticate, signOut, retrySession],
+    () => ({
+      status,
+      token,
+      user,
+      error,
+      updateUser,
+      authenticate,
+      signOut,
+      retrySession,
+      refreshAccessToken,
+      handleUnauthorized,
+    }),
+    [
+      status,
+      token,
+      user,
+      error,
+      updateUser,
+      authenticate,
+      signOut,
+      retrySession,
+      refreshAccessToken,
+      handleUnauthorized,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
