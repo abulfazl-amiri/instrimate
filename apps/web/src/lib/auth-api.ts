@@ -45,24 +45,3 @@ export async function authRequest<T>(
   });
   return readResponse<T>(response);
 }
-
-export async function fetchCurrentUser(token: string): Promise<AuthUser> {
-  const response = await fetch("/graphql", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({ query: "query CurrentUser { me { id name email } }" }),
-  });
-  const result = await readResponse<{
-    data?: { me?: AuthUser };
-    errors?: Array<{ message: string }>;
-  }>(response);
-
-  if (result.errors?.length || !result.data?.me) {
-    throw new AuthApiError(result.errors?.[0]?.message ?? "Unable to load your account", 500);
-  }
-
-  return result.data.me;
-}
