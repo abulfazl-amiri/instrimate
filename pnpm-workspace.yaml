@@ -2,8 +2,8 @@ packages:
   - "apps/*"
   - "packages/*"
 overrides:
-  "@expo/fingerprint>minimatch": "11.0.1"
-  "@swc/cli>minimatch": "11.0.1"
+  "@expo/fingerprint>minimatch": "11.0.10"
+  "@swc/cli>minimatch": "11.0.10"
 allowBuilds:
   esbuild: true
   "@prisma/client": true
