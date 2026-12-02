@@ -69,15 +69,15 @@ export default function HomePage() {
           </Link>
           <nav aria-label={t("navigation")} className="mt-10 space-y-1">
             {[
-              ["overview", "#overview"],
-              ["classes", "#classes"],
-              ["students", "#students"],
-              ["sessions", "#sessions"],
-              ["account", "#account"],
-            ].map(([label, hash]) => (
+              ["overview", "/home#overview"],
+              ["classes", "/home/classes"],
+              ["students", "/home/students"],
+              ["sessions", "/home#sessions"],
+              ["account", "/home#account"],
+            ].map(([label, path]) => (
               <Link
                 key={label}
-                href={`/${locale}/home${hash}`}
+                href={`/${locale}${path}`}
                 className="block rounded-lg px-3 py-2.5 text-sm font-medium text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]"
               >
                 {t(label)}
@@ -106,14 +106,14 @@ export default function HomePage() {
               </Link>
               <nav aria-label={t("navigation")} className="flex gap-1 text-xs sm:text-sm lg:hidden">
                 {[
-                  ["overview", "#overview"],
-                  ["classes", "#classes"],
-                  ["students", "#students"],
-                  ["sessions", "#sessions"],
-                ].map(([label, hash]) => (
+                  ["overview", "/home#overview"],
+                  ["classes", "/home/classes"],
+                  ["students", "/home/students"],
+                  ["sessions", "/home#sessions"],
+                ].map(([label, path]) => (
                   <Link
                     key={label}
-                    href={`/${locale}/home${hash}`}
+                    href={`/${locale}${path}`}
                     className="rounded-md px-2 py-2 text-[#475569]"
                   >
                     {t(label)}
