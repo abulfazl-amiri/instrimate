@@ -53,12 +53,19 @@ export default function SigninPage() {
         title={t("signinTitle")}
         description={t("signinDescription")}
         footer={
-          <p>
-            {t("needAccount")}{" "}
-            <Link className="font-medium text-indigo-700 underline" href={`/${locale}/signup`}>
-              {t("signupLink")}
-            </Link>
-          </p>
+          <div className="space-y-2">
+            <p>
+              <Link className="font-medium text-indigo-700 underline" href={`/${locale}/forgot-password`}>
+                {t("forgotPassword")}
+              </Link>
+            </p>
+            <p>
+              {t("needAccount")}{" "}
+              <Link className="font-medium text-indigo-700 underline" href={`/${locale}/signup`}>
+                {t("signupLink")}
+              </Link>
+            </p>
+          </div>
         }
       >
         <form className="space-y-4" onSubmit={handleSubmit((input) => signin.mutate(input))}>

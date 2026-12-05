@@ -2,6 +2,8 @@ export type AuthUser = {
   id: string;
   name: string;
   email: string;
+  role: "ADMIN" | "TEACHER";
+  status: "ACTIVE" | "SUSPENDED" | "DELETED";
 };
 
 export type AuthTokens = {
@@ -36,11 +38,15 @@ async function readResponse<T>(response: Response): Promise<T> {
 export async function authRequest<T>(
   path: string,
   body?: Record<string, string>,
+  accessToken?: string,
 ): Promise<T> {
   const response = await fetch(`/api/v1/auth/${path}`, {
     method: "POST",
     credentials: "include",
-    headers: body ? { "Content-Type": "application/json" } : undefined,
+    headers: {
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    },
     body: body ? JSON.stringify(body) : undefined,
   });
   return readResponse<T>(response);

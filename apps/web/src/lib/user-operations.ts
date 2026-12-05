@@ -10,6 +10,8 @@ export const CURRENT_USER_QUERY = `
       id
       name
       email
+      role
+      status
     }
   }
 `;

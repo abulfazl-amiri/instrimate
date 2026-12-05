@@ -82,7 +82,10 @@ export default function HomePage() {
               ["classes", "/home/classes"],
               ["students", "/home/students"],
               ["sessions", "/home#sessions"],
-              ["account", "/home#account"],
+              ["account", "/home/account"],
+              ...(user?.role === "ADMIN" ? [["admin", "/home/admin/users"] as [string, string]] : []),
+              ["account", "/home/account"],
+              ...(user?.role === "ADMIN" ? [["admin", "/home/admin/users"] as [string, string]] : []),
             ].map(([label, path]) => (
               <Link
                 key={label}
