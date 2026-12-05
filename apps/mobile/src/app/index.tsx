@@ -18,6 +18,7 @@ import {
   type ApiError,
 } from "../lib/api";
 import { useAuth } from "../lib/auth-context";
+import { useLocalization } from "../lib/localization";
 
 type Screen = "signin" | "signup" | "verify";
 
@@ -28,8 +29,62 @@ type Me = {
   };
 };
 
+function LanguageSelector() {
+  const { locale, setLocale, t, directionStyle } = useLocalization();
+
+  return (
+    <View style={[styles.languageRow, directionStyle]}>
+      <Text style={styles.languageLabel}>{t("language")}</Text>
+      <View style={[styles.languageButtons, directionStyle]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ selected: locale === "fa" }}
+          style={[
+            styles.languageButton,
+            locale === "fa" && styles.languageButtonActive,
+          ]}
+          onPress={() => void setLocale("fa")}
+        >
+          <Text
+            style={[
+              styles.languageButtonText,
+              locale === "fa" && styles.languageButtonTextActive,
+            ]}
+          >
+            {t("dari")}
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ selected: locale === "en" }}
+          style={[
+            styles.languageButton,
+            locale === "en" && styles.languageButtonActive,
+          ]}
+          onPress={() => void setLocale("en")}
+        >
+          <Text
+            style={[
+              styles.languageButtonText,
+              locale === "en" && styles.languageButtonTextActive,
+            ]}
+          >
+            {t("english")}
+          </Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
 export default function IndexScreen() {
   const { accessToken, isLoading, setSession, signOut } = useAuth();
+  const {
+    t,
+    directionStyle,
+    textStyle,
+    writingDirectionStyle,
+  } = useLocalization();
   const [screen, setScreen] = useState<Screen>("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -51,7 +106,7 @@ export default function IndexScreen() {
 
   if (isLoading) {
     return (
-      <View style={styles.centered}>
+      <View style={[styles.centered, directionStyle]}>
         <ActivityIndicator color="#0D9488" />
       </View>
     );
@@ -59,13 +114,19 @@ export default function IndexScreen() {
 
   if (accessToken) {
     return (
-      <ScrollView contentContainerStyle={styles.signedIn}>
-        <Text style={styles.title}>Instrimate</Text>
-        <Text style={styles.message}>
-          {profile ? `Welcome, ${profile.name}` : "Loading your account..."}
+      <ScrollView
+        style={directionStyle}
+        contentContainerStyle={[styles.signedIn, directionStyle]}
+      >
+        <LanguageSelector />
+        <Text style={styles.title}>{t("appName")}</Text>
+        <Text style={[styles.message, textStyle]}>
+          {profile
+            ? t("welcome", { name: profile.name })
+            : t("loadingAccount")}
         </Text>
-        {profile ? <Text style={styles.caption}>{profile.email}</Text> : null}
-        {error ? <Text style={styles.error}>{error}</Text> : null}
+        {profile ? <Text style={[styles.caption, textStyle]}>{profile.email}</Text> : null}
+        {error ? <Text style={[styles.error, textStyle]}>{error}</Text> : null}
         <Pressable
           style={({ pressed }) => [
             styles.button,
@@ -74,7 +135,7 @@ export default function IndexScreen() {
           ]}
           onPress={() => void signOut()}
         >
-          <Text style={styles.secondaryButtonText}>Sign out</Text>
+          <Text style={styles.secondaryButtonText}>{t("signOut")}</Text>
         </Pressable>
       </ScrollView>
     );
@@ -88,14 +149,18 @@ export default function IndexScreen() {
       if (screen === "signup") {
         await signUp(name.trim(), email.trim().toLowerCase(), password);
         setScreen("verify");
-        setMessage("Check your inbox for a 6-digit verification code.");
+        setMessage(t("checkInbox"));
       } else if (screen === "verify") {
         await setSession(await verifyEmail(email.trim().toLowerCase(), code));
       } else {
         await setSession(await signIn(email.trim().toLowerCase(), password));
       }
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Authentication failed");
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : t("authenticationFailed"),
+      );
     } finally {
       setBusy(false);
     }
@@ -109,48 +174,57 @@ export default function IndexScreen() {
       const result = await resendVerification(email.trim().toLowerCase());
       setMessage(
         result.retryAfterSeconds > 0
-          ? `You can resend in ${result.retryAfterSeconds} seconds.`
-          : "A new verification code has been sent.",
+          ? t("resendAvailable", { seconds: result.retryAfterSeconds })
+          : t("verificationResent"),
       );
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not resend the code");
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : t("couldNotResend"),
+      );
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>Instrimate</Text>
-      <Text style={styles.heading}>
+    <ScrollView
+      style={directionStyle}
+      contentContainerStyle={[styles.container, directionStyle]}
+      keyboardShouldPersistTaps="handled"
+    >
+      <LanguageSelector />
+      <Text style={styles.title}>{t("appName")}</Text>
+      <Text style={[styles.heading, textStyle]}>
         {screen === "signup"
-          ? "Create your account"
+          ? t("createAccount")
           : screen === "verify"
-            ? "Verify your email"
-            : "Welcome back"}
+            ? t("verifyEmailHeading")
+            : t("welcomeBack")}
       </Text>
 
       {screen === "signup" ? (
         <TextInput
           value={name}
           onChangeText={setName}
-          placeholder="Name"
+          placeholder={t("name")}
           autoCapitalize="words"
-          style={styles.input}
+          style={[styles.input, writingDirectionStyle]}
         />
       ) : null}
 
       {screen === "verify" ? (
-        <Text style={styles.caption}>Code sent to {email}</Text>
+        <Text style={[styles.caption, textStyle]}>{t("codeSentTo", { email })}</Text>
       ) : (
         <TextInput
           value={email}
           onChangeText={setEmail}
-          placeholder="Email"
+          placeholder={t("email")}
           keyboardType="email-address"
           autoCapitalize="none"
           autoComplete="email"
-          style={styles.input}
+          style={[styles.input, writingDirectionStyle]}
         />
       )}
 
@@ -158,24 +232,24 @@ export default function IndexScreen() {
         <TextInput
           value={code}
           onChangeText={setCode}
-          placeholder="6-digit code"
+          placeholder={t("verificationCode")}
           keyboardType="number-pad"
           maxLength={6}
-          style={styles.input}
+          style={[styles.input, writingDirectionStyle]}
         />
       ) : (
         <TextInput
           value={password}
           onChangeText={setPassword}
-          placeholder="Password"
+          placeholder={t("password")}
           secureTextEntry
           autoComplete="password"
-          style={styles.input}
+          style={[styles.input, writingDirectionStyle]}
         />
       )}
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      {message ? <Text style={styles.message}>{message}</Text> : null}
+      {error ? <Text style={[styles.error, textStyle]}>{error}</Text> : null}
+      {message ? <Text style={[styles.message, textStyle]}>{message}</Text> : null}
 
       <Pressable
         disabled={busy}
@@ -190,17 +264,17 @@ export default function IndexScreen() {
         ) : (
           <Text style={styles.buttonText}>
             {screen === "signup"
-              ? "Create account"
+              ? t("createAccountButton")
               : screen === "verify"
-                ? "Verify email"
-                : "Sign in"}
+                ? t("verifyEmailButton")
+                : t("signIn")}
           </Text>
         )}
       </Pressable>
 
       {screen === "verify" ? (
         <Pressable disabled={busy} onPress={() => void resend()}>
-          <Text style={styles.link}>Resend code</Text>
+          <Text style={[styles.link, textStyle]}>{t("resendCode")}</Text>
         </Pressable>
       ) : (
         <Pressable
@@ -210,8 +284,10 @@ export default function IndexScreen() {
             setMessage("");
           }}
         >
-          <Text style={styles.link}>
-            {screen === "signin" ? "Create an account" : "Already have an account"}
+          <Text style={[styles.link, textStyle]}>
+            {screen === "signin"
+              ? t("createAccountLink")
+              : t("alreadyHaveAccount")}
           </Text>
         </Pressable>
       )}
@@ -220,6 +296,42 @@ export default function IndexScreen() {
 }
 
 const styles = StyleSheet.create({
+  languageRow: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 20,
+  },
+  languageLabel: {
+    color: "#64748B",
+    fontSize: 14,
+  },
+  languageButtons: {
+    flexDirection: "row",
+  },
+  languageButton: {
+    minWidth: 72,
+    height: 36,
+    borderWidth: 1,
+    borderColor: "#CBD5E1",
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 10,
+  },
+  languageButtonActive: {
+    borderColor: "#0D9488",
+    backgroundColor: "#CCFBF1",
+  },
+  languageButtonText: {
+    color: "#475569",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  languageButtonTextActive: {
+    color: "#0F766E",
+  },
   centered: {
     flex: 1,
     alignItems: "center",
