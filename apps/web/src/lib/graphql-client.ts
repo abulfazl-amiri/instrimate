@@ -81,6 +81,7 @@ async function requestWithToken<TData, TVariables extends object | undefined>(
   try {
     response = await fetch("/graphql", {
       method: "POST",
+      credentials: "include",
       headers,
       body: JSON.stringify(variables === undefined ? { query } : { query, variables }),
     });

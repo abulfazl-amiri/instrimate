@@ -1,5 +1,6 @@
 export const queryKeys = {
   currentUser: ["current-user"] as const,
+  mySessions: (token: string) => ["my-sessions", token] as const,
   teacherDashboard: (token: string) => ["teacher-dashboard", token] as const,
   classes: (token: string, page?: number, status?: string, search?: string) =>
     ["classes", token, page, status, search] as const,

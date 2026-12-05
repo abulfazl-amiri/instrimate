@@ -34,6 +34,10 @@ describe("class schedules", () => {
     const ownedClass = await t.prisma.class.create({
       data: { teacherId: teacher.id, name: "Algebra" },
     });
+    const startsAt = new Date();
+    startsAt.setUTCDate(startsAt.getUTCDate() + 1);
+    const endsAt = new Date(startsAt);
+    endsAt.setUTCDate(endsAt.getUTCDate() + 3);
 
     const schedule = expectGqlOk(
       await gql<{ createClassSchedule: { id: string; classId: string } }>(t, CREATE_SCHEDULE, {
@@ -43,8 +47,8 @@ describe("class schedules", () => {
             classId: ownedClass.id,
             frequency: "DAILY",
             interval: 1,
-            startsAt: "2026-12-01T09:00:00.000Z",
-            endsAt: "2026-12-04T09:00:00.000Z",
+            startsAt: startsAt.toISOString(),
+            endsAt: endsAt.toISOString(),
             timezone: "UTC",
             durationMinutes: 60,
           },
