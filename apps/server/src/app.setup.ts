@@ -19,7 +19,17 @@ export function configureApp(app: INestApplication): INestApplication {
     ...(configuredOrigins ?? []),
     ...(process.env.CLIENT_URL ? [new URL(process.env.CLIENT_URL).origin] : []),
   ];
-  app.enableCors({ origin: allowedOrigins, credentials: true });
+  app.enableCors({
+    origin: allowedOrigins,
+    credentials: true,
+    allowedHeaders: [
+      "Authorization",
+      "Content-Type",
+      "X-Client-Type",
+      "X-Refresh-Token",
+      "X-Sudo-Token",
+    ],
+  });
   app.use(cookieParser());
   app.useGlobalFilters(new ApiExceptionFilter());
 
