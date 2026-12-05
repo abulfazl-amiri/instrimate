@@ -150,3 +150,222 @@ export async function graphql<T>(
   }
   return result.body?.data as T;
 }
+
+export type PaginatedResult<T> = {
+  items: T[];
+  totalCount: number;
+  page: number;
+  limit: number;
+};
+
+export type ClassRecord = {
+  id: string;
+  name: string;
+  description: string | null;
+  status: "ACTIVE" | "ARCHIVED";
+};
+
+export type ClassDetail = ClassRecord & {
+  students: StudentRecord[];
+};
+
+export type StudentRecord = {
+  id: string;
+  name: string;
+  phone: string | null;
+  guardianName: string | null;
+  guardianPhone: string | null;
+};
+
+export type StudentDetail = StudentRecord & {
+  classes: ClassRecord[];
+};
+
+const CLASS_FIELDS = `
+  id
+  name
+  description
+  status
+`;
+
+const STUDENT_FIELDS = `
+  id
+  name
+  phone
+  guardianName
+  guardianPhone
+`;
+
+export async function fetchClasses(
+  accessToken: string,
+  filter: { page: number; limit: number; status?: "ACTIVE" | "ARCHIVED" },
+): Promise<PaginatedResult<ClassRecord>> {
+  const result = await graphql<{ classes: PaginatedResult<ClassRecord> }>(
+    `query RosterClasses($filter: ClassFilterInput) {
+      classes(filter: $filter) {
+        items { ${CLASS_FIELDS} }
+        totalCount page limit
+      }
+    }`,
+    accessToken,
+    { filter },
+  );
+  return result.classes;
+}
+
+export async function fetchClass(accessToken: string, id: string): Promise<ClassDetail> {
+  const result = await graphql<{ class: ClassDetail }>(
+    `query RosterClass($id: ID!) {
+      class(id: $id) {
+        ${CLASS_FIELDS}
+        students { ${STUDENT_FIELDS} }
+      }
+    }`,
+    accessToken,
+    { id },
+  );
+  return result.class;
+}
+
+export async function createClass(
+  accessToken: string,
+  input: { name: string; description: string | null },
+): Promise<ClassRecord> {
+  const result = await graphql<{ createClass: ClassRecord }>(
+    `mutation RosterCreateClass($input: CreateClassInput!) {
+      createClass(input: $input) { ${CLASS_FIELDS} }
+    }`,
+    accessToken,
+    { input },
+  );
+  return result.createClass;
+}
+
+export async function updateClass(
+  accessToken: string,
+  id: string,
+  input: { name?: string; description?: string | null; status?: "ACTIVE" | "ARCHIVED" },
+): Promise<ClassRecord> {
+  const result = await graphql<{ updateClass: ClassRecord }>(
+    `mutation RosterUpdateClass($id: ID!, $input: UpdateClassInput!) {
+      updateClass(id: $id, input: $input) { ${CLASS_FIELDS} }
+    }`,
+    accessToken,
+    { id, input },
+  );
+  return result.updateClass;
+}
+
+export async function deleteClass(accessToken: string, id: string): Promise<void> {
+  await graphql<{ deleteClass: boolean }>(
+    `mutation RosterDeleteClass($id: ID!) { deleteClass(id: $id) }`,
+    accessToken,
+    { id },
+  );
+}
+
+export async function fetchStudents(
+  accessToken: string,
+  filter: { page: number; limit: number; search?: string },
+): Promise<PaginatedResult<StudentRecord>> {
+  const result = await graphql<{ students: PaginatedResult<StudentRecord> }>(
+    `query RosterStudents($filter: StudentFilterInput) {
+      students(filter: $filter) {
+        items { ${STUDENT_FIELDS} }
+        totalCount page limit
+      }
+    }`,
+    accessToken,
+    { filter },
+  );
+  return result.students;
+}
+
+export async function fetchStudent(accessToken: string, id: string): Promise<StudentDetail> {
+  const result = await graphql<{ student: StudentDetail }>(
+    `query RosterStudent($id: ID!) {
+      student(id: $id) {
+        ${STUDENT_FIELDS}
+        classes { ${CLASS_FIELDS} }
+      }
+    }`,
+    accessToken,
+    { id },
+  );
+  return result.student;
+}
+
+export async function createStudent(
+  accessToken: string,
+  input: {
+    name: string;
+    phone: string | null;
+    guardianName: string | null;
+    guardianPhone: string | null;
+  },
+): Promise<StudentRecord> {
+  const result = await graphql<{ createStudent: StudentRecord }>(
+    `mutation RosterCreateStudent($input: CreateStudentInput!) {
+      createStudent(input: $input) { ${STUDENT_FIELDS} }
+    }`,
+    accessToken,
+    { input },
+  );
+  return result.createStudent;
+}
+
+export async function updateStudent(
+  accessToken: string,
+  id: string,
+  input: {
+    name?: string;
+    phone?: string | null;
+    guardianName?: string | null;
+    guardianPhone?: string | null;
+  },
+): Promise<StudentRecord> {
+  const result = await graphql<{ updateStudent: StudentRecord }>(
+    `mutation RosterUpdateStudent($id: ID!, $input: UpdateStudentInput!) {
+      updateStudent(id: $id, input: $input) { ${STUDENT_FIELDS} }
+    }`,
+    accessToken,
+    { id, input },
+  );
+  return result.updateStudent;
+}
+
+export async function deleteStudent(accessToken: string, id: string): Promise<void> {
+  await graphql<{ deleteStudent: boolean }>(
+    `mutation RosterDeleteStudent($id: ID!) { deleteStudent(id: $id) }`,
+    accessToken,
+    { id },
+  );
+}
+
+export async function enrollStudent(
+  accessToken: string,
+  classId: string,
+  studentId: string,
+): Promise<void> {
+  await graphql<{ enrollStudent: boolean }>(
+    `mutation RosterEnroll($classId: ID!, $studentId: ID!) {
+      enrollStudent(classId: $classId, studentId: $studentId)
+    }`,
+    accessToken,
+    { classId, studentId },
+  );
+}
+
+export async function unenrollStudent(
+  accessToken: string,
+  classId: string,
+  studentId: string,
+): Promise<void> {
+  await graphql<{ unenrollStudent: boolean }>(
+    `mutation RosterUnenroll($classId: ID!, $studentId: ID!) {
+      unenrollStudent(classId: $classId, studentId: $studentId)
+    }`,
+    accessToken,
+    { classId, studentId },
+  );
+}
