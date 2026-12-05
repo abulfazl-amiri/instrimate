@@ -17,9 +17,10 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start --tunnel",
-    "android": "expo start --tunnel --android",
-    "ios": "expo start --tunnel --ios",
+    "start": "expo start --lan",
+    "start:tunnel": "expo start --tunnel",
+    "android": "expo start --lan --android",
+    "ios": "expo start --lan --ios",
     "web": "expo start --web",
     "build": "expo export --platform android",
     "typecheck": "tsc --noEmit",
