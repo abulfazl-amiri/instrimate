@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormError, RequireAuth } from "@/components/auth-ui";
+import { ClassSchedulesPanel } from "@/components/class-schedules-panel";
 import { useAuth } from "@/lib/auth-context";
 import {
   createClassSession,
@@ -247,6 +248,8 @@ export default function ClassDetailPage() {
                 </button>
               </div>
             </div>
+
+            <ClassSchedulesPanel classId={params.id} />
 
             <section className="mt-8">
               <div className="flex flex-wrap items-end justify-between gap-4">

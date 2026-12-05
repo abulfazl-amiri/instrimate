@@ -213,6 +213,7 @@ type Query {
   mySessions: [DeviceSession!]!
   student(id: ID!): Student!
   students(filter: StudentFilterInput): StudentsResult!
+  teacherDashboard(filter: TeacherDashboardFilterInput!): TeacherDashboard!
   user(id: ID!): User!
   users(filter: UserFilterInput): UsersResult!
 }
@@ -241,6 +242,38 @@ type StudentsResult {
   limit: Int!
   page: Int!
   totalCount: Int!
+}
+
+type TeacherDashboard {
+  activeClassCount: Int!
+  enrolledStudentCount: Int!
+  nextSession: TeacherDashboardSession
+  todaySessions: [TeacherDashboardSession!]!
+}
+
+type TeacherDashboardAttendanceSummary {
+  absent: Int!
+  enrolled: Int!
+  excused: Int!
+  late: Int!
+  present: Int!
+  unmarked: Int!
+}
+
+input TeacherDashboardFilterInput {
+  from: DateTime!
+  to: DateTime!
+}
+
+type TeacherDashboardSession {
+  attendance: TeacherDashboardAttendanceSummary!
+  classId: ID!
+  className: String!
+  endsAt: DateTime
+  id: ID!
+  startsAt: DateTime!
+  status: ClassSessionStatus!
+  topic: String
 }
 
 input UpdateClassInput {

@@ -17,6 +17,31 @@ export type StudentRecord = {
 
 export type ClassSessionStatus = "SCHEDULED" | "HELD" | "CANCELLED";
 
+export type ClassScheduleFrequency = "DAILY" | "WEEKLY" | "MONTHLY";
+
+export type ClassScheduleRecord = {
+  id: string;
+  classId: string;
+  frequency: ClassScheduleFrequency;
+  interval: number;
+  weekdays: number[];
+  startsAt: string;
+  endsAt: string | null;
+  timezone: string;
+  durationMinutes: number | null;
+  status: "ACTIVE" | "CANCELLED";
+};
+
+export type ClassScheduleInput = {
+  frequency: ClassScheduleFrequency;
+  interval: number;
+  weekdays: number[];
+  startsAt: string;
+  endsAt: string | null;
+  timezone: string;
+  durationMinutes: number | null;
+};
+
 export type ClassSessionRecord = {
   id: string;
   classId: string;
@@ -246,6 +271,101 @@ const CLASS_SESSION_FIELDS = `
   createdAt
   updatedAt
 `;
+
+const CLASS_SCHEDULE_FIELDS = `
+  id
+  classId
+  frequency
+  interval
+  weekdays
+  startsAt
+  endsAt
+  timezone
+  durationMinutes
+  status
+`;
+
+export async function fetchClassSchedules(context: RequestContext, classId: string) {
+  return graphqlRequest<
+    { classSchedules: ClassScheduleRecord[] },
+    { classId: string }
+  >(
+    `query RosterClassSchedules($classId: ID!) {
+      classSchedules(classId: $classId) { ${CLASS_SCHEDULE_FIELDS} }
+    }`,
+    { classId },
+    requestOptions(context),
+  ).then(({ classSchedules }) => classSchedules);
+}
+
+export async function createClassSchedule(
+  context: RequestContext,
+  input: ClassScheduleInput & { classId: string },
+) {
+  return graphqlRequest<
+    { createClassSchedule: ClassScheduleRecord },
+    { input: typeof input }
+  >(
+    `mutation RosterCreateClassSchedule($input: CreateClassScheduleInput!) {
+      createClassSchedule(input: $input) { ${CLASS_SCHEDULE_FIELDS} }
+    }`,
+    { input },
+    requestOptions(context),
+  ).then(({ createClassSchedule: record }) => record);
+}
+
+export async function updateClassSchedule(
+  context: RequestContext,
+  id: string,
+  input: ClassScheduleInput,
+) {
+  return graphqlRequest<
+    { updateClassSchedule: ClassScheduleRecord },
+    { id: string; input: typeof input }
+  >(
+    `mutation RosterUpdateClassSchedule($id: ID!, $input: UpdateClassScheduleInput!) {
+      updateClassSchedule(id: $id, input: $input) { ${CLASS_SCHEDULE_FIELDS} }
+    }`,
+    { id, input },
+    requestOptions(context),
+  ).then(({ updateClassSchedule: record }) => record);
+}
+
+export async function cancelClassSchedule(context: RequestContext, id: string) {
+  return graphqlRequest<
+    { cancelClassSchedule: ClassScheduleRecord },
+    { id: string }
+  >(
+    `mutation RosterCancelClassSchedule($id: ID!) {
+      cancelClassSchedule(id: $id) { ${CLASS_SCHEDULE_FIELDS} }
+    }`,
+    { id },
+    requestOptions(context),
+  ).then(({ cancelClassSchedule: record }) => record);
+}
+
+export async function deleteClassSchedule(context: RequestContext, id: string) {
+  await graphqlRequest<{ deleteClassSchedule: boolean }, { id: string }>(
+    `mutation RosterDeleteClassSchedule($id: ID!) {
+      deleteClassSchedule(id: $id)
+    }`,
+    { id },
+    requestOptions(context),
+  );
+}
+
+export async function generateClassScheduleOccurrences(context: RequestContext, id: string) {
+  return graphqlRequest<
+    { generateClassScheduleOccurrences: number },
+    { id: string }
+  >(
+    `mutation RosterGenerateClassScheduleOccurrences($id: ID!) {
+      generateClassScheduleOccurrences(id: $id)
+    }`,
+    { id },
+    requestOptions(context),
+  ).then(({ generateClassScheduleOccurrences: count }) => count);
+}
 
 export async function fetchClassSessions(
   context: RequestContext,

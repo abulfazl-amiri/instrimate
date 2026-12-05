@@ -14,6 +14,7 @@ import { ClassSessionsModule } from "./features/class-sessions/class-sessions.mo
 import { ClassSchedulesModule } from "./features/class-schedules/class-schedules.module.js";
 import { EnrollmentsModule } from "./features/enrollments/enrollments.module.js";
 import { StudentsModule } from "./features/students/students.module.js";
+import { TeacherDashboardModule } from "./features/teacher-dashboard/teacher-dashboard.module.js";
 import { UsersModule } from "./features/users/users.module.js";
 
 @Module({
@@ -33,6 +34,7 @@ import { UsersModule } from "./features/users/users.module.js";
     ClassSchedulesModule,
     StudentsModule,
     EnrollmentsModule,
+    TeacherDashboardModule,
   ],
   controllers: [AppController],
   providers: [AppResolver],
