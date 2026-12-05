@@ -49,6 +49,20 @@ describe("POST /auth/signin", () => {
     expectGqlOk(await gql(t, ME, { token: res.body.token }));
   });
 
+  it("returns refresh and access tokens for the mobile client", async () => {
+    const user = await createVerifiedUser(t);
+
+    const res = await post(t, `${AUTH}/signin`, {
+      email: user.email,
+      password: user.password,
+    }).set("X-Client-Type", "mobile");
+
+    expect(res.status).toBe(200);
+    expect(res.body.token).toEqual(expect.any(String));
+    expect(res.body.refreshToken).toEqual(expect.any(String));
+    expect(res.headers["set-cookie"]).toBeUndefined();
+  });
+
   it("accepts the email in any case", async () => {
     const user = await createVerifiedUser(t);
 
@@ -102,7 +116,21 @@ describe("POST /auth/refresh", () => {
     const res = await post(t, `${AUTH}/refresh`);
 
     expect(res.status).toBe(401);
-    expect(res.body.message).toBe("Refresh token must be provided in the cookies");
+    expect(res.body.message).toBe("Refresh token must be provided");
+  });
+
+  it("rotates and returns refresh tokens through mobile headers", async () => {
+    const user = await createVerifiedUser(t);
+
+    const first = await post(t, `${AUTH}/refresh`)
+      .set("X-Client-Type", "mobile")
+      .set("X-Refresh-Token", user.refreshToken);
+
+    expect(first.status).toBe(200);
+    expect(first.body.token).toEqual(expect.any(String));
+    expect(first.body.refreshToken).toEqual(expect.any(String));
+    expect(first.body.refreshToken).not.toBe(user.refreshToken);
+    expect(first.headers["set-cookie"]).toBeUndefined();
   });
 
   it("rotates the refresh token and keeps the same session", async () => {
@@ -172,5 +200,21 @@ describe("POST /auth/logout", () => {
     const res = await post(t, `${AUTH}/logout`);
 
     expect(res.status).toBe(401);
+  });
+
+  it("accepts a refresh token from mobile headers", async () => {
+    const user = await createVerifiedUser(t);
+
+    const res = await post(t, `${AUTH}/logout`)
+      .set("X-Client-Type", "mobile")
+      .set("X-Refresh-Token", user.refreshToken);
+
+    expect(res.status).toBe(204);
+    expect(res.headers["set-cookie"]).toBeUndefined();
+
+    const refresh = await post(t, `${AUTH}/refresh`)
+      .set("X-Client-Type", "mobile")
+      .set("X-Refresh-Token", user.refreshToken);
+    expect(refresh.status).toBe(401);
   });
 });

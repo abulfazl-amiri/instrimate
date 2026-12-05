@@ -117,6 +117,20 @@ describe("POST /auth/verify-email", () => {
     expect(me.me.email).toBe(user.email);
   });
 
+  it("returns the refresh token to mobile clients", async () => {
+    const user = await signedUp();
+
+    const res = await post(t, `${AUTH}/verify-email`, {
+      email: user.email,
+      code: user.code,
+    }).set("X-Client-Type", "mobile");
+
+    expect(res.status).toBe(200);
+    expect(res.body.token).toEqual(expect.any(String));
+    expect(res.body.refreshToken).toEqual(expect.any(String));
+    expect(res.headers["set-cookie"]).toBeUndefined();
+  });
+
   it("rejects a wrong code", async () => {
     const user = await signedUp();
     const wrong = user.code === "000000" ? "111111" : "000000";

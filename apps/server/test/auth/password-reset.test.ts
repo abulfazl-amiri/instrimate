@@ -158,6 +158,18 @@ describe("POST /auth/confirm-password", () => {
     cookieValue(res, "sudoToken");
   });
 
+  it("returns a sudo token to mobile clients", async () => {
+    const user = await createVerifiedUser(t);
+
+    const res = await post(t, `${AUTH}/confirm-password`, { password: user.password })
+      .set("Authorization", `Bearer ${user.accessToken}`)
+      .set("X-Client-Type", "mobile");
+
+    expect(res.status).toBe(200);
+    expect(res.body.sudoToken).toEqual(expect.any(String));
+    expect(res.headers["set-cookie"]).toBeUndefined();
+  });
+
   it("rejects a wrong password", async () => {
     const user = await createVerifiedUser(t);
 
