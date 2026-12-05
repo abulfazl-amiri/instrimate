@@ -110,6 +110,19 @@ session topic independently through the existing `updateClassSession` operation.
 Existing and manually created sessions remain standalone with no schedule
 relationship.
 
+### Teacher dashboard
+
+The authenticated `teacherDashboard(filter: TeacherDashboardFilterInput!)`
+query accepts UTC `from` and `to` timestamps for one local calendar day. The
+caller should calculate those boundaries in the teacher's local timezone,
+including daylight-saving transitions. The result includes active-class and
+unique-enrolled-student counts, sessions in that day with per-session
+attendance counts, and the next scheduled session across active classes.
+
+Recurring schedules can be created, edited, cancelled, deleted, and refreshed
+from each class's web page. Creating or editing a schedule also generates
+occurrences within the existing 180-day horizon.
+
 Schema details are generated in `apps/server/schema.gql` at startup.
 
 ## Commands

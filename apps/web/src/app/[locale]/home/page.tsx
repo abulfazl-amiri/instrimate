@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { FormError, RequireAuth } from "@/components/auth-ui";
 import { useAuth } from "@/lib/auth-context";
 import { fetchTeacherDashboard, type DashboardSession } from "@/lib/dashboard-operations";
+import { getLocalDayRange } from "@/lib/date";
 import { queryKeys } from "@/lib/query-keys";
 
 function formatSessionDate(value: string, locale: string): string {
@@ -19,13 +19,17 @@ function formatSessionDate(value: string, locale: string): string {
   }).format(new Date(value));
 }
 
-function sessionStatus(
+function statusTranslationKey(
   session: DashboardSession,
-  now: number,
-): "upcoming" | "recent" {
-  return session.status === "SCHEDULED" && new Date(session.startsAt).getTime() >= now
-    ? "upcoming"
-    : "recent";
+): "held" | "cancelled" | "scheduled" {
+  switch (session.status) {
+    case "HELD":
+      return "held";
+    case "CANCELLED":
+      return "cancelled";
+    default:
+      return "scheduled";
+  }
 }
 
 export default function HomePage() {
@@ -38,7 +42,7 @@ export default function HomePage() {
   } = useAuth();
   const locale = useLocale();
   const router = useRouter();
-  const [currentTime] = useState(() => Date.now());
+  const todayRange = getLocalDayRange();
   const authT = useTranslations("Auth");
   const t = useTranslations("Dashboard");
   const logout = useMutation({
@@ -46,10 +50,11 @@ export default function HomePage() {
     onSuccess: () => router.replace(`/${locale}/signin`),
   });
   const dashboard = useQuery({
-    queryKey: queryKeys.teacherDashboard(token ?? ""),
+    queryKey: queryKeys.teacherDashboard(token ?? "", todayRange.from, todayRange.to),
     queryFn: () =>
       fetchTeacherDashboard(
         token!,
+        todayRange,
         refreshAccessToken,
         handleUnauthorized,
       ),
@@ -82,8 +87,6 @@ export default function HomePage() {
               ["classes", "/home/classes"],
               ["students", "/home/students"],
               ["sessions", "/home#sessions"],
-              ["account", "/home/account"],
-              ...(user?.role === "ADMIN" ? [["admin", "/home/admin/users"] as [string, string]] : []),
               ["account", "/home/account"],
               ...(user?.role === "ADMIN" ? [["admin", "/home/admin/users"] as [string, string]] : []),
             ].map(([label, path]) => (
@@ -158,8 +161,8 @@ export default function HomePage() {
             </div>
 
             {dashboard.isLoading ? (
-              <div className="mt-8 grid gap-4 sm:grid-cols-2" aria-label={t("loading")}>
-                {[0, 1].map((item) => (
+              <div className="mt-8 grid gap-4 sm:grid-cols-3" aria-label={t("loading")}>
+                {[0, 1, 2].map((item) => (
                   <div key={item} className="h-32 animate-pulse rounded-xl border border-[#e2e8f0] bg-white" />
                 ))}
               </div>
@@ -183,24 +186,28 @@ export default function HomePage() {
 
             {dashboard.data ? (
               <>
-                <section id="classes" className="mt-8 grid gap-4 sm:grid-cols-2">
+                <section id="classes" className="mt-8 grid gap-4 sm:grid-cols-3">
                   <article className="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-                    <p className="text-sm font-medium text-[#64748b]">{t("classCount")}</p>
-                    <p className="mt-3 text-4xl font-semibold tabular-nums">{dashboard.data.classCount}</p>
-                    {dashboard.data.classCount === 0 ? (
+                    <p className="text-sm font-medium text-[#64748b]">{t("activeClassCount")}</p>
+                    <p className="mt-3 text-4xl font-semibold tabular-nums">{dashboard.data.activeClassCount}</p>
+                    {dashboard.data.activeClassCount === 0 ? (
                       <p className="mt-3 text-sm text-[#64748b]">{t("noClasses")}</p>
                     ) : null}
                   </article>
                   <article id="students" className="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-                    <p className="text-sm font-medium text-[#64748b]">{t("studentCount")}</p>
-                    <p className="mt-3 text-4xl font-semibold tabular-nums">{dashboard.data.studentCount}</p>
-                    {dashboard.data.studentCount === 0 ? (
+                    <p className="text-sm font-medium text-[#64748b]">{t("enrolledStudentCount")}</p>
+                    <p className="mt-3 text-4xl font-semibold tabular-nums">{dashboard.data.enrolledStudentCount}</p>
+                    {dashboard.data.enrolledStudentCount === 0 ? (
                       <p className="mt-3 text-sm text-[#64748b]">{t("noStudents")}</p>
                     ) : null}
                   </article>
+                  <article className="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+                    <p className="text-sm font-medium text-[#64748b]">{t("todaySessionCount")}</p>
+                    <p className="mt-3 text-4xl font-semibold tabular-nums">{dashboard.data.todaySessions.length}</p>
+                  </article>
                 </section>
 
-                {dashboard.data.classCount === 0 ? (
+                {dashboard.data.activeClassCount === 0 ? (
                   <section className="mt-6 rounded-xl border border-[#dce9ff] bg-[#eff4ff] p-6">
                     <h2 className="text-lg font-semibold">{t("getStartedTitle")}</h2>
                     <p className="mt-2 max-w-xl text-sm leading-6 text-[#475569]">
@@ -209,61 +216,112 @@ export default function HomePage() {
                   </section>
                 ) : null}
 
+                {dashboard.data.nextSession ? (
+                  <section className="mt-6 rounded-xl border border-[#dce9ff] bg-[#eff4ff] p-5">
+                    <p className="text-sm font-medium text-[#475569]">{t("nextSessionTitle")}</p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <Link
+                          href={`/${locale}/home/classes/${dashboard.data.nextSession.classId}`}
+                          className="font-semibold text-indigo-700"
+                        >
+                          {dashboard.data.nextSession.className}
+                        </Link>
+                        {dashboard.data.nextSession.topic ? (
+                          <p className="mt-1 text-sm text-[#475569]">
+                            {dashboard.data.nextSession.topic}
+                          </p>
+                        ) : null}
+                        <time
+                          className="mt-2 block text-sm tabular-nums text-[#475569]"
+                          dateTime={dashboard.data.nextSession.startsAt}
+                        >
+                          {formatSessionDate(dashboard.data.nextSession.startsAt, locale)}
+                        </time>
+                      </div>
+                      <Link
+                        href={`/${locale}/home/classes/${dashboard.data.nextSession.classId}/sessions/${dashboard.data.nextSession.id}`}
+                        className="rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-medium text-white"
+                      >
+                        {t("takeAttendance")}
+                      </Link>
+                    </div>
+                  </section>
+                ) : null}
+
                 <section id="sessions" className="mt-8">
                   <div className="flex items-end justify-between gap-4">
                     <div>
                       <p className="text-sm font-medium text-[#64748b]">{t("sessionsEyebrow")}</p>
-                      <h2 className="mt-1 text-xl font-semibold">{t("sessionsTitle")}</h2>
+                      <h2 className="mt-1 text-xl font-semibold">{t("todaySessionsTitle")}</h2>
                     </div>
                   </div>
 
-                  {dashboard.data.sessions.length === 0 ? (
+                  {dashboard.data.todaySessions.length === 0 ? (
                     <div className="mt-4 rounded-xl border border-[#e2e8f0] bg-white p-6">
-                      <p className="font-medium">{t("noSessions")}</p>
-                      {dashboard.data.classCount > 0 ? (
+                      <p className="font-medium">{t("noTodaySessions")}</p>
+                      {dashboard.data.activeClassCount > 0 ? (
                         <p className="mt-1 text-sm text-[#64748b]">{t("noSessionsDescription")}</p>
                       ) : null}
                     </div>
                   ) : (
                     <div className="mt-4 grid gap-4 xl:grid-cols-2">
-                      {dashboard.data.sessions
-                        .slice()
-                        .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime())
-                        .map((session) => {
-                          const kind = sessionStatus(session, currentTime);
-                          return (
-                            <article
-                              key={session.id}
-                              className="rounded-xl border border-[#e2e8f0] bg-white p-5"
+                      {dashboard.data.todaySessions.map((session) => (
+                        <article
+                          key={session.id}
+                          className="rounded-xl border border-[#e2e8f0] bg-white p-5"
+                        >
+                          <div className="flex items-start justify-between gap-4">
+                            <div>
+                              <Link
+                                href={`/${locale}/home/classes/${session.classId}`}
+                                className="font-semibold text-indigo-700"
+                              >
+                                {session.className}
+                              </Link>
+                              {session.topic ? (
+                                <p className="mt-1 text-sm text-[#64748b]">{session.topic}</p>
+                              ) : null}
+                            </div>
+                            <span className="rounded-full bg-[#f1f5f9] px-2.5 py-1 text-xs font-semibold text-[#475569]">
+                              {t(statusTranslationKey(session))}
+                            </span>
+                          </div>
+                          <time
+                            className="mt-4 block text-sm tabular-nums text-[#475569]"
+                            dateTime={session.startsAt}
+                          >
+                            {formatSessionDate(session.startsAt, locale)}
+                            {session.endsAt
+                              ? ` – ${formatSessionDate(session.endsAt, locale)}`
+                              : ""}
+                          </time>
+                          <p className="mt-3 text-sm text-[#475569]">
+                            {t("attendanceProgress", {
+                              present: session.attendance.present,
+                              absent: session.attendance.absent,
+                              late: session.attendance.late,
+                              excused: session.attendance.excused,
+                              unmarked: session.attendance.unmarked,
+                            })}
+                          </p>
+                          {session.status === "CANCELLED" ? (
+                            <Link
+                              href={`/${locale}/home/classes/${session.classId}`}
+                              className="mt-4 inline-flex rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm font-medium"
                             >
-                              <div className="flex items-start justify-between gap-4">
-                                <div>
-                                  <Link
-                                    href={`/${locale}/home/classes/${session.classId}/sessions/${session.id}`}
-                                    className="font-semibold text-indigo-700"
-                                  >
-                                    {session.className}
-                                  </Link>
-                                  {session.topic ? (
-                                    <p className="mt-1 text-sm text-[#64748b]">{session.topic}</p>
-                                  ) : null}
-                                </div>
-                                <span
-                                  className={
-                                    kind === "upcoming"
-                                      ? "rounded-full border border-[#fde68a] bg-[#fffbeb] px-2.5 py-1 text-xs font-semibold text-[#92400e]"
-                                      : "rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-1 text-xs font-semibold text-[#065f46]"
-                                  }
-                                >
-                                  {kind === "upcoming" ? t("upcoming") : t("recent")}
-                                </span>
-                              </div>
-                              <time className="mt-4 block text-sm tabular-nums text-[#475569]" dateTime={session.startsAt}>
-                                {formatSessionDate(session.startsAt, locale)}
-                              </time>
-                            </article>
-                          );
-                        })}
+                              {t("openClass")}
+                            </Link>
+                          ) : (
+                            <Link
+                              href={`/${locale}/home/classes/${session.classId}/sessions/${session.id}`}
+                              className="mt-4 inline-flex rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm font-medium"
+                            >
+                              {t("takeAttendance")}
+                            </Link>
+                          )}
+                        </article>
+                      ))}
                     </div>
                   )}
                 </section>
