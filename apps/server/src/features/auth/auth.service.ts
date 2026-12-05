@@ -107,11 +107,11 @@ export class AuthService {
     });
   }
 
-  async resendVerificationCode(email: string): Promise<void> {
+  async resendVerificationCode(email: string): Promise<number> {
     const user = await this.usersService.findByEmail(email);
-    if (!user || user.status !== "ACTIVE" || user.emailVerifiedAt) return;
+    if (!user || user.status !== "ACTIVE" || user.emailVerifiedAt) return 0;
 
-    await this.sendVerificationCode(user.id, user.email);
+    return this.sendVerificationCode(user.id, user.email);
   }
 
   async signin(input: SigninInput, metadata: ClientMetadata) {
@@ -203,14 +203,14 @@ export class AuthService {
     return sudoToken;
   }
 
-  private async sendVerificationCode(userId: string, email: string): Promise<void> {
+  private async sendVerificationCode(userId: string, email: string): Promise<number> {
     const cooldownKey = `email-verification-resend:${userId}`;
     const claimedCooldown = await this.redis.setIfAbsent(
       cooldownKey,
       "1",
       verificationResendCooldownSeconds,
     );
-    if (!claimedCooldown) return;
+    if (!claimedCooldown) return this.redis.ttl(cooldownKey);
 
     const code = generateVerificationCode();
     const codeKey = `email-verification:${userId}`;
@@ -227,6 +227,7 @@ export class AuthService {
         to: email,
         ...createVerificationEmailTemplate(code, verificationCodeTtlSeconds),
       });
+      return this.redis.ttl(cooldownKey);
     } catch (error) {
       await this.redis.del(codeKey, attemptsKey, cooldownKey);
       throw new AppError("Unable to send verification code", 503, { cause: error });

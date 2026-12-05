@@ -48,6 +48,11 @@ export class RedisService implements OnModuleDestroy {
     return this.client.expire(key, seconds);
   }
 
+  async ttl(key: string): Promise<number> {
+    const remainingSeconds = await this.client.ttl(key);
+    return remainingSeconds > 0 ? remainingSeconds : 0;
+  }
+
   sadd(key: string, ...members: string[]) {
     return this.client.sadd(key, ...members);
   }

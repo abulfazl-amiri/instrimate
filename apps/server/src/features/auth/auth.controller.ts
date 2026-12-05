@@ -25,10 +25,26 @@ import {
 import { AuthService } from "./auth.service.js";
 import { ZodValidationPipe } from "../../common/pipes/zod-validation.pipe.js";
 import { authCookieOptions, clearAuthCookies } from "./auth-cookies.util.js";
+import AppError from "../../common/errors/app-error.js";
 
 type CookieRequest = Request & {
   cookies?: Record<string, string | undefined>;
 };
+
+export const MOBILE_CLIENT_HEADER = "x-client-type";
+export const MOBILE_REFRESH_HEADER = "x-refresh-token";
+
+function isMobileRequest(request: Request): boolean {
+  const value = request.headers[MOBILE_CLIENT_HEADER];
+  const clientType = Array.isArray(value) ? value[0] : value;
+  return clientType?.toLowerCase() === "mobile";
+}
+
+function getHeaderToken(request: Request, name: string): string | undefined {
+  const value = request.headers[name];
+  if (Array.isArray(value)) return value[0];
+  return value;
+}
 
 @Controller("auth")
 export class AuthController {
@@ -54,6 +70,9 @@ export class AuthController {
       ip: request.ip,
       userAgent: request.get("user-agent"),
     });
+    if (isMobileRequest(request)) {
+      return { token: tokens.accessToken, refreshToken: tokens.refreshToken };
+    }
     this.setRefreshTokenCookie(tokens.refreshToken, response);
     return { token: tokens.accessToken };
   }
@@ -62,9 +81,16 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async resendVerification(
     @Body(new ZodValidationPipe(forgotPasswordSchema)) body: ForgotPasswordInput,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    await this.authService.resendVerificationCode(body.email);
-    return { message: "If the account needs verification, a code has been sent" };
+    const retryAfterSeconds = await this.authService.resendVerificationCode(body.email);
+    if (retryAfterSeconds > 0) {
+      response.setHeader("Retry-After", retryAfterSeconds.toString());
+    }
+    return {
+      message: "If the account needs verification, a code has been sent",
+      retryAfterSeconds,
+    };
   }
 
   @Post("signin")
@@ -78,6 +104,9 @@ export class AuthController {
       ip: request.ip,
       userAgent: request.get("user-agent"),
     });
+    if (isMobileRequest(request)) {
+      return { token: tokens.accessToken, refreshToken: tokens.refreshToken };
+    }
     this.setRefreshTokenCookie(tokens.refreshToken, response);
     return { token: tokens.accessToken };
   }
@@ -86,21 +115,32 @@ export class AuthController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @UseGuards(RefreshTokenGuard)
   async logout(
-    @Req() request: CookieRequest,
+    @Req() request: CookieRequest & Request,
     @Res({ passthrough: true }) response: Response,
   ): Promise<void> {
-    await this.authService.logout(request.cookies!.refreshToken!);
-    clearAuthCookies(response);
+    const refreshToken =
+      getHeaderToken(request, MOBILE_REFRESH_HEADER) ??
+      request.cookies?.refreshToken;
+    if (!refreshToken) throw new AppError("Refresh token must be provided", 401);
+    await this.authService.logout(refreshToken);
+    if (!isMobileRequest(request)) clearAuthCookies(response);
   }
 
   @Post("refresh")
   @HttpCode(HttpStatus.OK)
   @UseGuards(RefreshTokenGuard)
-  async refresh(@Req() request: CookieRequest, @Res({ passthrough: true }) response: Response) {
-    const tokens = await this.authService.refresh(request.cookies!.refreshToken!, {
+  async refresh(@Req() request: CookieRequest & Request, @Res({ passthrough: true }) response: Response) {
+    const refreshToken =
+      getHeaderToken(request, MOBILE_REFRESH_HEADER) ??
+      request.cookies?.refreshToken;
+    if (!refreshToken) throw new AppError("Refresh token must be provided", 401);
+    const tokens = await this.authService.refresh(refreshToken, {
       ip: request.ip,
       userAgent: request.get("user-agent"),
     });
+    if (isMobileRequest(request)) {
+      return { token: tokens.accessToken, refreshToken: tokens.refreshToken };
+    }
     this.setRefreshTokenCookie(tokens.refreshToken, response);
     return { token: tokens.accessToken };
   }
@@ -127,9 +167,15 @@ export class AuthController {
   async confirmPassword(
     @Body(new ZodValidationPipe(confirmPasswordSchema)) body: ConfirmPasswordInput,
     @CurrentUser() user: AuthUser,
+    @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ): Promise<void> {
     const sudoToken = await this.authService.confirmPassword(body, user.email);
+    if (isMobileRequest(request)) {
+      response.status(HttpStatus.OK);
+      response.send({ sudoToken });
+      return;
+    }
     this.setSudoToken(sudoToken, response);
   }
 

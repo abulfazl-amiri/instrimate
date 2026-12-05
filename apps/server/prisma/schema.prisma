@@ -27,4 +27,136 @@ model User {
   emailVerifiedAt DateTime?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
+  classes         Class[]
+  students        Student[]
+}
+
+enum ClassStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+model Class {
+  id          String      @id @default(uuid()) @db.Uuid
+  teacherId   String      @db.Uuid
+  teacher     User        @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  name        String      @db.VarChar(100)
+  description String?     @db.VarChar(500)
+  status      ClassStatus @default(ACTIVE)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  enrollments Enrollment[]
+  sessions    ClassSession[]
+  schedules   ClassSchedule[]
+
+  @@index([teacherId])
+}
+
+enum ClassScheduleFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum ClassScheduleStatus {
+  ACTIVE
+  CANCELLED
+}
+
+model ClassSchedule {
+  id              String                 @id @default(uuid()) @db.Uuid
+  classId         String                 @db.Uuid
+  class           Class                  @relation(fields: [classId], references: [id], onDelete: Cascade)
+  frequency       ClassScheduleFrequency
+  interval        Int                    @default(1)
+  weekdays        Int[]                  @default([])
+  startsAt        DateTime
+  endsAt          DateTime?
+  timezone        String                 @db.VarChar(100)
+  durationMinutes Int?
+  status          ClassScheduleStatus    @default(ACTIVE)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  sessions        ClassSession[]
+
+  @@index([classId])
+  @@index([status])
+  @@index([startsAt])
+}
+
+enum ClassSessionStatus {
+  SCHEDULED
+  HELD
+  CANCELLED
+}
+
+model ClassSession {
+  id        String             @id @default(uuid()) @db.Uuid
+  classId   String             @db.Uuid
+  class     Class              @relation(fields: [classId], references: [id], onDelete: Cascade)
+  scheduleId    String?             @db.Uuid
+  schedule      ClassSchedule?      @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+  occurrenceKey String?             @db.VarChar(50)
+  startsAt  DateTime
+  endsAt    DateTime?
+  topic     String?            @db.VarChar(200)
+  status    ClassSessionStatus @default(SCHEDULED)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  attendance Attendance[]
+
+  @@index([classId])
+  @@index([scheduleId])
+  @@unique([scheduleId, occurrenceKey])
+}
+
+model Student {
+  id            String   @id @default(uuid()) @db.Uuid
+  teacherId     String   @db.Uuid
+  teacher       User     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  name          String   @db.VarChar(100)
+  phone         String?  @db.VarChar(32)
+  guardianName  String?  @db.VarChar(100)
+  guardianPhone String? @db.VarChar(32)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  enrollments   Enrollment[]
+  attendance    Attendance[]
+
+  @@index([teacherId])
+}
+
+model Enrollment {
+  id        String   @id @default(uuid()) @db.Uuid
+  classId   String   @db.Uuid
+  class     Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  studentId String   @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([classId, studentId])
+  @@index([classId])
+  @@index([studentId])
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+model Attendance {
+  id             String           @id @default(uuid()) @db.Uuid
+  classSessionId String           @db.Uuid
+  classSession   ClassSession     @relation(fields: [classSessionId], references: [id], onDelete: Cascade)
+  studentId      String           @db.Uuid
+  student        Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status         AttendanceStatus
+  note           String?          @db.VarChar(200)
+  markedAt       DateTime         @default(now())
+
+  @@unique([classSessionId, studentId])
+  @@index([classSessionId])
+  @@index([studentId])
 }

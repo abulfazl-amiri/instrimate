@@ -1,0 +1,53 @@
+export type AuthUser = {
+  id: string;
+  name: string;
+  email: string;
+  role: "ADMIN" | "TEACHER";
+  status: "ACTIVE" | "SUSPENDED" | "DELETED";
+};
+
+export type AuthTokens = {
+  token: string;
+};
+
+export class AuthApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = "AuthApiError";
+  }
+}
+
+async function readResponse<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    const body: unknown = await response.json().catch(() => null);
+    const message =
+      typeof body === "object" && body !== null && "message" in body &&
+      typeof body.message === "string"
+        ? body.message
+        : `Request failed (${response.status})`;
+    throw new AuthApiError(message, response.status);
+  }
+
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+export async function authRequest<T>(
+  path: string,
+  body?: Record<string, string>,
+  accessToken?: string,
+): Promise<T> {
+  const response = await fetch(`/api/v1/auth/${path}`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  return readResponse<T>(response);
+}

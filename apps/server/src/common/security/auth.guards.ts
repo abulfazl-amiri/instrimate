@@ -32,8 +32,12 @@ export function getAuthenticatedRequest(context: ExecutionContext): Authenticate
 export class RefreshTokenGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<Request>();
-    if (!request.cookies?.refreshToken) {
-      throw new AppError("Refresh token must be provided in the cookies", 401);
+    const headerToken = request.headers["x-refresh-token"];
+    const refreshToken =
+      (Array.isArray(headerToken) ? headerToken[0] : headerToken) ??
+      request.cookies?.refreshToken;
+    if (!refreshToken) {
+      throw new AppError("Refresh token must be provided", 401);
     }
 
     return true;
@@ -117,12 +121,28 @@ export class AdminGuard implements CanActivate {
 }
 
 @Injectable()
+export class TeacherGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    const request = getAuthenticatedRequest(context);
+    if (request.user?.role !== "TEACHER") {
+      throw new AppError("You do not have permission", 403);
+    }
+
+    return true;
+  }
+}
+
+@Injectable()
 export class SudoTokenGuard implements CanActivate {
   constructor(private readonly redis: RedisService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = getAuthenticatedRequest(context);
-    const sudoToken = request.cookies?.sudoToken;
+    const sudoToken =
+      (Array.isArray(request.headers["x-sudo-token"])
+        ? request.headers["x-sudo-token"][0]
+        : request.headers["x-sudo-token"]) ??
+      request.cookies?.sudoToken;
     if (!sudoToken || !request.user) {
       throw new AppError("Recent password confirmation is required", 401);
     }
