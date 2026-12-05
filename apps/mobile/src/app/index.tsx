@@ -1,24 +1,32 @@
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  FlatList,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
+import { router } from "expo-router";
 
 import {
+  fetchClasses,
+  fetchStudents,
   graphql,
   resendVerification,
   signIn,
   signUp,
   verifyEmail,
   type ApiError,
+  type ClassRecord,
+  type StudentRecord,
 } from "../lib/api";
 import { useAuth } from "../lib/auth-context";
 import { useLocalization } from "../lib/localization";
+import { theme } from "../lib/theme";
 
 type Screen = "signin" | "signup" | "verify";
 
@@ -94,6 +102,14 @@ export default function IndexScreen() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [profile, setProfile] = useState<Me["me"] | null>(null);
+  const [rosterTab, setRosterTab] = useState<"classes" | "students">("classes");
+  const [classStatus, setClassStatus] = useState<"ALL" | "ACTIVE" | "ARCHIVED">("ALL");
+  const [classes, setClasses] = useState<ClassRecord[]>([]);
+  const [students, setStudents] = useState<StudentRecord[]>([]);
+  const [studentSearch, setStudentSearch] = useState("");
+  const [rosterLoading, setRosterLoading] = useState(true);
+  const [rosterRefreshing, setRosterRefreshing] = useState(false);
+  const [rosterError, setRosterError] = useState("");
 
   useEffect(() => {
     if (!accessToken) {
@@ -103,6 +119,67 @@ export default function IndexScreen() {
       .then((result) => setProfile(result.me))
       .catch((requestError: ApiError) => setError(requestError.message));
   }, [accessToken]);
+
+  const loadRoster = async (refresh = false) => {
+    if (!accessToken) return;
+    if (refresh) setRosterRefreshing(true);
+    else setRosterLoading(true);
+    setRosterError("");
+    try {
+      if (rosterTab === "classes") {
+        const result = await fetchClasses(accessToken, {
+          page: 1,
+          limit: 100,
+          ...(classStatus === "ALL" ? {} : { status: classStatus }),
+        });
+        setClasses(result.items);
+      } else {
+        const result = await fetchStudents(accessToken, {
+          page: 1,
+          limit: 100,
+          ...(studentSearch.trim() ? { search: studentSearch.trim() } : {}),
+        });
+        setStudents(result.items);
+      }
+    } catch (requestError) {
+      setRosterError(
+        requestError instanceof Error ? requestError.message : t("loadError"),
+      );
+    } finally {
+      setRosterLoading(false);
+      setRosterRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!accessToken) return;
+    if (rosterTab === "classes") {
+      void fetchClasses(accessToken, {
+        page: 1,
+        limit: 100,
+        ...(classStatus === "ALL" ? {} : { status: classStatus }),
+      })
+        .then((result) => setClasses(result.items))
+        .catch((requestError) =>
+          setRosterError(
+            requestError instanceof Error ? requestError.message : t("loadError"),
+          ),
+        )
+        .finally(() => setRosterLoading(false));
+    } else {
+      void fetchStudents(accessToken, {
+        page: 1,
+        limit: 100,
+      })
+        .then((result) => setStudents(result.items))
+        .catch((requestError) =>
+          setRosterError(
+            requestError instanceof Error ? requestError.message : t("loadError"),
+          ),
+        )
+        .finally(() => setRosterLoading(false));
+    }
+  }, [accessToken, rosterTab, classStatus, t]);
 
   if (isLoading) {
     return (
@@ -114,30 +191,206 @@ export default function IndexScreen() {
 
   if (accessToken) {
     return (
-      <ScrollView
-        style={directionStyle}
-        contentContainerStyle={[styles.signedIn, directionStyle]}
-      >
-        <LanguageSelector />
-        <Text style={styles.title}>{t("appName")}</Text>
-        <Text style={[styles.message, textStyle]}>
-          {profile
-            ? t("welcome", { name: profile.name })
-            : t("loadingAccount")}
-        </Text>
-        {profile ? <Text style={[styles.caption, textStyle]}>{profile.email}</Text> : null}
-        {error ? <Text style={[styles.error, textStyle]}>{error}</Text> : null}
-        <Pressable
-          style={({ pressed }) => [
-            styles.button,
-            styles.secondaryButton,
-            pressed && styles.buttonPressed,
-          ]}
-          onPress={() => void signOut()}
-        >
-          <Text style={styles.secondaryButtonText}>{t("signOut")}</Text>
-        </Pressable>
-      </ScrollView>
+      <View style={[styles.rosterPage, directionStyle]}>
+        <View style={styles.rosterHeader}>
+          <View>
+            <Text style={styles.rosterEyebrow}>{t("roster")}</Text>
+            <Text style={styles.rosterTitle}>
+              {profile ? t("welcome", { name: profile.name }) : t("loadingAccount")}
+            </Text>
+          </View>
+          <View style={styles.headerActions}>
+            <Pressable
+              accessibilityRole="button"
+              style={styles.signOutButton}
+              onPress={() => void signOut()}
+            >
+              <Text style={styles.signOutText}>{t("signOutAccount")}</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <View style={[styles.segmentedControl, directionStyle]}>
+          {(["classes", "students"] as const).map((tab) => (
+            <Pressable
+              key={tab}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: rosterTab === tab }}
+              style={[
+                styles.segment,
+                rosterTab === tab && styles.segmentActive,
+              ]}
+              onPress={() => setRosterTab(tab)}
+            >
+              <Text
+                style={[
+                  styles.segmentText,
+                  rosterTab === tab && styles.segmentTextActive,
+                ]}
+              >
+                {t(tab)}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {rosterTab === "classes" ? (
+          <View style={styles.toolbar}>
+            <View style={[styles.filterRow, directionStyle]}>
+              {(["ALL", "ACTIVE", "ARCHIVED"] as const).map((status) => (
+                <Pressable
+                  key={status}
+                  style={[
+                    styles.filterChip,
+                    classStatus === status && styles.filterChipActive,
+                  ]}
+                  onPress={() => setClassStatus(status)}
+                >
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      classStatus === status && styles.filterChipTextActive,
+                    ]}
+                  >
+                    {status === "ALL" ? t("all") : t(status.toLowerCase() as "active" | "archived")}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+            <Pressable
+              style={styles.addButton}
+              onPress={() => router.push("/class-form")}
+            >
+              <Text style={styles.addButtonText}>+ {t("addClass")}</Text>
+            </Pressable>
+          </View>
+        ) : (
+          <View style={styles.searchRow}>
+            <TextInput
+              value={studentSearch}
+              onChangeText={setStudentSearch}
+              onSubmitEditing={() => void loadRoster()}
+              placeholder={t("searchStudents")}
+              returnKeyType="search"
+              style={[styles.searchInput, writingDirectionStyle]}
+            />
+            <Pressable
+              style={styles.addButtonCompact}
+              onPress={() => router.push("/student-form")}
+            >
+              <Text style={styles.addButtonText}>+ {t("addStudent")}</Text>
+            </Pressable>
+          </View>
+        )}
+
+        {rosterError ? (
+          <View style={styles.errorPanel}>
+            <Text style={[styles.error, textStyle]}>{rosterError}</Text>
+            <Pressable onPress={() => void loadRoster()}>
+              <Text style={[styles.link, textStyle]}>{t("retry")}</Text>
+            </Pressable>
+          </View>
+        ) : rosterLoading ? (
+          <View style={styles.rosterLoading}>
+            <ActivityIndicator color={theme.color.teal} />
+            <Text style={[styles.caption, textStyle]}>{t("loading")}</Text>
+          </View>
+        ) : rosterTab === "classes" ? (
+          <FlatList
+            data={classes}
+            keyExtractor={(item) => item.id}
+            refreshControl={
+              <RefreshControl
+                refreshing={rosterRefreshing}
+                onRefresh={() => void loadRoster(true)}
+                tintColor={theme.color.teal}
+              />
+            }
+            contentContainerStyle={
+              classes.length === 0 ? styles.emptyList : styles.list
+            }
+            ListEmptyComponent={
+              <View style={styles.emptyState}>
+                <Text style={styles.emptyTitle}>{t("classListEmpty")}</Text>
+              </View>
+            }
+            renderItem={({ item }) => (
+              <Pressable
+                style={({ pressed }) => [
+                  styles.recordCard,
+                  pressed && styles.recordCardPressed,
+                ]}
+                onPress={() => router.push(`/class/${item.id}`)}
+              >
+                <View style={styles.recordTitleRow}>
+                  <Text style={[styles.recordTitle, textStyle]}>{item.name}</Text>
+                  <View
+                    style={[
+                      styles.statusBadge,
+                      item.status === "ACTIVE"
+                        ? styles.statusActive
+                        : styles.statusArchived,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.statusBadgeText,
+                        item.status === "ARCHIVED" && styles.statusArchivedText,
+                      ]}
+                    >
+                      {t(item.status === "ACTIVE" ? "active" : "archived")}
+                    </Text>
+                  </View>
+                </View>
+                {item.description ? (
+                  <Text style={[styles.recordDescription, textStyle]} numberOfLines={2}>
+                    {item.description}
+                  </Text>
+                ) : null}
+              </Pressable>
+            )}
+          />
+        ) : (
+          <FlatList
+            data={students}
+            keyExtractor={(item) => item.id}
+            refreshControl={
+              <RefreshControl
+                refreshing={rosterRefreshing}
+                onRefresh={() => void loadRoster(true)}
+                tintColor={theme.color.teal}
+              />
+            }
+            contentContainerStyle={
+              students.length === 0 ? styles.emptyList : styles.list
+            }
+            ListEmptyComponent={
+              <View style={styles.emptyState}>
+                <Text style={styles.emptyTitle}>{t("studentListEmpty")}</Text>
+              </View>
+            }
+            renderItem={({ item }) => (
+              <Pressable
+                style={({ pressed }) => [
+                  styles.recordCard,
+                  pressed && styles.recordCardPressed,
+                ]}
+                onPress={() => router.push(`/student/${item.id}`)}
+              >
+                <Text style={[styles.recordTitle, textStyle]}>{item.name}</Text>
+                {item.phone ? (
+                  <Text style={[styles.recordDescription, textStyle]}>{item.phone}</Text>
+                ) : null}
+                {item.guardianName ? (
+                  <Text style={[styles.recordMeta, textStyle]}>
+                    {item.guardianName}
+                  </Text>
+                ) : null}
+              </Pressable>
+            )}
+          />
+        )}
+      </View>
     );
   }
 
@@ -420,5 +673,232 @@ const styles = StyleSheet.create({
     color: "#F43F5E",
     textAlign: "center",
     marginVertical: 8,
+  },
+  rosterPage: {
+    flex: 1,
+    backgroundColor: theme.color.canvas,
+  },
+  rosterHeader: {
+    paddingHorizontal: theme.spacing.lg,
+    paddingTop: theme.spacing.lg,
+    paddingBottom: theme.spacing.md,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  rosterEyebrow: {
+    color: theme.color.teal,
+    fontSize: 12,
+    fontWeight: "700",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+  },
+  rosterTitle: {
+    color: theme.color.navy,
+    fontSize: 24,
+    lineHeight: 32,
+    fontWeight: "700",
+    marginTop: 2,
+  },
+  headerActions: {
+    flexDirection: "row",
+  },
+  signOutButton: {
+    height: 40,
+    borderWidth: 1,
+    borderColor: theme.color.border,
+    borderRadius: theme.radius.md,
+    backgroundColor: theme.color.white,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 12,
+  },
+  signOutText: {
+    color: theme.color.body,
+    fontSize: 13,
+    fontWeight: "600",
+  },
+  segmentedControl: {
+    marginHorizontal: theme.spacing.lg,
+    height: 44,
+    padding: 4,
+    borderRadius: theme.radius.lg,
+    backgroundColor: theme.color.border,
+    flexDirection: "row",
+  },
+  segment: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.radius.md,
+  },
+  segmentActive: {
+    backgroundColor: theme.color.white,
+  },
+  segmentText: {
+    color: theme.color.muted,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  segmentTextActive: {
+    color: theme.color.navy,
+  },
+  toolbar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: theme.spacing.lg,
+    paddingVertical: theme.spacing.md,
+  },
+  filterRow: {
+    flexDirection: "row",
+    gap: theme.spacing.sm,
+  },
+  filterChip: {
+    height: 36,
+    borderWidth: 1,
+    borderColor: theme.color.border,
+    borderRadius: 999,
+    backgroundColor: theme.color.white,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 10,
+  },
+  filterChipActive: {
+    borderColor: theme.color.teal,
+    backgroundColor: "#CCFBF1",
+  },
+  filterChipText: {
+    color: theme.color.muted,
+    fontSize: 12,
+    fontWeight: "600",
+  },
+  filterChipTextActive: {
+    color: theme.color.tealDark,
+  },
+  addButton: {
+    height: 40,
+    borderRadius: theme.radius.md,
+    backgroundColor: theme.color.navy,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 14,
+  },
+  addButtonCompact: {
+    height: 44,
+    borderRadius: theme.radius.md,
+    backgroundColor: theme.color.navy,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 12,
+  },
+  addButtonText: {
+    color: theme.color.white,
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  searchRow: {
+    flexDirection: "row",
+    gap: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.lg,
+    paddingVertical: theme.spacing.md,
+  },
+  searchInput: {
+    flex: 1,
+    height: 44,
+    borderWidth: 1,
+    borderColor: theme.color.border,
+    borderRadius: theme.radius.md,
+    backgroundColor: theme.color.white,
+    paddingHorizontal: 14,
+    color: theme.color.navy,
+  },
+  list: {
+    gap: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.lg,
+    paddingBottom: theme.spacing.xl,
+  },
+  emptyList: {
+    flexGrow: 1,
+    paddingHorizontal: theme.spacing.lg,
+  },
+  recordCard: {
+    borderWidth: 1,
+    borderColor: theme.color.border,
+    borderRadius: theme.radius.lg,
+    backgroundColor: theme.color.white,
+    padding: theme.spacing.lg,
+  },
+  recordCardPressed: {
+    backgroundColor: "#F8FAFC",
+  },
+  recordTitleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: theme.spacing.sm,
+  },
+  recordTitle: {
+    flex: 1,
+    color: theme.color.navy,
+    fontSize: 17,
+    lineHeight: 24,
+    fontWeight: "700",
+  },
+  recordDescription: {
+    color: theme.color.body,
+    fontSize: 14,
+    lineHeight: 22,
+    marginTop: 6,
+  },
+  recordMeta: {
+    color: theme.color.muted,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 4,
+  },
+  statusBadge: {
+    height: 28,
+    borderRadius: 999,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 10,
+  },
+  statusActive: {
+    borderColor: "#A7F3D0",
+    backgroundColor: theme.color.emeraldSurface,
+  },
+  statusArchived: {
+    borderColor: theme.color.amberBorder,
+    backgroundColor: theme.color.amberSurface,
+  },
+  statusBadgeText: {
+    color: theme.color.emeraldText,
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  statusArchivedText: {
+    color: theme.color.amberText,
+  },
+  rosterLoading: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  emptyState: {
+    flex: 1,
+    minHeight: 260,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  emptyTitle: {
+    color: theme.color.muted,
+    fontSize: 15,
+  },
+  errorPanel: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
