@@ -15,7 +15,7 @@ import {
   refreshTokens,
   storeTokens,
   type TokenPair,
-} from "./api";
+} from "../lib/api";
 
 type AuthContextValue = {
   accessToken: string | null;

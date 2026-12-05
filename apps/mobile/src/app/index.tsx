@@ -13,20 +13,17 @@ import {
 import { router } from "expo-router";
 
 import {
-  fetchClasses,
-  fetchStudents,
   graphql,
   resendVerification,
   signIn,
   signUp,
   verifyEmail,
   type ApiError,
-  type ClassRecord,
-  type StudentRecord,
 } from "../lib/api";
-import { useAuth } from "../lib/auth-context";
-import { useLocalization } from "../lib/localization";
-import { theme } from "../lib/theme";
+import { fetchClasses, type ClassRecord } from "../features/classes/api";
+import { fetchStudents, type StudentRecord } from "../features/students/api";
+import { useAuth, useLocalization } from "../providers";
+import { theme } from "../theme";
 
 type Screen = "signin" | "signup" | "verify";
 
