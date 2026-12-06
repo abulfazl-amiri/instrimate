@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill" # "assertive" gives more nitpicky feedback
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+    # Reviews run on PRs targeting these branches (regex supported).
+    # The repo's default branch is always included.
+    base_branches:
+      - "main"
+      - "develop"
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT REVIEW"
+
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/dist/**"
+    - "!**/build/**"
+    - "!**/.next/**"
+    - "!**/coverage/**"
+    - "!**/*.lock"
+    - "!pnpm-lock.yaml"
+
+  path_instructions:
+    - path: "**/*.{ts,tsx,js,jsx}"
+      instructions: |
+        Flag unhandled promise rejections, missing error handling,
+        and any use of `any` that could be typed properly.
+    - path: "**/*.test.*"
+      instructions: |
+        Check that tests cover edge cases and don't depend on
+        execution order or external services.
+
+chat:
+  auto_reply: true
