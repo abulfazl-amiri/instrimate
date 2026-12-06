@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 
 import {
   deleteClass,
@@ -17,15 +17,21 @@ import {
 } from "../api";
 import { fetchStudents, type StudentRecord } from "../../../features/students/api";
 import { enrollStudent, unenrollStudent } from "../../../features/enrollments/api";
+import {
+  fetchClassSessions,
+  formatSessionDateTime,
+  type ClassSessionRecord,
+} from "../../../features/sessions/api";
 import { useAuth, useLocalization } from "../../../providers";
 import { theme } from "../../../theme";
 
 export default function ClassDetailScreen() {
   const { accessToken } = useAuth();
-  const { t, directionStyle, textStyle } = useLocalization();
+  const { locale, t, directionStyle, textStyle } = useLocalization();
   const params = useLocalSearchParams<{ id: string }>();
   const id = typeof params.id === "string" ? params.id : "";
   const [record, setRecord] = useState<ClassDetail | null>(null);
+  const [sessions, setSessions] = useState<ClassSessionRecord[]>([]);
   const [allStudents, setAllStudents] = useState<StudentRecord[]>([]);
   const [showPicker, setShowPicker] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -37,7 +43,12 @@ export default function ClassDetailScreen() {
     setLoading(true);
     setError("");
     try {
-      setRecord(await fetchClass(accessToken, id));
+      const [classRecord, sessionResult] = await Promise.all([
+        fetchClass(accessToken, id),
+        fetchClassSessions(accessToken, id),
+      ]);
+      setRecord(classRecord);
+      setSessions(sessionResult.items);
     } catch (requestError) {
       setError(
         requestError instanceof Error ? requestError.message : t("loadError"),
@@ -47,17 +58,37 @@ export default function ClassDetailScreen() {
     }
   };
 
-  useEffect(() => {
-    if (!accessToken || !id) return;
-    void fetchClass(accessToken, id)
-      .then(setRecord)
-      .catch((requestError) =>
-        setError(
-          requestError instanceof Error ? requestError.message : t("loadError"),
-        ),
-      )
-      .finally(() => setLoading(false));
-  }, [accessToken, id, t]);
+  useFocusEffect(
+    useCallback(() => {
+      if (!accessToken || !id) return;
+      let active = true;
+      setError("");
+      void Promise.all([
+        fetchClass(accessToken, id),
+        fetchClassSessions(accessToken, id),
+      ])
+        .then(([classRecord, sessionResult]) => {
+          if (!active) return;
+          setRecord(classRecord);
+          setSessions(sessionResult.items);
+        })
+        .catch((requestError) => {
+          if (active) {
+            setError(
+              requestError instanceof Error
+                ? requestError.message
+                : t("loadError"),
+            );
+          }
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+      return () => {
+        active = false;
+      };
+    }, [accessToken, id, t]),
+  );
 
   const openPicker = async () => {
     if (!accessToken) return;
@@ -207,7 +238,69 @@ export default function ClassDetailScreen() {
         </Pressable>
       </View>
 
-      {error ? <Text style={[styles.error, textStyle]}>{error}</Text> : null}
+      {error ? (
+        <View>
+          <Text style={[styles.error, textStyle]}>{error}</Text>
+          <Pressable onPress={() => void load()}>
+            <Text style={[styles.link, textStyle]}>{t("retry")}</Text>
+          </Pressable>
+        </View>
+      ) : null}
+
+      <View style={styles.sectionHeader}>
+        <Text style={[styles.sectionTitle, textStyle]}>{t("sessions")}</Text>
+        <Pressable
+          style={styles.smallButton}
+          onPress={() =>
+            router.push({ pathname: "/session-form", params: { id } })
+          }
+        >
+          <Text style={styles.smallButtonText}>+ {t("addSession")}</Text>
+        </Pressable>
+      </View>
+      {sessions.length === 0 ? (
+        <View style={styles.emptyCard}>
+          <Text style={[styles.emptyText, textStyle]}>{t("sessionsEmpty")}</Text>
+        </View>
+      ) : (
+        sessions.map((session) => (
+          <Pressable
+            key={session.id}
+            accessibilityRole="button"
+            style={styles.sessionRow}
+            onPress={() =>
+              router.push({
+                pathname: "/class/[id]/session/[sessionId]",
+                params: { id, sessionId: session.id },
+              })
+            }
+          >
+            <View style={styles.studentCopy}>
+              <Text style={[styles.rowName, textStyle]}>
+                {session.topic || t("session")}
+              </Text>
+              <Text style={[styles.rowMeta, textStyle]}>
+                {formatSessionDateTime(session.startsAt, locale)}
+                {session.endsAt
+                  ? ` – ${formatSessionDateTime(session.endsAt, locale)}`
+                  : ""}
+              </Text>
+            </View>
+            <Text style={styles.sessionStatus}>
+              {t(
+                session.status === "SCHEDULED"
+                  ? "scheduled"
+                  : session.status === "HELD"
+                    ? "held"
+                    : "cancelled",
+              )}
+            </Text>
+            <Text style={[styles.attendanceLink, textStyle]}>
+              {t("openAttendance")}
+            </Text>
+          </Pressable>
+        ))
+      )}
 
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, textStyle]}>{t("enrolledStudents")}</Text>
@@ -383,6 +476,29 @@ const styles = StyleSheet.create({
   sectionTitle: {
     color: theme.color.navy,
     fontSize: 18,
+    fontWeight: "700",
+  },
+  sessionRow: {
+    minHeight: 72,
+    borderWidth: 1,
+    borderColor: theme.color.border,
+    borderRadius: theme.radius.lg,
+    backgroundColor: theme.color.white,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: theme.spacing.sm,
+    paddingHorizontal: 14,
+    marginBottom: theme.spacing.sm,
+  },
+  sessionStatus: {
+    color: theme.color.tealDark,
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  attendanceLink: {
+    color: theme.color.teal,
+    fontSize: 11,
     fontWeight: "700",
   },
   smallButton: {
