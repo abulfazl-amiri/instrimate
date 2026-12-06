@@ -24,6 +24,10 @@ export default {
     web: {
       favicon: "./assets/favicon.png",
     },
-    plugins: ["expo-secure-store", "expo-router"],
+    plugins: [
+      "expo-secure-store",
+      "expo-router",
+      "@react-native-community/datetimepicker",
+    ],
   },
 };
