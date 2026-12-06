@@ -53,10 +53,13 @@ pnpm dev:web
 pnpm dev:mobile
 ```
 
-The mobile app runs through Expo with a tunnel so Expo Go can reach the
-development server even when the phone cannot access the computer over the
-local network. Start it with `pnpm dev:mobile`, then scan the displayed QR code
-in Expo Go. Both the phone and computer need internet access.
+The mobile app starts over the local network by default, so the phone and
+computer need to be on the same network. Start it with `pnpm dev:mobile`, then
+scan the displayed QR code in Expo Go.
+
+For a network-separated device, use `pnpm --filter ./apps/mobile start:tunnel`.
+This requires either an authenticated Expo tunnel or a separately configured
+tunnel provider.
 
 Stop the infrastructure with:
 
