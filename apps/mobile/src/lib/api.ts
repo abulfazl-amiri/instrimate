@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as storage from "./storage";
 
 const ACCESS_TOKEN_KEY = "instrimate.accessToken";
 const REFRESH_TOKEN_KEY = "instrimate.refreshToken";
@@ -17,21 +17,21 @@ const API_URL =
   process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
 
 export async function getStoredAccessToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
+  return storage.getItemAsync(ACCESS_TOKEN_KEY);
 }
 
 export async function getStoredRefreshToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
+  return storage.getItemAsync(REFRESH_TOKEN_KEY);
 }
 
 export async function storeTokens(tokens: TokenPair): Promise<void> {
-  await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
-  await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
+  await storage.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
+  await storage.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
 }
 
 export async function clearStoredTokens(): Promise<void> {
-  await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
-  await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY);
+  await storage.deleteItemAsync(ACCESS_TOKEN_KEY);
+  await storage.deleteItemAsync(REFRESH_TOKEN_KEY);
 }
 
 async function readError(response: Response): Promise<ApiError> {
