@@ -35,9 +35,7 @@
 
 ## Git workflow
 
-- `main` is the protected default branch. `develop` is the integration branch.
-- Create feature and fix branches from `develop` and target `develop` in PRs. Never push directly to `main` or `develop`.
-- Hotfixes: branch from `main` as `hotfix/<name>`, target `main`, then remind the user that `main` must be merged back into `develop`.
+- Hotfixes: branch from `main` as `hotfix/<name>`, target `main`
 - Keep branches short-lived and focused on one concern.
 - Never create a commit or pull request unless the user explicitly asks.
 - When asked for a commit, write a clear message with only important details: a concise subject plus a short body for the key reason or behavior changed.
