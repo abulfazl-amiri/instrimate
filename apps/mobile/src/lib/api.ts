@@ -175,6 +175,13 @@ export type StudentRecord = {
   phone: string | null;
   guardianName: string | null;
   guardianPhone: string | null;
+  fatherName: string | null;
+  registrationId: string | null;
+  registrationFee: number | null;
+  registrationStart: string | null;
+  registrationEnd: string | null;
+  profileNote: string | null;
+  legacyId: string | null;
 };
 
 export type StudentDetail = StudentRecord & {
@@ -194,6 +201,13 @@ const STUDENT_FIELDS = `
   phone
   guardianName
   guardianPhone
+  fatherName
+  registrationId
+  registrationFee
+  registrationStart
+  registrationEnd
+  profileNote
+  legacyId
 `;
 
 export async function fetchClasses(
@@ -302,6 +316,13 @@ export async function createStudent(
     phone: string | null;
     guardianName: string | null;
     guardianPhone: string | null;
+    fatherName?: string | null;
+    registrationId?: string | null;
+    registrationFee?: number | null;
+    registrationStart?: string | null;
+    registrationEnd?: string | null;
+    profileNote?: string | null;
+    legacyId?: string | null;
   },
 ): Promise<StudentRecord> {
   const result = await graphql<{ createStudent: StudentRecord }>(
@@ -322,6 +343,12 @@ export async function updateStudent(
     phone?: string | null;
     guardianName?: string | null;
     guardianPhone?: string | null;
+    fatherName?: string | null;
+    registrationId?: string | null;
+    registrationFee?: number | null;
+    registrationStart?: string | null;
+    registrationEnd?: string | null;
+    profileNote?: string | null;
   },
 ): Promise<StudentRecord> {
   const result = await graphql<{ updateStudent: StudentRecord }>(
@@ -367,5 +394,19 @@ export async function unenrollStudent(
     }`,
     accessToken,
     { classId, studentId },
+  );
+}
+
+export async function reorderClassStudents(
+  accessToken: string,
+  classId: string,
+  studentIds: string[],
+): Promise<void> {
+  await graphql<{ reorderClassStudents: boolean }>(
+    `mutation MobileReorderRoster($classId: ID!, $studentIds: [ID!]!) {
+      reorderClassStudents(classId: $classId, studentIds: $studentIds)
+    }`,
+    accessToken,
+    { classId, studentIds },
   );
 }

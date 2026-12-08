@@ -34,11 +34,13 @@ export const changePasswordSchema = z.object({
 
 export const updateMeSchema = z.object({
   name: nameField.optional(),
+  reporterIncomePercentage: z.number().finite().min(0).max(100).optional(),
 });
 
 export const updateSchema = z.object({
   email: emailField.optional(),
   name: nameField.optional(),
+  reporterIncomePercentage: z.number().finite().min(0).max(100).optional(),
 });
 
 export const userFilterSchema = z

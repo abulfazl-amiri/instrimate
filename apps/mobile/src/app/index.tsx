@@ -21,6 +21,7 @@ import {
   type ApiError,
 } from "../lib/api";
 import { fetchClasses, type ClassRecord } from "../features/classes/api";
+import { reporterText } from "../features/reporter/strings";
 import { fetchStudents, type StudentRecord } from "../features/students/api";
 import { useAuth, useLocalization } from "../providers";
 import { theme } from "../theme";
@@ -85,6 +86,7 @@ function LanguageSelector() {
 export default function IndexScreen() {
   const { accessToken, isLoading, setSession, signOut } = useAuth();
   const {
+    locale,
     t,
     directionStyle,
     textStyle,
@@ -197,6 +199,15 @@ export default function IndexScreen() {
             </Text>
           </View>
           <View style={styles.headerActions}>
+            <Pressable
+              accessibilityRole="button"
+              style={styles.performanceButton}
+              onPress={() => router.push("/performance")}
+            >
+              <Text style={styles.performanceButtonText}>
+                {reporterText(locale, "performance")}
+              </Text>
+            </Pressable>
             <Pressable
               accessibilityRole="button"
               style={styles.signOutButton}
@@ -699,6 +710,20 @@ const styles = StyleSheet.create({
   },
   headerActions: {
     flexDirection: "row",
+    gap: theme.spacing.xs,
+  },
+  performanceButton: {
+    height: 40,
+    borderRadius: theme.radius.md,
+    backgroundColor: theme.color.navy,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 12,
+  },
+  performanceButtonText: {
+    color: theme.color.white,
+    fontSize: 13,
+    fontWeight: "600",
   },
   signOutButton: {
     height: 40,

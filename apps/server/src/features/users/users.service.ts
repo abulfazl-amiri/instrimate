@@ -6,7 +6,12 @@ import AppError from "../../common/errors/app-error.js";
 import { SessionService } from "../auth/session.service.js";
 import * as PasswordUtils from "../../common/utils/password.util.js";
 import { PrismaService } from "../../database/prisma.service.js";
-import type { ChangePasswordInput, UpdateRoleInput, UpdateUserInput } from "./user.schema.js";
+import type {
+  ChangePasswordInput,
+  UpdateMeInput,
+  UpdateRoleInput,
+  UpdateUserInput,
+} from "./user.schema.js";
 
 type UserListQuery = {
   name?: string;
@@ -125,11 +130,14 @@ export class UsersService {
     };
   }
 
-  async updateById(id: string, input: UpdateUserInput): Promise<PublicUser> {
+  async updateById(
+    id: string,
+    input: UpdateUserInput | UpdateMeInput,
+  ): Promise<PublicUser> {
     if (!z.uuid().safeParse(id).success) throw new AppError("User not found", 404);
 
     const data: Prisma.UserUpdateInput = {};
-    if (input.email !== undefined) {
+    if ("email" in input && input.email !== undefined) {
       const email = this.getEmail(input.email);
       data.email = email;
 
@@ -140,6 +148,9 @@ export class UsersService {
       if (currentUser && currentUser.email !== email) data.emailVerifiedAt = null;
     }
     if (input.name !== undefined) data.name = input.name.trim();
+    if (input.reporterIncomePercentage !== undefined) {
+      data.reporterIncomePercentage = input.reporterIncomePercentage;
+    }
 
     const user = await this.prisma.user.update({ where: { id }, data });
     return this.toPublicUser(user);

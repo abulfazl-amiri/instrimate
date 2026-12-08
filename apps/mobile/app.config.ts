@@ -28,6 +28,8 @@ export default {
     },
     plugins: [
       "expo-secure-store",
+      "expo-sqlite",
+      "expo-sharing",
       "expo-router",
       "@react-native-community/datetimepicker",
     ],

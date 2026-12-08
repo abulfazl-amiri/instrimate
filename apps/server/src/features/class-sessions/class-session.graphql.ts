@@ -24,6 +24,9 @@ export class ClassSession {
   @Field(() => ID)
   classId!: string;
 
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  reporterDate!: Date | null;
+
   @Field(() => GraphQLISODateTime)
   startsAt!: Date;
 

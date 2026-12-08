@@ -7,6 +7,7 @@ import { AccessTokenGuard, TeacherGuard } from "../../common/security/auth.guard
 import { CurrentUser } from "../../common/security/current-user.decorator.js";
 import * as z from "zod";
 import { EnrollmentsService } from "./enrollments.service.js";
+import { reorderClassStudentsSchema } from "./enrollment.schema.js";
 
 @Resolver()
 @UseGuards(AccessTokenGuard, TeacherGuard)
@@ -29,5 +30,20 @@ export class EnrollmentsResolver {
     @Args("studentId", { type: () => ID }, new ZodValidationPipe(z.uuid())) studentId: string,
   ): Promise<boolean> {
     return this.enrollmentsService.unenroll(user.id, { classId, studentId });
+  }
+
+  @Mutation(() => Boolean)
+  reorderClassStudents(
+    @CurrentUser() user: AuthUser,
+    @Args("classId", { type: () => ID }, new ZodValidationPipe(z.uuid()))
+    classId: string,
+    @Args(
+      "studentIds",
+      { type: () => [ID] },
+      new ZodValidationPipe(reorderClassStudentsSchema.shape.studentIds),
+    )
+    studentIds: string[],
+  ): Promise<boolean> {
+    return this.enrollmentsService.reorderStudents(user.id, { classId, studentIds });
   }
 }
