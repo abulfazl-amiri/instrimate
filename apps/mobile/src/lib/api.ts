@@ -35,9 +35,10 @@ export async function clearStoredTokens(): Promise<void> {
 }
 
 async function readError(response: Response): Promise<ApiError> {
-  const body = await response.json().catch(() => null) as
-    | { message?: string; errorCode?: string }
-    | null;
+  const body = (await response.json().catch(() => null)) as {
+    message?: string;
+    errorCode?: string;
+  } | null;
   const error = new Error(body?.message ?? "The request could not be completed") as ApiError;
   error.status = response.status;
   error.errorCode = body?.errorCode;
@@ -85,7 +86,9 @@ export async function verifyEmail(email: string, code: string): Promise<TokenPai
   return { accessToken: result.token, refreshToken: result.refreshToken };
 }
 
-export async function resendVerification(email: string): Promise<{ retryAfterSeconds: number }> {
+export async function resendVerification(
+  email: string,
+): Promise<{ retryAfterSeconds: number }> {
   return postAuth<{ retryAfterSeconds: number }>("resend-verification", { email });
 }
 
@@ -117,7 +120,7 @@ export async function graphql<T>(
       },
       body: JSON.stringify({ query, variables }),
     });
-    const body = await response.json().catch(() => null) as {
+    const body = (await response.json().catch(() => null)) as {
       data?: T;
       errors?: { message: string; extensions?: { statusCode?: number } }[];
     } | null;
@@ -158,14 +161,33 @@ export type PaginatedResult<T> = {
   limit: number;
 };
 
+export type UserProfile = {
+  id: string;
+  name: string;
+  email: string;
+  role: "ADMIN" | "TEACHER";
+};
+
+export type ClassSummary = {
+  id: string;
+  name: string;
+  status: "ACTIVE" | "ARCHIVED";
+};
+
+export type StudentSummary = {
+  id: string;
+  name: string;
+};
+
 export type ClassRecord = {
   id: string;
   name: string;
   description: string | null;
   status: "ACTIVE" | "ARCHIVED";
+  students?: StudentSummary[];
 };
 
-export type ClassDetail = ClassRecord & {
+export type ClassDetail = Omit<ClassRecord, "students"> & {
   students: StudentRecord[];
 };
 
@@ -175,10 +197,36 @@ export type StudentRecord = {
   phone: string | null;
   guardianName: string | null;
   guardianPhone: string | null;
+  classes?: ClassSummary[];
 };
 
-export type StudentDetail = StudentRecord & {
+export type StudentDetail = Omit<StudentRecord, "classes"> & {
   classes: ClassRecord[];
+};
+
+export type TeacherDashboardSession = {
+  id: string;
+  classId: string;
+  className: string;
+  startsAt: string;
+  endsAt: string | null;
+  topic: string | null;
+  status: "SCHEDULED" | "HELD" | "CANCELLED";
+  attendance: {
+    enrolled: number;
+    present: number;
+    absent: number;
+    late: number;
+    excused: number;
+    unmarked: number;
+  };
+};
+
+export type TeacherDashboardData = {
+  activeClassCount: number;
+  enrolledStudentCount: number;
+  nextSession: TeacherDashboardSession | null;
+  todaySessions: TeacherDashboardSession[];
 };
 
 const CLASS_FIELDS = `
@@ -196,14 +244,73 @@ const STUDENT_FIELDS = `
   guardianPhone
 `;
 
+const DASHBOARD_SESSION_FIELDS = `
+  id
+  classId
+  className
+  startsAt
+  endsAt
+  topic
+  status
+  attendance {
+    enrolled
+    present
+    absent
+    late
+    excused
+    unmarked
+  }
+`;
+
+export async function fetchMe(accessToken: string): Promise<UserProfile> {
+  const result = await graphql<{ me: UserProfile }>(
+    `query MobileMe {
+      me {
+        id
+        name
+        email
+        role
+      }
+    }`,
+    accessToken,
+  );
+  return result.me;
+}
+
+export async function fetchTeacherDashboard(
+  accessToken: string,
+  filter: { from: string; to: string },
+): Promise<TeacherDashboardData> {
+  const result = await graphql<{ teacherDashboard: TeacherDashboardData }>(
+    `query MobileTeacherDashboard($filter: TeacherDashboardFilterInput!) {
+      teacherDashboard(filter: $filter) {
+        activeClassCount
+        enrolledStudentCount
+        nextSession {
+          ${DASHBOARD_SESSION_FIELDS}
+        }
+        todaySessions {
+          ${DASHBOARD_SESSION_FIELDS}
+        }
+      }
+    }`,
+    accessToken,
+    { filter },
+  );
+  return result.teacherDashboard;
+}
+
 export async function fetchClasses(
   accessToken: string,
-  filter: { page: number; limit: number; status?: "ACTIVE" | "ARCHIVED" },
+  filter: { page: number; limit: number; status?: "ACTIVE" | "ARCHIVED"; sort?: string },
 ): Promise<PaginatedResult<ClassRecord>> {
   const result = await graphql<{ classes: PaginatedResult<ClassRecord> }>(
     `query RosterClasses($filter: ClassFilterInput) {
       classes(filter: $filter) {
-        items { ${CLASS_FIELDS} }
+        items {
+          ${CLASS_FIELDS}
+          students { id name }
+        }
         totalCount page limit
       }
     }`,
@@ -266,12 +373,15 @@ export async function deleteClass(accessToken: string, id: string): Promise<void
 
 export async function fetchStudents(
   accessToken: string,
-  filter: { page: number; limit: number; search?: string },
+  filter: { page: number; limit: number; search?: string; sort?: string },
 ): Promise<PaginatedResult<StudentRecord>> {
   const result = await graphql<{ students: PaginatedResult<StudentRecord> }>(
     `query RosterStudents($filter: StudentFilterInput) {
       students(filter: $filter) {
-        items { ${STUDENT_FIELDS} }
+        items {
+          ${STUDENT_FIELDS}
+          classes { id name status }
+        }
         totalCount page limit
       }
     }`,

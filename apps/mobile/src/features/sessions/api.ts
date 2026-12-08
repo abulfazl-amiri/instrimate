@@ -32,6 +32,7 @@ const SESSION_FIELDS = `
 export async function fetchClassSessions(
   accessToken: string,
   classId: string,
+  filter: { page?: number; limit?: number; from?: string; to?: string } = {},
 ): Promise<PaginatedResult<ClassSessionRecord>> {
   const result = await graphql<{ classSessions: PaginatedResult<ClassSessionRecord> }>(
     `query MobileClassSessions($classId: ID!, $filter: ClassSessionFilterInput) {
@@ -41,7 +42,7 @@ export async function fetchClassSessions(
       }
     }`,
     accessToken,
-    { classId, filter: { page: 1, limit: 100 } },
+    { classId, filter: { page: 1, limit: 100, ...filter } },
   );
   return result.classSessions;
 }
