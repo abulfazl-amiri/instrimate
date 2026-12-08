@@ -1,0 +1,20 @@
+import "reflect-metadata";
+import "dotenv/config.js";
+
+import { NestFactory } from "@nestjs/core";
+
+import AppModule from "./app.module.js";
+import { configureApp } from "./app.setup.js";
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  configureApp(app);
+  app.enableShutdownHooks();
+
+  const port = process.env.PORT || 3000;
+  const host = process.env.HOST || "0.0.0.0";
+  await app.listen(port, host);
+  console.log(`Server is running on port ${port}`);
+}
+
+void bootstrap();

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Secrets (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+coverage/
+*.log
+
+# Editor / machine files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Tool folders
+.codex
+.sixth
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# local reference 
+docs/my-current-reporter-app

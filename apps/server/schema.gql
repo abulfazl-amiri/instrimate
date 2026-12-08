@@ -1,0 +1,352 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+enum AccountStatus {
+  ACTIVE
+  DELETED
+  SUSPENDED
+}
+
+type AttendanceRecord {
+  markedAt: DateTime
+  note: String
+  status: AttendanceStatus
+  studentId: ID!
+  studentName: String!
+}
+
+input AttendanceRecordInput {
+  note: String
+  status: AttendanceStatus!
+  studentId: ID!
+}
+
+enum AttendanceStatus {
+  ABSENT
+  EXCUSED
+  LATE
+  PRESENT
+}
+
+input ChangePasswordInput {
+  newPassword: String!
+  oldPassword: String!
+}
+
+type Class {
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  name: String!
+  status: ClassStatus!
+  students: [Student!]!
+  teacherId: ID!
+  updatedAt: DateTime!
+}
+
+input ClassFilterInput {
+  limit: Int
+  page: Int
+  sort: String
+  status: ClassStatus
+}
+
+type ClassSchedule {
+  classId: ID!
+  createdAt: DateTime!
+  durationMinutes: Int
+  endsAt: DateTime
+  frequency: ClassScheduleFrequency!
+  id: ID!
+  interval: Int!
+  startsAt: DateTime!
+  status: ClassScheduleStatus!
+  timezone: String!
+  updatedAt: DateTime!
+  weekdays: [Int!]!
+}
+
+enum ClassScheduleFrequency {
+  DAILY
+  MONTHLY
+  WEEKLY
+}
+
+enum ClassScheduleStatus {
+  ACTIVE
+  CANCELLED
+}
+
+type ClassSession {
+  classId: ID!
+  createdAt: DateTime!
+  endsAt: DateTime
+  id: ID!
+  startsAt: DateTime!
+  status: ClassSessionStatus!
+  topic: String
+  updatedAt: DateTime!
+}
+
+input ClassSessionFilterInput {
+  from: DateTime
+  limit: Int
+  page: Int
+  sort: String
+  to: DateTime
+}
+
+enum ClassSessionStatus {
+  CANCELLED
+  HELD
+  SCHEDULED
+}
+
+type ClassSessionsResult {
+  items: [ClassSession!]!
+  limit: Int!
+  page: Int!
+  totalCount: Int!
+}
+
+enum ClassStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+type ClassesResult {
+  items: [Class!]!
+  limit: Int!
+  page: Int!
+  totalCount: Int!
+}
+
+input CreateClassInput {
+  description: String
+  name: String!
+}
+
+input CreateClassScheduleInput {
+  classId: ID!
+  durationMinutes: Int
+  endsAt: DateTime
+  frequency: ClassScheduleFrequency!
+  interval: Int! = 1
+  startsAt: DateTime!
+  timezone: String!
+  weekdays: [Int!]! = []
+}
+
+input CreateClassSessionInput {
+  classId: ID!
+  endsAt: DateTime
+  startsAt: DateTime!
+  status: ClassSessionStatus
+  topic: String
+}
+
+input CreateStudentInput {
+  guardianName: String
+  guardianPhone: String
+  name: String!
+  phone: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DeviceSession {
+  createdAt: DateTime
+  current: Boolean!
+  ip: String
+  lastRefreshedAt: DateTime
+  sessionId: ID!
+  userAgent: String
+}
+
+type LogoutSessionsResult {
+  currentSessionRevoked: Boolean!
+  sessionsRevoked: Int!
+}
+
+type Mutation {
+  cancelClassSchedule(id: ID!): ClassSchedule!
+  changeMyPassword(input: ChangePasswordInput!): Boolean!
+  createClass(input: CreateClassInput!): Class!
+  createClassSchedule(input: CreateClassScheduleInput!): ClassSchedule!
+  createClassSession(input: CreateClassSessionInput!): ClassSession!
+  createStudent(input: CreateStudentInput!): Student!
+  deleteClass(id: ID!): Boolean!
+  deleteClassSchedule(id: ID!): Boolean!
+  deleteClassSession(id: ID!): Boolean!
+  deleteMe: Boolean!
+  deleteStudent(id: ID!): Boolean!
+  deleteUser(id: ID!): Boolean!
+  enrollStudent(classId: ID!, studentId: ID!): Boolean!
+  generateClassScheduleOccurrences(id: ID!): Int!
+  markAttendance(classSessionId: ID!, records: [AttendanceRecordInput!]!): Boolean!
+  revokeSession(sessionId: ID!): LogoutSessionsResult!
+  revokeSessions(includeCurrentSession: Boolean! = false): LogoutSessionsResult!
+  unenrollStudent(classId: ID!, studentId: ID!): Boolean!
+  updateClass(id: ID!, input: UpdateClassInput!): Class!
+  updateClassSchedule(id: ID!, input: UpdateClassScheduleInput!): ClassSchedule!
+  updateClassSession(id: ID!, input: UpdateClassSessionInput!): ClassSession!
+  updateMe(input: UpdateMeInput!): User!
+  updateStudent(id: ID!, input: UpdateStudentInput!): Student!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  updateUserRole(id: ID!, input: UpdateRoleInput!): User!
+}
+
+type Query {
+  attendance(classSessionId: ID!): [AttendanceRecord!]!
+  class(id: ID!): Class!
+  classSchedule(id: ID!): ClassSchedule!
+  classSchedules(classId: ID!): [ClassSchedule!]!
+  classSession(id: ID!): ClassSession!
+  classSessions(classId: ID!, filter: ClassSessionFilterInput): ClassSessionsResult!
+  classes(filter: ClassFilterInput): ClassesResult!
+  health: String!
+  me: User!
+  mySessions: [DeviceSession!]!
+  student(id: ID!): Student!
+  students(filter: StudentFilterInput): StudentsResult!
+  teacherDashboard(filter: TeacherDashboardFilterInput!): TeacherDashboard!
+  user(id: ID!): User!
+  users(filter: UserFilterInput): UsersResult!
+}
+
+type Student {
+  classes: [Class!]!
+  createdAt: DateTime!
+  guardianName: String
+  guardianPhone: String
+  id: ID!
+  name: String!
+  phone: String
+  teacherId: ID!
+  updatedAt: DateTime!
+}
+
+input StudentFilterInput {
+  limit: Int
+  page: Int
+  search: String
+  sort: String
+}
+
+type StudentsResult {
+  items: [Student!]!
+  limit: Int!
+  page: Int!
+  totalCount: Int!
+}
+
+type TeacherDashboard {
+  activeClassCount: Int!
+  enrolledStudentCount: Int!
+  nextSession: TeacherDashboardSession
+  todaySessions: [TeacherDashboardSession!]!
+}
+
+type TeacherDashboardAttendanceSummary {
+  absent: Int!
+  enrolled: Int!
+  excused: Int!
+  late: Int!
+  present: Int!
+  unmarked: Int!
+}
+
+input TeacherDashboardFilterInput {
+  from: DateTime!
+  to: DateTime!
+}
+
+type TeacherDashboardSession {
+  attendance: TeacherDashboardAttendanceSummary!
+  classId: ID!
+  className: String!
+  endsAt: DateTime
+  id: ID!
+  startsAt: DateTime!
+  status: ClassSessionStatus!
+  topic: String
+}
+
+input UpdateClassInput {
+  description: String
+  name: String
+  status: ClassStatus
+}
+
+input UpdateClassScheduleInput {
+  durationMinutes: Int
+  endsAt: DateTime
+  frequency: ClassScheduleFrequency
+  interval: Int
+  startsAt: DateTime
+  timezone: String
+  weekdays: [Int!]
+}
+
+input UpdateClassSessionInput {
+  endsAt: DateTime
+  startsAt: DateTime
+  status: ClassSessionStatus
+  topic: String
+}
+
+input UpdateMeInput {
+  name: String
+}
+
+input UpdateRoleInput {
+  role: UserRole!
+}
+
+input UpdateStudentInput {
+  guardianName: String
+  guardianPhone: String
+  name: String
+  phone: String
+}
+
+input UpdateUserInput {
+  email: String
+  name: String
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  emailVerifiedAt: DateTime
+  id: ID!
+  name: String!
+  role: UserRole!
+  status: AccountStatus!
+  updatedAt: DateTime!
+}
+
+input UserFilterInput {
+  email: String
+  limit: Int
+  name: String
+  page: Int
+  role: UserRole
+  sort: String
+}
+
+enum UserRole {
+  ADMIN
+  TEACHER
+}
+
+type UsersResult {
+  items: [User!]!
+  limit: Int!
+  page: Int!
+  totalCount: Int!
+}
