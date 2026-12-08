@@ -78,7 +78,7 @@ export function VerifyEmailForm({ initialEmail }: Readonly<{ initialEmail: strin
         footer={
           <p>
             {t("alreadyVerified")}{" "}
-            <Link className="font-medium text-indigo-700 underline" href={`/${locale}/signin`}>
+            <Link className="font-medium text-secondary underline hover:text-on-secondary-fixed-variant" href={`/${locale}/signin`}>
               {t("signinLink")}
             </Link>
           </p>
@@ -121,7 +121,7 @@ export function VerifyEmailForm({ initialEmail }: Readonly<{ initialEmail: strin
               <button
                 type="button"
                 disabled={resend.isPending}
-                className="font-medium text-indigo-700 underline disabled:opacity-60"
+                className="font-medium text-secondary underline hover:text-on-secondary-fixed-variant disabled:opacity-60"
                 onClick={() => resend.mutate(getValues("email"))}
               >
                 {resend.isPending ? t("sending") : t("resendCode")}

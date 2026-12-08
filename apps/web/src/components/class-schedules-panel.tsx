@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { FormError } from "@/components/auth-ui";
 import { useAuth } from "@/lib/auth-context";
+import { dateTimeLocalToIso, formatDateTimeLocalInTimezone } from "@/lib/date";
+import { queryKeys } from "@/lib/query-keys";
 import {
   cancelClassSchedule,
   createClassSchedule,
@@ -16,8 +18,7 @@ import {
   type ClassScheduleInput,
   type ClassScheduleRecord,
 } from "@/lib/roster-operations";
-import { dateTimeLocalToIso, formatDateTimeLocalInTimezone } from "@/lib/date";
-import { queryKeys } from "@/lib/query-keys";
+import { readTeacherPreferences } from "@/lib/teacher-preferences";
 
 const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 
@@ -62,10 +63,12 @@ type Props = {
 };
 
 export function ClassSchedulesPanel({ classId }: Props) {
-  const { token, refreshAccessToken, handleUnauthorized } = useAuth();
+  const { user, token, refreshAccessToken, handleUnauthorized } = useAuth();
   const locale = useLocale();
   const t = useTranslations("Roster");
   const queryClient = useQueryClient();
+  const prefs = readTeacherPreferences(user?.id);
+
   const [editing, setEditing] = useState<ClassScheduleRecord | null>(null);
   const [creating, setCreating] = useState(false);
   const [frequency, setFrequency] = useState<ClassScheduleFrequency>("WEEKLY");
@@ -73,8 +76,10 @@ export function ClassSchedulesPanel({ classId }: Props) {
   const [weekdays, setWeekdays] = useState<number[]>([]);
   const [startsAt, setStartsAt] = useState("");
   const [endsAt, setEndsAt] = useState("");
-  const [timezone, setTimezone] = useState(localTimezone);
-  const [durationMinutes, setDurationMinutes] = useState("60");
+  const [timezone, setTimezone] = useState(() => prefs.timezone || localTimezone());
+  const [durationMinutes, setDurationMinutes] = useState(() =>
+    String(prefs.defaultSessionDurationMinutes),
+  );
   const [formError, setFormError] = useState("");
   const [actionError, setActionError] = useState("");
   const [notice, setNotice] = useState("");
@@ -195,14 +200,15 @@ export function ClassSchedulesPanel({ classId }: Props) {
   }
 
   function openCreate() {
+    const currentPrefs = readTeacherPreferences(user?.id);
     setEditing(null);
     setFrequency("WEEKLY");
     setInterval("1");
     setWeekdays([]);
     setStartsAt("");
     setEndsAt("");
-    setTimezone(localTimezone());
-    setDurationMinutes("60");
+    setTimezone(currentPrefs.timezone || localTimezone());
+    setDurationMinutes(String(currentPrefs.defaultSessionDurationMinutes));
     setFormError("");
     setNotice("");
     setCreating(true);
@@ -230,14 +236,18 @@ export function ClassSchedulesPanel({ classId }: Props) {
     <section className="mt-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold">{t("classSchedules")}</h2>
-          <p className="mt-1 text-sm text-[#64748b]">{t("classSchedulesDescription")}</p>
+          <h2 className="font-headline text-xl font-semibold text-on-surface">
+            {t("classSchedules")}
+          </h2>
+          <p className="mt-1 text-sm text-on-surface-variant">
+            {t("classSchedulesDescription")}
+          </p>
         </div>
         {!creating && !editing ? (
           <button
             type="button"
             onClick={openCreate}
-            className="rounded-lg border border-[#cbd5e1] px-4 py-2.5 text-sm font-medium"
+            className="rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm font-medium text-on-surface transition-colors hover:bg-surface-container-low"
           >
             {t("createClassSchedule")}
           </button>
@@ -246,30 +256,32 @@ export function ClassSchedulesPanel({ classId }: Props) {
 
       {creating || editing ? (
         <form
-          className="mt-4 rounded-xl border border-[#e2e8f0] bg-white p-5"
+          className="mt-4 rounded-xl border border-outline-variant/80 bg-surface-container-lowest p-6 shadow-sm"
           onSubmit={(event) => {
             event.preventDefault();
             setFormError("");
             save.mutate();
           }}
         >
-          <h3 className="font-semibold">
+          <h3 className="font-headline text-base font-semibold text-on-surface">
             {editing ? t("editClassSchedule") : t("createClassSchedule")}
           </h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="text-sm font-medium">
+            <label className="text-xs font-medium text-on-surface-variant">
               {t("frequency")}
               <select
                 value={frequency}
-                onChange={(event) => setFrequency(event.target.value as ClassScheduleFrequency)}
-                className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                onChange={(event) =>
+                  setFrequency(event.target.value as ClassScheduleFrequency)
+                }
+                className="mt-1.5 block h-10 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15"
               >
                 <option value="DAILY">{t("daily")}</option>
                 <option value="WEEKLY">{t("weekly")}</option>
                 <option value="MONTHLY">{t("monthly")}</option>
               </select>
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-xs font-medium text-on-surface-variant">
               {t("scheduleInterval")}
               <input
                 type="number"
@@ -277,37 +289,37 @@ export function ClassSchedulesPanel({ classId }: Props) {
                 max={365}
                 value={interval}
                 onChange={(event) => setInterval(event.target.value)}
-                className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                className="mt-1.5 block h-10 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15"
               />
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-xs font-medium text-on-surface-variant">
               {t("startsAt")}
               <input
                 type="datetime-local"
                 value={startsAt}
                 onChange={(event) => setStartsAt(event.target.value)}
-                className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                className="mt-1.5 block h-10 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15"
               />
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-xs font-medium text-on-surface-variant">
               {t("scheduleEndsAt")}
               <input
                 type="datetime-local"
                 value={endsAt}
                 onChange={(event) => setEndsAt(event.target.value)}
-                className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                className="mt-1.5 block h-10 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15"
               />
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-xs font-medium text-on-surface-variant">
               {t("scheduleTimezone")}
               <input
                 value={timezone}
                 maxLength={100}
                 onChange={(event) => setTimezone(event.target.value)}
-                className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                className="mt-1.5 block h-10 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15"
               />
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-xs font-medium text-on-surface-variant">
               {t("durationMinutes")}
               <input
                 type="number"
@@ -315,17 +327,19 @@ export function ClassSchedulesPanel({ classId }: Props) {
                 max={1440}
                 value={durationMinutes}
                 onChange={(event) => setDurationMinutes(event.target.value)}
-                className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
+                className="mt-1.5 block h-10 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15"
               />
             </label>
           </div>
 
           {frequency === "WEEKLY" ? (
             <fieldset className="mt-4">
-              <legend className="text-sm font-medium">{t("weekdays")}</legend>
+              <legend className="text-xs font-medium text-on-surface-variant">
+                {t("weekdays")}
+              </legend>
               <div className="mt-2 flex flex-wrap gap-3">
                 {WEEKDAYS.map((day) => (
-                  <label key={day} className="inline-flex items-center gap-2 text-sm">
+                  <label key={day} className="inline-flex items-center gap-2 text-sm text-on-surface">
                     <input
                       type="checkbox"
                       checked={weekdays.includes(day)}
@@ -336,6 +350,7 @@ export function ClassSchedulesPanel({ classId }: Props) {
                             : current.filter((value) => value !== day),
                         )
                       }
+                      className="rounded border-outline-variant text-secondary focus:ring-secondary/20"
                     />
                     {t(weekdayTranslationKey(day))}
                   </label>
@@ -349,14 +364,14 @@ export function ClassSchedulesPanel({ classId }: Props) {
             <button
               type="submit"
               disabled={save.isPending}
-              className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-on-secondary transition-colors hover:bg-on-secondary-fixed-variant disabled:opacity-60"
             >
               {save.isPending ? t("saving") : t("save")}
             </button>
             <button
               type="button"
               onClick={closeForm}
-              className="rounded-lg border border-[#cbd5e1] px-4 py-2 text-sm font-medium"
+              className="rounded-lg border border-outline-variant px-4 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container-low"
             >
               {t("cancel")}
             </button>
@@ -364,11 +379,18 @@ export function ClassSchedulesPanel({ classId }: Props) {
         </form>
       ) : null}
 
-      {schedules.isLoading ? <p className="mt-4 text-sm text-[#64748b]">{t("loading")}</p> : null}
+      {schedules.isLoading ? (
+        <p className="mt-4 text-sm text-on-surface-variant">{t("loading")}</p>
+      ) : null}
       {schedules.isError ? (
-        <section role="alert" className="mt-4 rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-5">
+        <section
+          role="alert"
+          className="mt-4 rounded-xl border border-error/25 bg-error-container/50 p-5"
+        >
           <FormError
-            message={schedules.error instanceof Error ? schedules.error.message : t("loadError")}
+            message={
+              schedules.error instanceof Error ? schedules.error.message : t("loadError")
+            }
           />
           <button
             type="button"
@@ -379,21 +401,22 @@ export function ClassSchedulesPanel({ classId }: Props) {
           </button>
         </section>
       ) : null}
+
       {schedules.data ? (
         schedules.data.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-[#e2e8f0] bg-white p-5">
-            <p className="text-sm text-[#64748b]">{t("noClassSchedules")}</p>
+          <div className="mt-4 rounded-xl border border-outline-variant/70 bg-surface-container-lowest p-5">
+            <p className="text-sm text-on-surface-variant">{t("noClassSchedules")}</p>
           </div>
         ) : (
-          <div className="mt-4 overflow-hidden rounded-xl border border-[#e2e8f0] bg-white">
+          <div className="mt-4 divide-y divide-outline-variant/50 overflow-hidden rounded-xl border border-outline-variant/80 bg-surface-container-lowest">
             {schedules.data.map((schedule) => (
               <article
                 key={schedule.id}
-                className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e2e8f0] p-4 last:border-b-0"
+                className="flex flex-wrap items-center justify-between gap-4 p-4"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-semibold">
+                    <p className="font-headline font-semibold text-on-surface">
                       {t(
                         schedule.frequency === "DAILY"
                           ? "daily"
@@ -405,11 +428,17 @@ export function ClassSchedulesPanel({ classId }: Props) {
                         ? ` · ${t("everyInterval", { interval: schedule.interval })}`
                         : ""}
                     </p>
-                    <span className="rounded-full bg-[#f1f5f9] px-2.5 py-1 text-xs font-medium">
+                    <span
+                      className={
+                        schedule.status === "ACTIVE"
+                          ? "rounded-full bg-secondary-container/60 px-2.5 py-0.5 text-xs font-semibold text-on-secondary-container"
+                          : "rounded-full bg-error-container/60 px-2.5 py-0.5 text-xs font-semibold text-on-error-container"
+                      }
+                    >
                       {schedule.status === "ACTIVE" ? t("active") : t("cancelled")}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-[#64748b]">
+                  <p className="mt-1 text-sm text-on-surface-variant">
                     {schedule.frequency === "WEEKLY"
                       ? schedule.weekdays.map((day) => t(weekdayTranslationKey(day))).join(", ")
                       : null}
@@ -432,14 +461,14 @@ export function ClassSchedulesPanel({ classId }: Props) {
                         type="button"
                         disabled={generate.isPending}
                         onClick={() => generate.mutate(schedule.id)}
-                        className="rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
+                        className="rounded-lg bg-secondary px-3 py-1.5 text-xs font-medium text-on-secondary hover:bg-on-secondary-fixed-variant"
                       >
                         {t("generateOccurrences")}
                       </button>
                       <button
                         type="button"
                         onClick={() => openEdit(schedule)}
-                        className="rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
+                        className="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container-low"
                       >
                         {t("edit")}
                       </button>
@@ -447,9 +476,10 @@ export function ClassSchedulesPanel({ classId }: Props) {
                         type="button"
                         disabled={cancel.isPending}
                         onClick={() => {
-                          if (window.confirm(t("cancelScheduleConfirm"))) cancel.mutate(schedule.id);
+                          if (window.confirm(t("cancelScheduleConfirm")))
+                            cancel.mutate(schedule.id);
                         }}
-                        className="rounded-lg border border-[#fde68a] px-3 py-2 text-sm text-[#92400e]"
+                        className="rounded-lg border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface-variant hover:bg-surface-container-low"
                       >
                         {t("cancelSchedule")}
                       </button>
@@ -459,9 +489,10 @@ export function ClassSchedulesPanel({ classId }: Props) {
                     type="button"
                     disabled={remove.isPending}
                     onClick={() => {
-                      if (window.confirm(t("deleteScheduleConfirm"))) remove.mutate(schedule.id);
+                      if (window.confirm(t("deleteScheduleConfirm")))
+                        remove.mutate(schedule.id);
                     }}
-                    className="rounded-lg border border-[#fecdd3] px-3 py-2 text-sm text-[#be123c]"
+                    className="rounded-lg border border-error/30 px-3 py-1.5 text-xs font-medium text-error hover:bg-error-container/40"
                   >
                     {t("delete")}
                   </button>
@@ -471,6 +502,7 @@ export function ClassSchedulesPanel({ classId }: Props) {
           </div>
         )
       ) : null}
+
       <FormError
         message={
           actionError ||
@@ -483,7 +515,11 @@ export function ClassSchedulesPanel({ classId }: Props) {
                 : null)
         }
       />
-      {notice ? <p className="mt-3 text-sm text-[#166534]" role="status">{notice}</p> : null}
+      {notice ? (
+        <p className="mt-3 text-sm font-medium text-on-tertiary-fixed-variant" role="status">
+          {notice}
+        </p>
+      ) : null}
     </section>
   );
 }

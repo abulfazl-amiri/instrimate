@@ -1,4 +1,5 @@
 export type AppLocale = "fa" | "en";
+export type ReportPeriod = "daily" | "weekly" | "monthly" | "yearly";
 
 export function formatDate(date: Date | string, locale: AppLocale): string {
   const value = typeof date === "string" ? new Date(date) : date;
@@ -19,6 +20,141 @@ export function getLocalDayRange(date = new Date()): { from: string; to: string 
   const to = new Date(from);
   to.setDate(to.getDate() + 1);
   return { from: from.toISOString(), to: to.toISOString() };
+}
+
+export function startOfDay(date: Date): Date {
+  const copy = new Date(date);
+  copy.setHours(0, 0, 0, 0);
+  return copy;
+}
+
+export function addDays(date: Date, days: number): Date {
+  const copy = new Date(date);
+  copy.setDate(copy.getDate() + days);
+  return copy;
+}
+
+export function isSameLocalDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+export function getWeekStart(date: Date, locale: string): Date {
+  const start = startOfDay(date);
+  const day = start.getDay();
+  // Persian week begins on Saturday (6); English week begins on Monday (1).
+  const weekStartsOn = locale === "fa" ? 6 : 1;
+  const diff = (day - weekStartsOn + 7) % 7;
+  return addDays(start, -diff);
+}
+
+export function getWeekDays(anchor: Date, locale: string): Date[] {
+  const start = getWeekStart(anchor, locale);
+  return Array.from({ length: 7 }, (_, index) => addDays(start, index));
+}
+
+export function getWeekRange(anchor: Date, locale: string): {
+  start: Date;
+  end: Date;
+  from: string;
+  to: string;
+} {
+  const start = getWeekStart(anchor, locale);
+  const end = addDays(start, 7);
+  return { start, end, from: start.toISOString(), to: end.toISOString() };
+}
+
+export function getPeriodRange(
+  anchor: Date,
+  period: ReportPeriod,
+  locale: string,
+): { start: Date; endInclusive: Date; from: string; to: string } {
+  const base = startOfDay(anchor);
+  if (period === "daily") {
+    const endExclusive = addDays(base, 1);
+    return {
+      start: base,
+      endInclusive: base,
+      from: base.toISOString(),
+      to: endExclusive.toISOString(),
+    };
+  }
+  if (period === "weekly") {
+    const start = getWeekStart(base, locale);
+    const endExclusive = addDays(start, 7);
+    return {
+      start,
+      endInclusive: addDays(start, 6),
+      from: start.toISOString(),
+      to: endExclusive.toISOString(),
+    };
+  }
+  if (period === "monthly") {
+    const start = new Date(base.getFullYear(), base.getMonth(), 1);
+    const endExclusive = new Date(base.getFullYear(), base.getMonth() + 1, 1);
+    return {
+      start,
+      endInclusive: addDays(endExclusive, -1),
+      from: start.toISOString(),
+      to: endExclusive.toISOString(),
+    };
+  }
+  const start = new Date(base.getFullYear(), 0, 1);
+  const endExclusive = new Date(base.getFullYear() + 1, 0, 1);
+  return {
+    start,
+    endInclusive: addDays(endExclusive, -1),
+    from: start.toISOString(),
+    to: endExclusive.toISOString(),
+  };
+}
+
+export function formatPeriodLabel(
+  start: Date,
+  endInclusive: Date,
+  period: ReportPeriod,
+  locale: string,
+): string {
+  const intlLocale = locale === "fa" ? "fa-IR" : "en-US";
+  const calendar = locale === "fa" ? "persian" : "gregory";
+  if (period === "daily") {
+    return new Intl.DateTimeFormat(intlLocale, {
+      calendar,
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }).format(start);
+  }
+  if (period === "yearly") {
+    return new Intl.DateTimeFormat(intlLocale, {
+      calendar,
+      year: "numeric",
+    }).format(start);
+  }
+  const startText = new Intl.DateTimeFormat(intlLocale, {
+    calendar,
+    month: "short",
+    day: "numeric",
+  }).format(start);
+  const endText = new Intl.DateTimeFormat(intlLocale, {
+    calendar,
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(endInclusive);
+  return `${startText} – ${endText}`;
+}
+
+export function formatTimeOnly(value: string | Date, locale: string): string {
+  const date = typeof value === "string" ? new Date(value) : value;
+  return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: locale !== "fa",
+  }).format(date);
 }
 
 export function formatDateTimeLocalInTimezone(value: string, timezone: string): string {

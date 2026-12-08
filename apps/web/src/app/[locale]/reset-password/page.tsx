@@ -52,7 +52,7 @@ export default function ResetPasswordPage() {
         title={t("resetTitle")}
         description={t("resetDescription")}
         footer={
-          <Link className="font-medium text-indigo-700 underline" href={`/${locale}/signin`}>
+          <Link className="font-medium text-secondary underline hover:text-on-secondary-fixed-variant" href={`/${locale}/signin`}>
             {t("signinLink")}
           </Link>
         }

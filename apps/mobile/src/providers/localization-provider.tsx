@@ -6,7 +6,12 @@ import {
   useState,
   type PropsWithChildren,
 } from "react";
-import { I18nManager, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
+import {
+  I18nManager,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from "react-native";
 
 import * as storage from "../lib/storage";
 
@@ -257,7 +262,9 @@ type LocalizationContextValue = {
   writingDirectionStyle: StyleProp<TextStyle>;
 };
 
-const LocalizationContext = createContext<LocalizationContextValue | null>(null);
+const LocalizationContext = createContext<LocalizationContextValue | null>(
+  null,
+);
 
 export function LocalizationProvider({ children }: PropsWithChildren) {
   const [locale, setLocaleState] = useState<Locale>("en");
@@ -265,7 +272,8 @@ export function LocalizationProvider({ children }: PropsWithChildren) {
 
   useEffect(() => {
     I18nManager.allowRTL(true);
-    void storage.getItemAsync(LOCALE_KEY)
+    void storage
+      .getItemAsync(LOCALE_KEY)
       .then((storedLocale) => {
         if (storedLocale === "en" || storedLocale === "fa") {
           setLocaleState(storedLocale);

@@ -19,10 +19,12 @@ export function AuthCard({
   children: ReactNode;
   footer: ReactNode;
 }>) {
+  const locale = useLocale();
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-md items-center px-5 py-12">
-      <section className="w-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <Link className="inline-flex" href="/">
+    <main className="mx-auto flex min-h-screen max-w-md items-center bg-surface px-5 py-12">
+      <section className="w-full rounded-xl border border-outline-variant/80 bg-surface-container-lowest p-6 shadow-[0_1px_4px_rgba(11,28,48,0.04)] sm:p-8">
+        <Link className="inline-flex" href={`/${locale}`}>
           <Image
             src="/brand/logo-primary-transparent.png"
             alt="Instrimate"
@@ -32,10 +34,12 @@ export function AuthCard({
             className="h-auto w-40"
           />
         </Link>
-        <h1 className="mt-6 text-2xl font-semibold">{title}</h1>
-        <p className="mt-2 text-sm leading-6 text-gray-600">{description}</p>
+        <h1 className="mt-6 font-headline text-2xl font-bold tracking-tight text-on-surface">
+          {title}
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-on-surface-variant">{description}</p>
         <div className="mt-6">{children}</div>
-        <div className="mt-6 border-t border-gray-100 pt-4 text-sm text-gray-600">
+        <div className="mt-6 border-t border-surface-container-low pt-4 text-sm text-on-surface-variant">
           {footer}
         </div>
       </section>
@@ -51,20 +55,23 @@ export function FormField({
   React.InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }
 >) {
   return (
-    <label className="block text-sm font-medium">
+    <label className="block text-sm font-medium text-on-surface">
       {label}
       <input
         {...props}
-        className="mt-1.5 block w-full rounded-md border border-gray-300 px-3 py-2 text-base font-normal outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+        className="mt-1.5 block w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm font-normal text-on-surface placeholder:text-outline outline-none transition-colors focus:border-secondary focus:ring-2 focus:ring-secondary/15"
       />
-      {error ? <span className="mt-1 block text-sm text-red-700">{error}</span> : null}
+      {error ? <span className="mt-1 block text-xs text-error">{error}</span> : null}
     </label>
   );
 }
 
 export function FormError({ message }: Readonly<{ message: string | null }>) {
   return message ? (
-    <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-800">
+    <p
+      role="alert"
+      className="rounded-lg border border-error/25 bg-error-container/60 px-3.5 py-2.5 text-sm text-on-error-container"
+    >
       {message}
     </p>
   ) : null;
@@ -78,7 +85,7 @@ export function SubmitButton({
     <button
       type="submit"
       disabled={busy}
-      className="w-full rounded-md bg-indigo-700 px-4 py-2.5 font-medium text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60"
+      className="w-full rounded-lg bg-primary-container px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-inverse-surface disabled:cursor-not-allowed disabled:opacity-60"
     >
       {busy ? "…" : children}
     </button>
@@ -109,14 +116,28 @@ export function RequireAuth({ children }: Readonly<{ children: ReactNode }>) {
 
   if (status === "error") {
     return (
-      <main className="mx-auto max-w-xl p-8">
-        <p role="alert" className="text-red-700">{error ?? t("sessionError")}</p>
-        <button className="mt-4 underline" onClick={retrySession}>{t("retry")}</button>
+      <main className="mx-auto flex min-h-screen max-w-xl items-center justify-center p-8">
+        <div className="w-full rounded-xl border border-error/25 bg-surface-container-lowest p-6 shadow-sm">
+          <p role="alert" className="text-sm font-medium text-on-error-container">
+            {error ?? t("sessionError")}
+          </p>
+          <button
+            type="button"
+            className="mt-4 rounded-lg bg-primary-container px-4 py-2 text-sm font-medium text-on-primary hover:bg-inverse-surface"
+            onClick={retrySession}
+          >
+            {t("retry")}
+          </button>
+        </div>
       </main>
     );
   }
   if (status !== "authenticated") {
-    return <p className="p-8 text-sm text-gray-600">{t("loading")}</p>;
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-surface p-8">
+        <p className="text-sm text-on-surface-variant">{t("loading")}</p>
+      </main>
+    );
   }
   return children;
 }

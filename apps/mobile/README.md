@@ -6,6 +6,7 @@ The app supports English (`en`) and Dari (`fa`) and applies the selected directi
 On Android and iOS, the choice and authentication tokens are stored with Expo Secure Store.
 On web, they use tab-scoped `sessionStorage` for local testing and are cleared when the tab closes.
 Browser storage is not encrypted and should not be used for production authentication.
+The choice is persisted with Expo Secure Store.
 
 ## Dates and calendars
 
