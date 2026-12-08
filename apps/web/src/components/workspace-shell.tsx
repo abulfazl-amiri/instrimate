@@ -188,6 +188,7 @@ export function WorkspaceShell({
           <Link
             href={switchedLocalePath("fa")}
             aria-current={locale === "fa" ? "page" : undefined}
+            onClick={() => setMobileMenuOpen(false)}
             className={
               locale === "fa"
                 ? "font-semibold text-secondary"
@@ -202,6 +203,7 @@ export function WorkspaceShell({
           <Link
             href={switchedLocalePath("en")}
             aria-current={locale === "en" ? "page" : undefined}
+            onClick={() => setMobileMenuOpen(false)}
             className={
               locale === "en"
                 ? "font-semibold text-secondary"
