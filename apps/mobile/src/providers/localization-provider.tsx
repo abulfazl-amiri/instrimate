@@ -6,12 +6,7 @@ import {
   useState,
   type PropsWithChildren,
 } from "react";
-import {
-  I18nManager,
-  type StyleProp,
-  type TextStyle,
-  type ViewStyle,
-} from "react-native";
+import { I18nManager, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 
 import * as storage from "../lib/storage";
 
@@ -47,16 +42,23 @@ const messages = {
     language: "Language",
     english: "English",
     dari: "دری",
+    overview: "Overview",
     classes: "Classes",
     students: "Students",
+    schedule: "Schedule",
+    reports: "Reports",
     all: "All",
+    allClasses: "All Classes",
+    allStudents: "All Students",
     active: "Active",
     archived: "Archived",
     classListEmpty: "No classes yet",
     studentListEmpty: "No students yet",
+    noMatchingStudents: "No students match your current filter.",
     addClass: "Add class",
+    newShort: "New",
     addStudent: "Add student",
-    searchStudents: "Search students",
+    searchStudents: "Search students or classes...",
     description: "Description",
     className: "Class name",
     studentName: "Student name",
@@ -121,6 +123,7 @@ const messages = {
     sessionsEmpty: "No sessions yet",
     sessionLoadError: "Could not load class sessions",
     openAttendance: "Open attendance",
+    rollCall: "Roll Call",
     attendanceTitle: "Attendance",
     attendanceStatusRequired: "Choose an attendance status for every student",
     noteTooLong: "Attendance notes cannot exceed 200 characters",
@@ -133,6 +136,82 @@ const messages = {
     attendanceSaved: "Attendance saved",
     attendanceLoadError: "Could not load attendance",
     attendanceSaveError: "Could not save attendance",
+
+    // Overview dashboard keys
+    goodMorning: "Good morning, {name}",
+    goodAfternoon: "Good afternoon, {name}",
+    goodEvening: "Good evening, {name}",
+    sessionsTodayCount: "{count} sessions today",
+    takeAttendanceWithCount: "Take Attendance ({count} Students)",
+    takeRollCall: "Take Roll Call",
+    lessonsToday: "Lessons Today",
+    activeStudents: "Active Students",
+    todaysSchedule: "Today's Schedule",
+    fullAgenda: "Full Agenda",
+    noSessionsToday: "No sessions scheduled for today",
+    noSessionsTodayHint: "Open Classes to schedule a new session or take roll call.",
+    studentsCount: "{count} students",
+    oneStudent: "1 student",
+    teacherRole: "Instructor",
+    adminRole: "Administrator",
+
+    // Classes tab keys
+    myClassesTitle: "My Classes",
+    activeCohortsThisTerm: "{count} active cohorts this term",
+    nextSessionLabel: "Next: {date}",
+    noUpcomingSession: "No upcoming session",
+
+    // Students tab keys
+    activeBadgeCount: "{count} Active",
+    notEnrolledYet: "Not enrolled yet",
+    oneClass: "1 class",
+    classesCount: "{count} classes",
+
+    // Schedule tab keys
+    today: "Today",
+    previousWeek: "Previous week",
+    nextWeek: "Next week",
+    completedStatus: "Completed",
+    inProgressStatus: "In Progress",
+    upcomingStatus: "Upcoming",
+    cancelledStatus: "Cancelled",
+    noSessionsOnDay: "No sessions on this day",
+    selectClassForSession: "Choose a class to schedule",
+
+    // Reports tab keys
+    reportsSubtitle: "Generate attendance & progress summaries",
+    scope: "Scope",
+    timeframe: "Timeframe",
+    daily: "Daily",
+    weekly: "Weekly",
+    monthly: "Monthly",
+    yearly: "Yearly",
+    target: "Target",
+    generateReport: "Generate Report",
+    generatingReport: "Generating...",
+    summaryTitle: "{timeframe} Summary",
+    ready: "Ready",
+    attendanceMetric: "Attendance",
+    sessionsMetric: "Sessions",
+    totalHoursMetric: "Total Hours",
+    hoursUnit: "{hours}h",
+    sessionsAndHours: "{sessions} sessions • {hours}h total",
+    exportReport: "Export Report",
+    exportTxt: "TXT",
+    exportExcel: "Excel (.xlsx)",
+    exportCsv: "CSV",
+    noReportData: "No held or marked sessions in this period.",
+
+    // Notifications & Profile
+    notifications: "Notifications",
+    pendingRollCalls: "Pending Roll Calls",
+    noNotifications: "All today's sessions are up to date.",
+    unmarkedCount: "{count} unmarked",
+    accountSettings: "Account & Language",
+    close: "Close",
+    studioSubheadline: "Teaching studio workspace",
+    markAllPresent: "Mark all present",
+    notePlaceholder: "Add note (optional)",
   },
   fa: {
     appName: "Instrimate",
@@ -161,16 +240,23 @@ const messages = {
     language: "زبان",
     english: "English",
     dari: "دری",
+    overview: "نمای کلی",
     classes: "صنف‌ها",
     students: "شاگردان",
+    schedule: "برنامه",
+    reports: "گزارش‌ها",
     all: "همه",
+    allClasses: "همهٔ صنف‌ها",
+    allStudents: "همهٔ شاگردان",
     active: "فعال",
     archived: "بایگانی",
     classListEmpty: "هنوز صنفی ندارید",
     studentListEmpty: "هنوز شاگردی ندارید",
+    noMatchingStudents: "هیچ شاگردی با این فیلتر پیدا نشد.",
     addClass: "افزودن صنف",
+    newShort: "جدید",
     addStudent: "افزودن شاگرد",
-    searchStudents: "جستجوی شاگردان",
+    searchStudents: "جستجوی شاگردان یا صنف‌ها...",
     description: "توضیحات",
     className: "نام صنف",
     studentName: "نام شاگرد",
@@ -235,6 +321,7 @@ const messages = {
     sessionsEmpty: "هنوز جلسه‌ای وجود ندارد",
     sessionLoadError: "جلسه‌های صنف بارگیری نشد",
     openAttendance: "بازکردن حاضری",
+    rollCall: "حاضری",
     attendanceTitle: "حاضری",
     attendanceStatusRequired: "وضعیت حاضری همهٔ شاگردان را انتخاب کنید",
     noteTooLong: "یادداشت حاضری نباید بیش از ۲۰۰ حرف باشد",
@@ -247,6 +334,82 @@ const messages = {
     attendanceSaved: "حاضری ذخیره شد",
     attendanceLoadError: "حاضری بارگیری نشد",
     attendanceSaveError: "حاضری ذخیره نشد",
+
+    // Overview dashboard keys
+    goodMorning: "صبح بخیر، {name}",
+    goodAfternoon: "عصر بخیر، {name}",
+    goodEvening: "شب بخیر، {name}",
+    sessionsTodayCount: "{count} جلسه امروز",
+    takeAttendanceWithCount: "ثبت حاضری ({count} شاگرد)",
+    takeRollCall: "ثبت حاضری",
+    lessonsToday: "درس‌های امروز",
+    activeStudents: "شاگردان فعال",
+    todaysSchedule: "برنامهٔ امروز",
+    fullAgenda: "برنامهٔ کامل",
+    noSessionsToday: "هیچ جلسه‌ای برای امروز ثبت نشده است",
+    noSessionsTodayHint: "برای ساخت جلسه یا ثبت حاضری به بخش صنف‌ها بروید.",
+    studentsCount: "{count} شاگرد",
+    oneStudent: "۱ شاگرد",
+    teacherRole: "استاد",
+    adminRole: "مدیر",
+
+    // Classes tab keys
+    myClassesTitle: "صنف‌های من",
+    activeCohortsThisTerm: "{count} صنف فعال در این دوره",
+    nextSessionLabel: "بعدی: {date}",
+    noUpcomingSession: "جلسهٔ پیش‌رو ندارد",
+
+    // Students tab keys
+    activeBadgeCount: "{count} فعال",
+    notEnrolledYet: "هنوز در صنفی ثبت نشده",
+    oneClass: "۱ صنف",
+    classesCount: "{count} صنف",
+
+    // Schedule tab keys
+    today: "امروز",
+    previousWeek: "هفتهٔ قبل",
+    nextWeek: "هفتهٔ بعد",
+    completedStatus: "تکمیل‌شده",
+    inProgressStatus: "در جریان",
+    upcomingStatus: "پیش‌رو",
+    cancelledStatus: "لغوشده",
+    noSessionsOnDay: "در این روز جلسه‌ای نیست",
+    selectClassForSession: "یک صنف را برای افزودن جلسه انتخاب کنید",
+
+    // Reports tab keys
+    reportsSubtitle: "تهیهٔ خلاصهٔ حاضری و پیشرفت",
+    scope: "بخش",
+    timeframe: "بازهٔ زمانی",
+    daily: "روزانه",
+    weekly: "هفته‌وار",
+    monthly: "ماهوار",
+    yearly: "سالانه",
+    target: "هدف",
+    generateReport: "ساختن گزارش",
+    generatingReport: "در حال ساخت...",
+    summaryTitle: "خلاصهٔ {timeframe}",
+    ready: "آماده",
+    attendanceMetric: "حاضری",
+    sessionsMetric: "جلسه‌ها",
+    totalHoursMetric: "مجموع ساعات",
+    hoursUnit: "{hours} ساعت",
+    sessionsAndHours: "{sessions} جلسه • {hours} ساعت",
+    exportReport: "خروجی گزارش",
+    exportTxt: "TXT",
+    exportExcel: "Excel (.xlsx)",
+    exportCsv: "CSV",
+    noReportData: "در این بازه جلسه‌ای ثبت نشده است.",
+
+    // Notifications & Profile
+    notifications: "اعلان‌ها",
+    pendingRollCalls: "حاضری‌های در انتظار",
+    noNotifications: "حاضری تمام جلسه‌های امروز تکمیل است.",
+    unmarkedCount: "{count} ثبت‌نشده",
+    accountSettings: "حساب و زبان",
+    close: "بستن",
+    studioSubheadline: "فضای کاری تدریس",
+    markAllPresent: "حاضر کردن همه",
+    notePlaceholder: "یادداشت (اختیاری)",
   },
 } as const;
 
@@ -262,9 +425,7 @@ type LocalizationContextValue = {
   writingDirectionStyle: StyleProp<TextStyle>;
 };
 
-const LocalizationContext = createContext<LocalizationContextValue | null>(
-  null,
-);
+const LocalizationContext = createContext<LocalizationContextValue | null>(null);
 
 export function LocalizationProvider({ children }: PropsWithChildren) {
   const [locale, setLocaleState] = useState<Locale>("en");
@@ -272,15 +433,11 @@ export function LocalizationProvider({ children }: PropsWithChildren) {
 
   useEffect(() => {
     I18nManager.allowRTL(true);
-    void storage
-      .getItemAsync(LOCALE_KEY)
+    void storage.getItemAsync(LOCALE_KEY)
       .then((storedLocale) => {
         if (storedLocale === "en" || storedLocale === "fa") {
           setLocaleState(storedLocale);
         }
-      })
-      .catch((error: unknown) => {
-        console.error("Could not load the saved language", error);
       })
       .finally(() => setIsLoading(false));
   }, []);

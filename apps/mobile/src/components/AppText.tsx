@@ -8,9 +8,9 @@ export function AppText({ style, ...props }: TextProps) {
       {...props}
       style={[
         {
-          color: theme.color.navy,
+          color: theme.color.onSurface,
           fontSize: 15,
-          lineHeight: 24,
+          lineHeight: 23,
         },
         style,
       ]}

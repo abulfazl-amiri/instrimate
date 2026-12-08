@@ -47,9 +47,7 @@ export default async function RootLayout({
       dir={isRtl ? "rtl" : "ltr"}
       className={`${plusJakarta.variable} ${inter.variable} ${vazirmatn.variable}`}
     >
-      <body
-        className={`${isRtl ? vazirmatn.className : inter.className} min-h-screen bg-surface font-body text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container`}
-      >
+      <body className="min-h-screen bg-surface font-body text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
         {children}
       </body>
     </html>

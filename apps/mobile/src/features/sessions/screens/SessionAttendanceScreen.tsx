@@ -46,7 +46,7 @@ const STATUS_MESSAGE_KEYS: Record<
 
 export default function SessionAttendanceScreen() {
   const { accessToken } = useAuth();
-  const { locale, t, directionStyle, textStyle, writingDirectionStyle } =
+  const { locale, isRTL, t, directionStyle, textStyle, writingDirectionStyle } =
     useLocalization();
   const params = useLocalSearchParams<{ id: string; sessionId: string }>();
   const classId = typeof params.id === "string" ? params.id : "";
@@ -144,6 +144,21 @@ export default function SessionAttendanceScreen() {
     }));
   };
 
+  const markAllPresent = () => {
+    setSaved(false);
+    setError("");
+    setDrafts((current) => {
+      const next: Record<string, DraftRecord> = { ...current };
+      for (const record of records) {
+        next[record.studentId] = {
+          status: "PRESENT",
+          note: current[record.studentId]?.note ?? record.note ?? "",
+        };
+      }
+      return next;
+    });
+  };
+
   const save = async () => {
     if (!accessToken) return;
     setError("");
@@ -214,11 +229,15 @@ export default function SessionAttendanceScreen() {
       contentContainerStyle={[styles.container, directionStyle]}
     >
       <Pressable
-        onPress={() =>
-          router.replace({ pathname: "/class/[id]", params: { id: classId } })
-        }
+        onPress={() => {
+          if (router.canGoBack()) {
+            router.back();
+          } else {
+            router.replace({ pathname: "/class/[id]", params: { id: classId } });
+          }
+        }}
       >
-        <Text style={[styles.back, textStyle]}>← {t("back")}</Text>
+        <Text style={[styles.back, textStyle]}>{isRTL ? "→" : "←"} {t("back")}</Text>
       </Pressable>
       <Text style={[styles.eyebrow, textStyle]}>{t("attendanceTitle")}</Text>
       <Text style={[styles.title, textStyle]}>
@@ -240,7 +259,19 @@ export default function SessionAttendanceScreen() {
         )}
       </Text>
 
-      <Text style={[styles.sectionTitle, textStyle]}>{t("enrolledStudents")}</Text>
+      <View style={[styles.rosterHeader, directionStyle]}>
+        <Text style={[styles.sectionTitle, textStyle]}>{t("enrolledStudents")}</Text>
+        {records.length > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={markAllPresent}
+            style={styles.markAllBtn}
+          >
+            <Text style={styles.markAllText}>{t("markAllPresent")}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+
       {records.length === 0 ? (
         <View style={styles.emptyCard}>
           <Text style={[styles.emptyText, textStyle]}>{t("attendanceEmpty")}</Text>
@@ -255,6 +286,23 @@ export default function SessionAttendanceScreen() {
               {ATTENDANCE_STATUSES.map((status) => {
                 const selected =
                   (drafts[record.studentId]?.status ?? record.status) === status;
+                const selectedBoxStyle =
+                  status === "PRESENT"
+                    ? styles.statusPresentSelected
+                    : status === "ABSENT"
+                      ? styles.statusAbsentSelected
+                      : status === "LATE"
+                        ? styles.statusLateSelected
+                        : styles.statusExcusedSelected;
+                const selectedLabelStyle =
+                  status === "PRESENT"
+                    ? styles.statusPresentText
+                    : status === "ABSENT"
+                      ? styles.statusAbsentText
+                      : status === "LATE"
+                        ? styles.statusLateText
+                        : styles.statusExcusedText;
+
                 return (
                   <Pressable
                     key={status}
@@ -262,14 +310,14 @@ export default function SessionAttendanceScreen() {
                     accessibilityState={{ selected }}
                     style={[
                       styles.statusOption,
-                      selected && styles.statusOptionSelected,
+                      selected && selectedBoxStyle,
                     ]}
                     onPress={() => updateDraft(record.studentId, { status })}
                   >
                     <Text
                       style={[
                         styles.statusOptionText,
-                        selected && styles.statusOptionTextSelected,
+                        selected && selectedLabelStyle,
                       ]}
                     >
                       {t(STATUS_MESSAGE_KEYS[status])}
@@ -281,7 +329,8 @@ export default function SessionAttendanceScreen() {
             <TextInput
               value={drafts[record.studentId]?.note ?? ""}
               onChangeText={(note) => updateDraft(record.studentId, { note })}
-              placeholder={t("description")}
+              placeholder={t("notePlaceholder")}
+              placeholderTextColor={theme.color.outline}
               maxLength={200}
               style={[styles.noteInput, writingDirectionStyle]}
             />
@@ -316,145 +365,187 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    padding: theme.spacing.lg,
-    backgroundColor: theme.color.canvas,
+    padding: 20,
+    backgroundColor: theme.color.surface,
   },
   container: {
     flexGrow: 1,
-    padding: theme.spacing.lg,
-    backgroundColor: theme.color.canvas,
+    padding: 20,
+    paddingBottom: 36,
+    backgroundColor: theme.color.surface,
   },
   back: {
-    color: theme.color.teal,
+    color: theme.color.secondary,
     fontSize: 14,
     fontWeight: "600",
-    marginBottom: theme.spacing.lg,
+    marginBottom: 18,
   },
   eyebrow: {
-    color: theme.color.tealDark,
-    fontSize: 13,
-    fontWeight: "700",
+    color: theme.color.secondary,
+    fontSize: 12,
+    fontWeight: "600",
+    textTransform: "uppercase",
+    letterSpacing: 0.4,
   },
   title: {
-    color: theme.color.navy,
-    fontSize: 26,
-    lineHeight: 34,
+    color: theme.color.onSurface,
+    fontSize: 25,
+    lineHeight: 32,
     fontWeight: "700",
-    marginTop: theme.spacing.xs,
+    marginTop: 4,
   },
   date: {
-    color: theme.color.body,
+    color: theme.color.onSurfaceVariant,
     fontSize: 14,
-    marginTop: theme.spacing.sm,
+    marginTop: 6,
   },
   sessionStatus: {
-    color: theme.color.muted,
+    color: theme.color.onSurfaceVariant,
     fontSize: 12,
-    marginTop: theme.spacing.xs,
+    marginTop: 4,
+  },
+  rosterHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 10,
+    marginTop: 24,
+    marginBottom: 10,
   },
   sectionTitle: {
-    color: theme.color.navy,
+    color: theme.color.onSurface,
     fontSize: 18,
-    fontWeight: "700",
-    marginTop: theme.spacing.xl,
-    marginBottom: theme.spacing.sm,
+    fontWeight: "600",
+    letterSpacing: -0.2,
+  },
+  markAllBtn: {
+    backgroundColor: theme.color.secondaryContainer,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  markAllText: {
+    color: theme.color.onSecondaryContainer,
+    fontSize: 12,
+    fontWeight: "600",
   },
   studentCard: {
     borderWidth: 1,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.lg,
-    backgroundColor: theme.color.white,
-    padding: theme.spacing.md,
-    marginBottom: theme.spacing.sm,
+    borderColor: "rgba(198, 198, 205, 0.6)",
+    borderRadius: 14,
+    backgroundColor: theme.color.surfaceContainerLowest,
+    padding: 15,
+    marginBottom: 10,
   },
   studentName: {
-    color: theme.color.navy,
+    color: theme.color.onSurface,
     fontSize: 16,
-    fontWeight: "700",
-    marginBottom: theme.spacing.sm,
+    fontWeight: "600",
+    marginBottom: 10,
   },
   statusRow: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: theme.spacing.xs,
+    gap: 6,
   },
   statusOption: {
     minHeight: 36,
     borderWidth: 1,
-    borderColor: theme.color.border,
+    borderColor: theme.color.outlineVariant,
     borderRadius: 999,
-    backgroundColor: theme.color.white,
+    backgroundColor: theme.color.surfaceContainerLowest,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 10,
+    paddingHorizontal: 11,
   },
-  statusOptionSelected: {
-    borderColor: theme.color.teal,
-    backgroundColor: "#F0FDFA",
+  statusPresentSelected: {
+    borderColor: theme.color.secondary,
+    backgroundColor: theme.color.secondaryContainer,
+  },
+  statusAbsentSelected: {
+    borderColor: theme.color.error,
+    backgroundColor: theme.color.errorContainer,
+  },
+  statusLateSelected: {
+    borderColor: theme.color.amberBorder,
+    backgroundColor: theme.color.amberSurface,
+  },
+  statusExcusedSelected: {
+    borderColor: theme.color.onPrimaryFixedVariant,
+    backgroundColor: theme.color.primaryFixed,
   },
   statusOptionText: {
-    color: theme.color.body,
+    color: theme.color.onSurfaceVariant,
     fontSize: 12,
     fontWeight: "600",
   },
-  statusOptionTextSelected: {
-    color: theme.color.tealDark,
+  statusPresentText: {
+    color: theme.color.onSecondaryContainer,
+  },
+  statusAbsentText: {
+    color: theme.color.onErrorContainer,
+  },
+  statusLateText: {
+    color: theme.color.amberText,
+  },
+  statusExcusedText: {
+    color: theme.color.onPrimaryFixedVariant,
   },
   noteInput: {
-    minHeight: 44,
+    minHeight: 42,
     borderWidth: 1,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.color.white,
+    borderColor: theme.color.outlineVariant,
+    borderRadius: 10,
+    backgroundColor: theme.color.surface,
     paddingHorizontal: 12,
-    marginTop: theme.spacing.sm,
-    color: theme.color.navy,
+    marginTop: 10,
+    color: theme.color.onSurface,
   },
   emptyCard: {
     minHeight: 100,
     borderWidth: 1,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.lg,
-    backgroundColor: theme.color.white,
+    borderColor: "rgba(198, 198, 205, 0.55)",
+    borderRadius: 14,
+    backgroundColor: theme.color.surfaceContainerLowest,
     alignItems: "center",
     justifyContent: "center",
-    padding: theme.spacing.md,
+    padding: 16,
   },
   emptyText: {
-    color: theme.color.muted,
+    color: theme.color.onSurfaceVariant,
     fontSize: 14,
     textAlign: "center",
   },
   error: {
-    color: theme.color.rose,
+    color: theme.color.error,
     fontSize: 14,
     lineHeight: 21,
-    marginTop: theme.spacing.sm,
+    marginTop: 8,
   },
   success: {
-    color: theme.color.emeraldText,
+    color: theme.color.secondary,
     fontSize: 14,
     fontWeight: "600",
-    marginTop: theme.spacing.md,
+    marginTop: 12,
   },
   link: {
-    color: theme.color.teal,
+    color: theme.color.secondary,
     fontWeight: "700",
-    marginTop: theme.spacing.sm,
+    marginTop: 8,
   },
   saveButton: {
     minHeight: 48,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.color.teal,
+    borderRadius: 12,
+    backgroundColor: theme.color.primary,
     paddingHorizontal: 16,
-    marginTop: theme.spacing.lg,
+    marginTop: 18,
   },
   saveButtonText: {
-    color: theme.color.white,
+    color: theme.color.onPrimary,
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   buttonDisabled: {
     opacity: 0.6,
