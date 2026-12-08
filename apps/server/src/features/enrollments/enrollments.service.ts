@@ -4,7 +4,10 @@ import type { Class, Student } from "@prisma/client";
 
 import AppError from "../../common/errors/app-error.js";
 import { PrismaService } from "../../database/prisma.service.js";
-import type { EnrollmentInput } from "./enrollment.schema.js";
+import type {
+  EnrollmentInput,
+  ReorderClassStudentsInput,
+} from "./enrollment.schema.js";
 
 const CLASS_NOT_FOUND = "Class not found";
 const STUDENT_NOT_FOUND = "Student not found";
@@ -19,8 +22,16 @@ export class EnrollmentsService {
     await this.assertOwnedRecords(teacherId, input.classId, input.studentId);
 
     try {
+      const current = await this.prisma.enrollment.aggregate({
+        where: { classId: input.classId },
+        _max: { position: true },
+      });
       await this.prisma.enrollment.create({
-        data: { classId: input.classId, studentId: input.studentId },
+        data: {
+          classId: input.classId,
+          studentId: input.studentId,
+          position: (current._max.position ?? -1) + 1,
+        },
       });
       return true;
     } catch (error) {
@@ -48,13 +59,48 @@ export class EnrollmentsService {
     });
     if (!found) throw new AppError(CLASS_NOT_FOUND, 404);
 
-    return this.prisma.student.findMany({
+    const enrollments = await this.prisma.enrollment.findMany({
       where: {
-        teacherId,
-        enrollments: { some: { classId } },
+        classId,
+        student: { teacherId },
       },
-      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      include: { student: true },
+      orderBy: [{ position: "asc" }, { createdAt: "asc" }, { id: "asc" }],
     });
+    return enrollments.map(({ student }) => student);
+  }
+
+  async reorderStudents(
+    teacherId: string,
+    input: ReorderClassStudentsInput,
+  ): Promise<boolean> {
+    const foundClass = await this.prisma.class.findFirst({
+      where: { id: input.classId, teacherId },
+      select: { id: true },
+    });
+    if (!foundClass) throw new AppError(CLASS_NOT_FOUND, 404);
+    const enrolled = await this.prisma.enrollment.findMany({
+      where: { classId: input.classId },
+      select: { studentId: true },
+    });
+    if (
+      enrolled.length !== input.studentIds.length ||
+      enrolled.some(({ studentId }) => !input.studentIds.includes(studentId))
+    ) {
+      throw new AppError("Roster must contain every enrolled student exactly once", 422);
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      for (const [position, studentId] of input.studentIds.entries()) {
+        await tx.enrollment.update({
+          where: {
+            classId_studentId: { classId: input.classId, studentId },
+          },
+          data: { position },
+        });
+      }
+    });
+    return true;
   }
 
   async getClasses(teacherId: string, studentId: string): Promise<Class[]> {

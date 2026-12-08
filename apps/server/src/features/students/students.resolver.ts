@@ -10,12 +10,17 @@ import {
   Student,
   StudentFilterInput,
   StudentsResult,
+  StudentRegistration,
+  StudentRegistrationInput,
   UpdateStudentInput,
 } from "./student.graphql.js";
 import {
   createStudentSchema,
+  createRegistrationHistorySchema,
+  renewStudentRegistrationSchema,
   studentFilterSchema,
   studentIdSchema,
+  updateRegistrationHistorySchema,
   updateStudentSchema,
 } from "./student.schema.js";
 import { StudentsService } from "./students.service.js";
@@ -33,6 +38,11 @@ export class StudentsResolver {
   @ResolveField(() => [Class])
   classes(@CurrentUser() user: AuthUser, @Parent() studentRecord: Student) {
     return this.enrollmentsService.getClasses(user.id, studentRecord.id);
+  }
+
+  @ResolveField(() => [StudentRegistration])
+  registrationHistory(@CurrentUser() user: AuthUser, @Parent() studentRecord: Student) {
+    return this.studentsService.getRegistrationHistory(user.id, studentRecord.id);
   }
 
   @Query(() => StudentsResult)
@@ -71,6 +81,58 @@ export class StudentsResolver {
     @Args("input", new ZodValidationPipe(updateStudentSchema)) input: UpdateStudentInput,
   ) {
     return this.studentsService.updateById(user.id, id, input);
+  }
+
+  @Mutation(() => Student)
+  renewStudentRegistration(
+    @CurrentUser() user: AuthUser,
+    @Args("studentId", { type: () => ID }, new ZodValidationPipe(studentIdSchema))
+    studentId: string,
+    @Args("input", new ZodValidationPipe(renewStudentRegistrationSchema))
+    input: StudentRegistrationInput,
+  ) {
+    return this.studentsService.renewRegistration(user.id, studentId, input);
+  }
+
+  @Mutation(() => StudentRegistration)
+  createStudentRegistrationHistory(
+    @CurrentUser() user: AuthUser,
+    @Args("studentId", { type: () => ID }, new ZodValidationPipe(studentIdSchema))
+    studentId: string,
+    @Args("input", new ZodValidationPipe(createRegistrationHistorySchema))
+    input: StudentRegistrationInput,
+  ) {
+    return this.studentsService.createRegistrationHistory(user.id, studentId, input);
+  }
+
+  @Mutation(() => StudentRegistration)
+  updateStudentRegistrationHistory(
+    @CurrentUser() user: AuthUser,
+    @Args("studentId", { type: () => ID }, new ZodValidationPipe(studentIdSchema))
+    studentId: string,
+    @Args("historyId", { type: () => ID }, new ZodValidationPipe(studentIdSchema))
+    historyId: string,
+    @Args("input", new ZodValidationPipe(updateRegistrationHistorySchema))
+    input: StudentRegistrationInput,
+  ) {
+    return this.studentsService.updateRegistrationHistory(
+      user.id,
+      studentId,
+      historyId,
+      input,
+    );
+  }
+
+  @Mutation(() => Boolean)
+  async deleteStudentRegistrationHistory(
+    @CurrentUser() user: AuthUser,
+    @Args("studentId", { type: () => ID }, new ZodValidationPipe(studentIdSchema))
+    studentId: string,
+    @Args("historyId", { type: () => ID }, new ZodValidationPipe(studentIdSchema))
+    historyId: string,
+  ): Promise<boolean> {
+    await this.studentsService.deleteRegistrationHistory(user.id, studentId, historyId);
+    return true;
   }
 
   @Mutation(() => Boolean)

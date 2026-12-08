@@ -7,7 +7,8 @@ import {
   type PropsWithChildren,
 } from "react";
 import { I18nManager, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
-import * as SecureStore from "expo-secure-store";
+
+import * as storage from "../lib/storage";
 
 export type Locale = "en" | "fa";
 
@@ -264,11 +265,14 @@ export function LocalizationProvider({ children }: PropsWithChildren) {
 
   useEffect(() => {
     I18nManager.allowRTL(true);
-    void SecureStore.getItemAsync(LOCALE_KEY)
+    void storage.getItemAsync(LOCALE_KEY)
       .then((storedLocale) => {
         if (storedLocale === "en" || storedLocale === "fa") {
           setLocaleState(storedLocale);
         }
+      })
+      .catch((error: unknown) => {
+        console.error("Could not load the saved language", error);
       })
       .finally(() => setIsLoading(false));
   }, []);
@@ -276,7 +280,7 @@ export function LocalizationProvider({ children }: PropsWithChildren) {
   const setLocale = async (nextLocale: Locale) => {
     setLocaleState(nextLocale);
     try {
-      await SecureStore.setItemAsync(LOCALE_KEY, nextLocale);
+      await storage.setItemAsync(LOCALE_KEY, nextLocale);
     } catch (error) {
       console.error("Could not persist the selected language", error);
     }

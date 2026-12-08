@@ -1,4 +1,4 @@
-import { Field, ID, InputType, Int, ObjectType, registerEnumType } from "@nestjs/graphql";
+import { Field, Float, ID, InputType, Int, ObjectType, registerEnumType } from "@nestjs/graphql";
 import { GraphQLISODateTime } from "@nestjs/graphql";
 
 enum UserRole {
@@ -25,6 +25,9 @@ export class User {
 
   @Field()
   email!: string;
+
+  @Field(() => Float)
+  reporterIncomePercentage!: number;
 
   @Field(() => UserRole)
   role!: string;
@@ -82,6 +85,9 @@ export class UserFilterInput {
 export class UpdateMeInput {
   @Field({ nullable: true })
   name?: string;
+
+  @Field(() => Float, { nullable: true })
+  reporterIncomePercentage?: number;
 }
 
 @InputType()
@@ -91,6 +97,9 @@ export class UpdateUserInput {
 
   @Field({ nullable: true })
   name?: string;
+
+  @Field(() => Float, { nullable: true })
+  reporterIncomePercentage?: number;
 }
 
 @InputType()

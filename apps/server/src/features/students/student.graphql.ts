@@ -1,5 +1,6 @@
 import {
   Field,
+  Float,
   GraphQLISODateTime,
   ID,
   InputType,
@@ -27,11 +28,53 @@ export class Student {
   @Field(() => String, { nullable: true })
   guardianPhone!: string | null;
 
+  @Field(() => String, { nullable: true })
+  fatherName!: string | null;
+
+  @Field(() => String, { nullable: true })
+  registrationId!: string | null;
+
+  @Field(() => Float, { nullable: true })
+  registrationFee!: number | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationStart!: Date | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationEnd!: Date | null;
+
+  @Field(() => String, { nullable: true })
+  profileNote!: string | null;
+
+  @Field(() => String, { nullable: true })
+  legacyId!: string | null;
+
   @Field(() => GraphQLISODateTime)
   createdAt!: Date;
 
   @Field(() => GraphQLISODateTime)
   updatedAt!: Date;
+}
+
+@ObjectType()
+export class StudentRegistration {
+  @Field(() => ID)
+  id!: string;
+
+  @Field(() => Float, { nullable: true })
+  registrationFee!: number | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationStart!: Date | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationEnd!: Date | null;
+
+  @Field(() => GraphQLISODateTime)
+  archivedAt!: Date;
+
+  @Field(() => String, { nullable: true })
+  legacyId!: string | null;
 }
 
 @ObjectType()
@@ -77,6 +120,27 @@ export class CreateStudentInput {
 
   @Field(() => String, { nullable: true })
   guardianPhone?: string | null;
+
+  @Field(() => String, { nullable: true })
+  fatherName?: string | null;
+
+  @Field(() => String, { nullable: true })
+  registrationId?: string | null;
+
+  @Field(() => Float, { nullable: true })
+  registrationFee?: number | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationStart?: Date | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationEnd?: Date | null;
+
+  @Field(() => String, { nullable: true })
+  profileNote?: string | null;
+
+  @Field(() => String, { nullable: true })
+  legacyId?: string | null;
 }
 
 @InputType()
@@ -92,4 +156,37 @@ export class UpdateStudentInput {
 
   @Field(() => String, { nullable: true })
   guardianPhone?: string | null;
+
+  @Field(() => String, { nullable: true })
+  fatherName?: string | null;
+
+  @Field(() => String, { nullable: true })
+  registrationId?: string | null;
+
+  @Field(() => Float, { nullable: true })
+  registrationFee?: number | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationStart?: Date | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationEnd?: Date | null;
+
+  @Field(() => String, { nullable: true })
+  profileNote?: string | null;
+}
+
+@InputType()
+export class StudentRegistrationInput {
+  @Field(() => Float, { nullable: true })
+  registrationFee?: number | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationStart?: Date | null;
+
+  @Field(() => GraphQLISODateTime, { nullable: true })
+  registrationEnd?: Date | null;
+
+  @Field(() => String, { nullable: true })
+  legacyId?: string | null;
 }

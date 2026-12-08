@@ -6,6 +6,7 @@ export type AttendanceStatus = "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
 export type ClassSessionRecord = {
   id: string;
   classId: string;
+  reporterDate: string | null;
   startsAt: string;
   endsAt: string | null;
   topic: string | null;
@@ -18,11 +19,15 @@ export type AttendanceRecord = {
   status: AttendanceStatus | null;
   note: string | null;
   markedAt: string | null;
+  performance: "EXCELLENT" | "GOOD" | "WEAK" | null;
+  homework: "DONE" | "INCOMPLETE" | "NOT_DONE" | "NO_HOMEWORK" | null;
+  updatedAt: string | null;
 };
 
 const SESSION_FIELDS = `
   id
   classId
+  reporterDate
   startsAt
   endsAt
   topic
@@ -32,6 +37,7 @@ const SESSION_FIELDS = `
 export async function fetchClassSessions(
   accessToken: string,
   classId: string,
+  filter: { from?: string; to?: string; page?: number; limit?: number } = {},
 ): Promise<PaginatedResult<ClassSessionRecord>> {
   const result = await graphql<{ classSessions: PaginatedResult<ClassSessionRecord> }>(
     `query MobileClassSessions($classId: ID!, $filter: ClassSessionFilterInput) {
@@ -41,7 +47,7 @@ export async function fetchClassSessions(
       }
     }`,
     accessToken,
-    { classId, filter: { page: 1, limit: 100 } },
+    { classId, filter: { page: 1, limit: 100, ...filter } },
   );
   return result.classSessions;
 }
@@ -92,6 +98,9 @@ export async function fetchAttendance(
         status
         note
         markedAt
+        performance
+        homework
+        updatedAt
       }
     }`,
     accessToken,
@@ -107,6 +116,8 @@ export async function markAttendance(
     studentId: string;
     status: AttendanceStatus;
     note: string | null;
+    performance?: AttendanceRecord["performance"];
+    homework?: AttendanceRecord["homework"];
   }[],
 ): Promise<void> {
   await graphql<{ markAttendance: boolean }>(

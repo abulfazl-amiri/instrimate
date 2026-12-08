@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as storage from "./storage";
 
 const ACCESS_TOKEN_KEY = "instrimate.accessToken";
 const REFRESH_TOKEN_KEY = "instrimate.refreshToken";
@@ -17,21 +17,21 @@ const API_URL =
   process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
 
 export async function getStoredAccessToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
+  return storage.getItemAsync(ACCESS_TOKEN_KEY);
 }
 
 export async function getStoredRefreshToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
+  return storage.getItemAsync(REFRESH_TOKEN_KEY);
 }
 
 export async function storeTokens(tokens: TokenPair): Promise<void> {
-  await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
-  await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
+  await storage.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
+  await storage.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
 }
 
 export async function clearStoredTokens(): Promise<void> {
-  await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
-  await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY);
+  await storage.deleteItemAsync(ACCESS_TOKEN_KEY);
+  await storage.deleteItemAsync(REFRESH_TOKEN_KEY);
 }
 
 async function readError(response: Response): Promise<ApiError> {
@@ -175,6 +175,13 @@ export type StudentRecord = {
   phone: string | null;
   guardianName: string | null;
   guardianPhone: string | null;
+  fatherName: string | null;
+  registrationId: string | null;
+  registrationFee: number | null;
+  registrationStart: string | null;
+  registrationEnd: string | null;
+  profileNote: string | null;
+  legacyId: string | null;
 };
 
 export type StudentDetail = StudentRecord & {
@@ -194,6 +201,13 @@ const STUDENT_FIELDS = `
   phone
   guardianName
   guardianPhone
+  fatherName
+  registrationId
+  registrationFee
+  registrationStart
+  registrationEnd
+  profileNote
+  legacyId
 `;
 
 export async function fetchClasses(
@@ -302,6 +316,13 @@ export async function createStudent(
     phone: string | null;
     guardianName: string | null;
     guardianPhone: string | null;
+    fatherName?: string | null;
+    registrationId?: string | null;
+    registrationFee?: number | null;
+    registrationStart?: string | null;
+    registrationEnd?: string | null;
+    profileNote?: string | null;
+    legacyId?: string | null;
   },
 ): Promise<StudentRecord> {
   const result = await graphql<{ createStudent: StudentRecord }>(
@@ -322,6 +343,12 @@ export async function updateStudent(
     phone?: string | null;
     guardianName?: string | null;
     guardianPhone?: string | null;
+    fatherName?: string | null;
+    registrationId?: string | null;
+    registrationFee?: number | null;
+    registrationStart?: string | null;
+    registrationEnd?: string | null;
+    profileNote?: string | null;
   },
 ): Promise<StudentRecord> {
   const result = await graphql<{ updateStudent: StudentRecord }>(
@@ -367,5 +394,19 @@ export async function unenrollStudent(
     }`,
     accessToken,
     { classId, studentId },
+  );
+}
+
+export async function reorderClassStudents(
+  accessToken: string,
+  classId: string,
+  studentIds: string[],
+): Promise<void> {
+  await graphql<{ reorderClassStudents: boolean }>(
+    `mutation MobileReorderRoster($classId: ID!, $studentIds: [ID!]!) {
+      reorderClassStudents(classId: $classId, studentIds: $studentIds)
+    }`,
+    accessToken,
+    { classId, studentIds },
   );
 }
