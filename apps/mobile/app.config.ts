@@ -2,13 +2,15 @@ export default {
   expo: {
     name: "Instrimate",
     slug: "instrimate",
+    owner: "0xamiri",
     version: "1.0.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "light",
     ios: {
       supportsTablet: true,
-      bundleIdentifier: process.env.EXPO_IOS_BUNDLE_IDENTIFIER ?? "com.instrimate.app",
+      bundleIdentifier:
+        process.env.EXPO_IOS_BUNDLE_IDENTIFIER ?? "com.instrimate.app",
     },
     android: {
       package: process.env.EXPO_ANDROID_PACKAGE ?? "com.instrimate.app",
@@ -29,5 +31,10 @@ export default {
       "expo-router",
       "@react-native-community/datetimepicker",
     ],
+    extra: {
+      eas: {
+        projectId: "cfb60a5e-1dbb-4dfe-90e8-8bfd36855669",
+      },
+    },
   },
 };

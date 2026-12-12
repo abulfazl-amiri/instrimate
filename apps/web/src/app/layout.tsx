@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
-import { Vazirmatn } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,8 +15,23 @@ export const metadata: Metadata = {
   },
 };
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
+  variable: "--font-vazirmatn",
   display: "swap",
 });
 
@@ -24,10 +39,15 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale();
+  const isRtl = locale === "fa";
 
   return (
-    <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
-      <body className={`${vazirmatn.className} min-h-screen bg-white text-gray-900 antialiased`}>
+    <html
+      lang={locale}
+      dir={isRtl ? "rtl" : "ltr"}
+      className={`${plusJakarta.variable} ${inter.variable} ${vazirmatn.variable}`}
+    >
+      <body className="min-h-screen bg-surface font-body text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
         {children}
       </body>
     </html>

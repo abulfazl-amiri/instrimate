@@ -9,7 +9,7 @@ export function Screen({ style, ...props }: ViewProps) {
       style={[
         {
           flex: 1,
-          backgroundColor: theme.color.canvas,
+          backgroundColor: theme.color.surface,
         },
         style,
       ]}

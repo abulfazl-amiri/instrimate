@@ -6,19 +6,49 @@ import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { FormError, RequireAuth } from "@/components/auth-ui";
+import { ArrowBackIcon, CheckCircleIcon } from "@/components/icons";
+import { WorkspaceShell } from "@/components/workspace-shell";
 import { useAuth } from "@/lib/auth-context";
+import { queryKeys } from "@/lib/query-keys";
 import {
   fetchAttendance,
   fetchClassSession,
   markAttendance,
   type AttendanceStatus,
 } from "@/lib/roster-operations";
-import { queryKeys } from "@/lib/query-keys";
 
 type AttendanceDraft = {
   status: AttendanceStatus | "";
   note: string;
 };
+
+const ATTENDANCE_OPTIONS: Array<{
+  value: AttendanceStatus;
+  key: "present" | "late" | "absent" | "excused";
+  activeClass: string;
+}> = [
+  {
+    value: "PRESENT",
+    key: "present",
+    activeClass:
+      "bg-tertiary-fixed/50 text-on-tertiary-fixed-variant border-tertiary-fixed-dim",
+  },
+  {
+    value: "LATE",
+    key: "late",
+    activeClass: "bg-secondary-container/70 text-on-secondary-container border-secondary/30",
+  },
+  {
+    value: "ABSENT",
+    key: "absent",
+    activeClass: "bg-error-container text-on-error-container border-error/30",
+  },
+  {
+    value: "EXCUSED",
+    key: "excused",
+    activeClass: "bg-primary-fixed text-on-primary-fixed border-outline-variant",
+  },
+];
 
 function formatSessionDate(value: string, locale: string): string {
   return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", {
@@ -37,6 +67,7 @@ export default function SessionAttendancePage() {
   const [draft, setDraft] = useState<Record<string, AttendanceDraft>>({});
   const [saveError, setSaveError] = useState("");
   const [saved, setSaved] = useState(false);
+
   const context = token
     ? { accessToken: token, refreshAccessToken, onUnauthorized: handleUnauthorized }
     : null;
@@ -86,18 +117,22 @@ export default function SessionAttendancePage() {
       setSaveError("");
       setSaved(true);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: queryKeys.attendance(token ?? "", params.sessionId) }),
-        queryClient.invalidateQueries({ queryKey: queryKeys.classSessionDetail(token ?? "", params.sessionId) }),
-        queryClient.invalidateQueries({ queryKey: queryKeys.classSessions(token ?? "", params.id) }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.attendance(token ?? "", params.sessionId),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.classSessionDetail(token ?? "", params.sessionId),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.classSessions(token ?? "", params.id),
+        }),
         queryClient.invalidateQueries({ queryKey: queryKeys.teacherDashboard(token ?? "") }),
       ]);
     },
     onError: (error) => {
       setSaved(false);
       setSaveError(
-        error instanceof Error
-          ? error.message
-          : t("attendanceSaveError"),
+        error instanceof Error ? error.message : t("attendanceSaveError"),
       );
     },
   });
@@ -112,136 +147,253 @@ export default function SessionAttendancePage() {
 
   function setNote(studentId: string, note: string) {
     setSaved(false);
+    const existing = attendance.data?.find((item) => item.studentId === studentId);
     setDraft((current) => ({
       ...current,
-      [studentId]: { status: current[studentId]?.status ?? "", note },
+      [studentId]: {
+        status: current[studentId]?.status ?? existing?.status ?? "",
+        note,
+      },
     }));
+  }
+
+  function markAllPresent() {
+    if (!attendance.data) return;
+    setSaved(false);
+    setSaveError("");
+    const nextDraft: Record<string, AttendanceDraft> = {};
+    for (const record of attendance.data) {
+      nextDraft[record.studentId] = {
+        status: "PRESENT",
+        note: draft[record.studentId]?.note ?? record.note ?? "",
+      };
+    }
+    setDraft(nextDraft);
   }
 
   return (
     <RequireAuth>
-      <main className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-6 lg:px-10">
-        <Link
-          href={`/${locale}/home/classes/${params.id}`}
-          className="text-sm font-medium text-indigo-700"
-        >
-          {t("backToClasses")}
-        </Link>
+      <WorkspaceShell>
+        <div className="mx-auto max-w-5xl px-6 py-8 sm:px-10 lg:py-10">
+          <Link
+            href={`/${locale}/home/classes/${params.id}`}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:text-on-secondary-fixed-variant"
+          >
+            <ArrowBackIcon className="h-4 w-4 rtl:rotate-180" />
+            <span>{t("backToClasses")}</span>
+          </Link>
 
-        {session.isLoading || attendance.isLoading ? (
-          <p className="mt-6 text-sm text-[#64748b]">{t("loading")}</p>
-        ) : null}
-        {session.isError ? (
-          <section role="alert" className="mt-6 rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-5">
-            <FormError message={session.error instanceof Error ? session.error.message : t("loadError")} />
-            <button type="button" onClick={() => session.refetch()} className="mt-3 text-sm font-medium underline">
-              {t("retry")}
-            </button>
-          </section>
-        ) : null}
-        {attendance.isError ? (
-          <section role="alert" className="mt-6 rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-5">
-            <FormError message={attendance.error instanceof Error ? attendance.error.message : t("attendanceLoadError")} />
-            <button type="button" onClick={() => attendance.refetch()} className="mt-3 text-sm font-medium underline">
-              {t("retry")}
-            </button>
-          </section>
-        ) : null}
+          {session.isLoading || attendance.isLoading ? (
+            <p className="mt-6 text-sm text-on-surface-variant">{t("loading")}</p>
+          ) : null}
 
-        {session.data ? (
-          <div className="mt-4">
-            <p className="text-sm font-medium text-[#64748b]">{t("attendanceTitle")}</p>
-            <h1 className="mt-1 text-3xl font-semibold">
-              {session.data.topic || t("session")}
-            </h1>
-            <time className="mt-2 block text-sm text-[#64748b]" dateTime={session.data.startsAt}>
-              {formatSessionDate(session.data.startsAt, locale)}
-              {session.data.endsAt ? ` – ${formatSessionDate(session.data.endsAt, locale)}` : ""}
-            </time>
-            <span className="mt-3 inline-block rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-medium">
-              {session.data.status === "HELD"
-                ? t("held")
-                : session.data.status === "CANCELLED"
-                  ? t("cancelled")
-                  : t("scheduled")}
-            </span>
-          </div>
-        ) : null}
+          {session.isError ? (
+            <section
+              role="alert"
+              className="mt-6 rounded-xl border border-error/25 bg-error-container/50 p-5"
+            >
+              <FormError
+                message={
+                  session.error instanceof Error ? session.error.message : t("loadError")
+                }
+              />
+              <button
+                type="button"
+                onClick={() => session.refetch()}
+                className="mt-3 text-sm font-medium underline"
+              >
+                {t("retry")}
+              </button>
+            </section>
+          ) : null}
 
-        {attendance.data ? (
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold">{t("enrolledStudents")}</h2>
-            {attendance.data.length === 0 ? (
-              <div className="mt-4 rounded-xl border border-[#e2e8f0] bg-white p-6">
-                <p className="font-medium">{t("noEnrolledStudents")}</p>
-              </div>
-            ) : (
-              <div className="mt-4 overflow-hidden rounded-xl border border-[#e2e8f0] bg-white">
-                {attendance.data.map((record) => (
-                  <article
-                    key={record.studentId}
-                    className="grid gap-3 border-b border-[#e2e8f0] p-4 last:border-b-0 md:grid-cols-[minmax(0,1fr)_180px_minmax(0,1fr)]"
-                  >
-                    <div>
-                      <p className="font-semibold">{record.studentName}</p>
-                      {record.markedAt ? (
-                        <p className="mt-1 text-xs text-[#64748b]">
-                          {record.status ? t(record.status.toLowerCase()) : t("notMarked")}
-                        </p>
-                      ) : null}
-                    </div>
-                    <label className="text-sm font-medium">
-                      {t("status")}
-                      <select
-                        value={draft[record.studentId]?.status ?? record.status ?? ""}
-                        onChange={(event) =>
-                          setStatus(record.studentId, event.target.value as AttendanceStatus | "")
-                        }
-                        className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
-                      >
-                        <option value="">{t("notMarked")}</option>
-                        <option value="PRESENT">{t("present")}</option>
-                        <option value="LATE">{t("late")}</option>
-                        <option value="ABSENT">{t("absent")}</option>
-                        <option value="EXCUSED">{t("excused")}</option>
-                      </select>
-                    </label>
-                    <label className="text-sm font-medium">
-                      {t("note")}
-                      <input
-                        value={draft[record.studentId]?.note ?? record.note ?? ""}
-                        maxLength={201}
-                        onChange={(event) => setNote(record.studentId, event.target.value)}
-                        placeholder={t("notePlaceholder")}
-                        className="mt-1 block w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
-                      />
-                    </label>
-                  </article>
-                ))}
-              </div>
-            )}
+          {attendance.isError ? (
+            <section
+              role="alert"
+              className="mt-6 rounded-xl border border-error/25 bg-error-container/50 p-5"
+            >
+              <FormError
+                message={
+                  attendance.error instanceof Error
+                    ? attendance.error.message
+                    : t("attendanceLoadError")
+                }
+              />
+              <button
+                type="button"
+                onClick={() => attendance.refetch()}
+                className="mt-3 text-sm font-medium underline"
+              >
+                {t("retry")}
+              </button>
+            </section>
+          ) : null}
 
-            {attendance.data.length > 0 ? (
-              <div className="mt-4 flex items-center gap-3">
-                <button
-                  type="button"
-                  disabled={saveMutation.isPending}
-                  onClick={() => {
-                    setSaveError("");
-                    setSaved(false);
-                    saveMutation.mutate();
-                  }}
-                  className="rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"
+          {session.data ? (
+            <header className="mt-4 flex flex-wrap items-end justify-between gap-4 border-b border-outline-variant/60 pb-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  {t("attendanceTitle")}
+                </p>
+                <h1 className="mt-1 font-headline text-3xl font-bold tracking-tight text-on-surface">
+                  {session.data.topic || t("session")}
+                </h1>
+                <time
+                  className="mt-2 block text-sm tabular-nums text-on-surface-variant"
+                  dateTime={session.data.startsAt}
                 >
-                  {saveMutation.isPending ? t("saving") : t("saveAttendance")}
-                </button>
-                {saved ? <p className="text-sm text-[#166534]" role="status">{t("attendanceSaved")}</p> : null}
+                  {formatSessionDate(session.data.startsAt, locale)}
+                  {session.data.endsAt
+                    ? ` – ${formatSessionDate(session.data.endsAt, locale)}`
+                    : ""}
+                </time>
               </div>
-            ) : null}
-            <FormError message={saveError} />
-          </section>
-        ) : null}
-      </main>
+              <span
+                className={
+                  session.data.status === "HELD"
+                    ? "inline-flex rounded-full bg-tertiary-fixed/40 px-3 py-1 text-xs font-semibold text-on-tertiary-fixed-variant"
+                    : session.data.status === "CANCELLED"
+                      ? "inline-flex rounded-full bg-error-container/60 px-3 py-1 text-xs font-semibold text-on-error-container"
+                      : "inline-flex rounded-full bg-secondary-container/60 px-3 py-1 text-xs font-semibold text-on-secondary-container"
+                }
+              >
+                {session.data.status === "HELD"
+                  ? t("held")
+                  : session.data.status === "CANCELLED"
+                    ? t("cancelled")
+                    : t("scheduled")}
+              </span>
+            </header>
+          ) : null}
+
+          {attendance.data ? (
+            <section className="mt-8 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-headline text-xl font-semibold text-on-surface">
+                    {t("enrolledStudents")}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-on-surface-variant">
+                    {t("quickAttendanceHint")}
+                  </p>
+                </div>
+                {attendance.data.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={markAllPresent}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-low"
+                  >
+                    <CheckCircleIcon className="h-4 w-4 text-secondary" />
+                    <span>{t("markAllPresent")}</span>
+                  </button>
+                ) : null}
+              </div>
+
+              {attendance.data.length === 0 ? (
+                <div className="rounded-xl border border-outline-variant/70 bg-surface-container-lowest p-6">
+                  <p className="font-medium text-on-surface">{t("noEnrolledStudents")}</p>
+                </div>
+              ) : (
+                <div className="divide-y divide-outline-variant/50 overflow-hidden rounded-xl border border-outline-variant/80 bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]">
+                  {attendance.data.map((record) => {
+                    const currentStatus =
+                      draft[record.studentId]?.status ?? record.status ?? "";
+                    const currentNote =
+                      draft[record.studentId]?.note ?? record.note ?? "";
+
+                    return (
+                      <article
+                        key={record.studentId}
+                        className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between"
+                      >
+                        <div className="min-w-0 lg:w-56">
+                          <p className="truncate font-headline text-sm font-semibold text-on-surface">
+                            {record.studentName}
+                          </p>
+                          <p className="mt-0.5 text-xs text-on-surface-variant">
+                            {currentStatus
+                              ? t(currentStatus.toLowerCase())
+                              : t("notMarked")}
+                          </p>
+                        </div>
+
+                        {/* Quick Attendance Matrix Segmented Control */}
+                        <div
+                          role="group"
+                          aria-label={`${record.studentName} ${t("status")}`}
+                          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-outline-variant/60 bg-surface-container-low/60 p-1"
+                        >
+                          {ATTENDANCE_OPTIONS.map((option) => {
+                            const selected = currentStatus === option.value;
+                            return (
+                              <button
+                                key={option.value}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() => setStatus(record.studentId, option.value)}
+                                className={
+                                  selected
+                                    ? `rounded-md border px-3 py-1.5 text-xs font-semibold shadow-xs transition-all ${option.activeClass}`
+                                    : "rounded-md border border-transparent px-3 py-1.5 text-xs font-medium text-on-surface-variant transition-all hover:text-on-surface"
+                                }
+                              >
+                                {t(option.key)}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <div className="flex-1 lg:max-w-xs">
+                          <input
+                            aria-label={`${record.studentName} ${t("note")}`}
+                            value={currentNote}
+                            maxLength={201}
+                            onChange={(event) => setNote(record.studentId, event.target.value)}
+                            placeholder={t("notePlaceholder")}
+                            className="h-9 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15"
+                          />
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+
+              {attendance.data.length > 0 ? (
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span className="text-xs text-on-surface-variant tabular-nums">
+                    {t("enrolledStudentsCount", { count: attendance.data.length })}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {saved ? (
+                      <p
+                        className="text-xs font-semibold text-on-tertiary-fixed-variant"
+                        role="status"
+                      >
+                        {t("attendanceSaved")}
+                      </p>
+                    ) : null}
+                    <button
+                      type="button"
+                      disabled={saveMutation.isPending}
+                      onClick={() => {
+                        setSaveError("");
+                        setSaved(false);
+                        saveMutation.mutate();
+                      }}
+                      className="rounded-lg bg-secondary px-5 py-2.5 text-sm font-semibold text-on-secondary transition-colors hover:bg-on-secondary-fixed-variant disabled:opacity-60"
+                    >
+                      {saveMutation.isPending ? t("saving") : t("saveAttendance")}
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              <FormError message={saveError} />
+            </section>
+          ) : null}
+        </div>
+      </WorkspaceShell>
     </RequireAuth>
   );
 }

@@ -53,7 +53,7 @@ export default function SignupPage() {
         footer={
           <p>
             {t("haveAccount")}{" "}
-            <Link className="font-medium text-indigo-700 underline" href={`/${locale}/signin`}>
+            <Link className="font-medium text-secondary underline hover:text-on-secondary-fixed-variant" href={`/${locale}/signin`}>
               {t("signinLink")}
             </Link>
           </p>

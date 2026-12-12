@@ -4,9 +4,9 @@
   "private": true,
   "description": "Instrimate web app",
   "scripts": {
-    "dev": "next dev -p 3001",
+    "dev": "next dev -p 3001 -H 0.0.0.0",
     "build": "next build",
-    "start": "next start -p 3001",
+    "start": "next start -p 3001 -H 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0"
   },

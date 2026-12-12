@@ -6,4 +6,9 @@ export class AppController {
   getWelcomeMessage() {
     return { message: "Welcome to Instrimate" };
   }
+
+  @Get("healthz")
+  getHealth(): { status: "ok" } {
+    return { status: "ok" };
+  }
 }

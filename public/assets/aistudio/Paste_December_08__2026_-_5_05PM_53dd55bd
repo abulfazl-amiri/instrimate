@@ -1,0 +1,2289 @@
+<!-- Instrimate - Settings (Desktop) -->
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Settings · Instrimate Teacher Workspace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#d3e4fe",
+            "outline-variant": "#c6c6cd",
+            "primary-fixed": "#dae2fd",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "on-background": "#0b1c30",
+            "primary": "#000000",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-tint": "#565e74",
+            "inverse-surface": "#213145",
+            "tertiary-fixed": "#6ffbbe",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "background": "#f8f9ff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-primary-container": "#7c839b",
+            "on-primary-fixed": "#131b2e",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary": "#006a61",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "secondary-container": "#86f2e4",
+            "surface-container-low": "#eff4ff",
+            "on-surface-variant": "#45464d",
+            "tertiary": "#000000",
+            "outline": "#76777d",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed-variant": "#005236",
+            "tertiary-container": "#002113",
+            "tertiary-fixed-dim": "#4edea3",
+            "primary-fixed-dim": "#bec6e0",
+            "on-tertiary-container": "#009668",
+            "on-secondary-container": "#006f66",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#005049",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#89f5e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="flex min-h-screen">
+<aside class="fixed top-0 left-0 z-30 docked full-height left-0 w-64 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between h-screen w-64 px-4 py-6">
+<div>
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Instrimate logo" class="w-9 h-9 rounded-lg object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk">
+<div class="min-w-0">
+<div class="font-headline text-xl font-bold text-primary dark:text-inverse-primary leading-tight">Instrimate</div>
+<div class="font-body text-xs text-on-surface-variant dark:text-surface-variant">Teacher Workspace</div>
+</div>
+</div>
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>My Classes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#"><span class="material-symbols-outlined">bar_chart</span>
+<span>Reports</span></a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-sm font-body text-secondary dark:text-secondary-fixed font-semibold border-l-2 border-secondary dark:border-secondary-fixed bg-surface-container-low/60 hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<img alt="Ahmad S. profile" class="w-8 h-8 rounded-full object-cover shrink-0 border border-outline-variant" src="https://lh3.googleusercontent.com/aida/ALJJyrC-Syc87FKAASnT0OclH8Ru3CtwrrYuSBJfLtK0qYE3rxNFb7pgjxF2HF2LW1ApW0qm1yzSGbBzmac7IjyAvD17Ha_G-QMNLZIZzXdd5KlmkKIv8bD6BRil2hrPDbriHJrquh5qi5Z_HHSv3fsLiIZ6Ly1XZ3fk3QvCkszwja2YtkrB2wwizBnTocj7scd6Bt7WXjTligNFjKnCxMOaeoyo7cl9aXjWrYGMuOq8wE8">
+<span class="text-xs font-medium text-on-surface truncate">Ahmad S. · Senior ESL Instructor</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 ml-64 min-h-screen bg-surface">
+<div class="max-w-3xl mx-auto px-10 py-12">
+<header class="mb-10">
+<h1 class="font-headline text-3xl font-semibold text-on-surface tracking-tight">Settings</h1>
+<p class="mt-2 font-body text-sm text-on-surface-variant">Manage your instructor profile, default teaching preferences, and notification alerts.</p>
+</header>
+<div class="space-y-8">
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-8 shadow-sm">
+<div class="flex items-start justify-between gap-6 pb-6 border-b border-outline-variant/40">
+<div class="flex items-center gap-5">
+<img alt="Ahmad S." class="w-16 h-16 rounded-full object-cover border border-outline-variant/80 shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrC-Syc87FKAASnT0OclH8Ru3CtwrrYuSBJfLtK0qYE3rxNFb7pgjxF2HF2LW1ApW0qm1yzSGbBzmac7IjyAvD17Ha_G-QMNLZIZzXdd5KlmkKIv8bD6BRil2hrPDbriHJrquh5qi5Z_HHSv3fsLiIZ6Ly1XZ3fk3QvCkszwja2YtkrB2wwizBnTocj7scd6Bt7WXjTligNFjKnCxMOaeoyo7cl9aXjWrYGMuOq8wE8">
+<div>
+<h2 class="font-headline text-lg font-semibold text-on-surface">Ahmad S.</h2>
+<p class="font-body text-sm text-on-surface-variant">Senior ESL Instructor</p>
+</div>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-secondary-container/50 text-on-secondary-container border border-secondary-fixed-dim/50">
+                Active Instructor
+              </span>
+</div>
+<div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block font-label text-xs font-semibold text-on-surface-variant mb-2" for="instructor-name">Display Name</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15 transition-colors" id="instructor-name" type="text" value="Ahmad S.">
+</div>
+<div>
+<label class="block font-label text-xs font-semibold text-on-surface-variant mb-2" for="instructor-role">Role Title</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15 transition-colors" id="instructor-role" type="text" value="Senior ESL Instructor">
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-xs font-semibold text-on-surface-variant mb-2" for="instructor-email">Email Address</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15 transition-colors" id="instructor-email" type="email" value="ahmad.s@instrimate.edu">
+</div>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-8 shadow-sm">
+<div class="pb-5 border-b border-outline-variant/40">
+<h2 class="font-headline text-lg font-semibold text-on-surface">Teaching Preferences</h2>
+<p class="mt-1 font-body text-sm text-on-surface-variant">Configure defaults for new class sessions and attendance tracking.</p>
+</div>
+<div class="divide-y divide-outline-variant/40">
+<div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<label class="block font-label text-sm font-medium text-on-surface" for="session-duration">Default Session Duration</label>
+<p class="font-body text-xs text-on-surface-variant mt-0.5">Applied automatically when scheduling new lessons.</p>
+</div>
+<select class="w-full sm:w-48 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15" id="session-duration">
+<option value="45">45 minutes</option>
+<option selected="" value="60">60 minutes</option>
+<option value="90">90 minutes</option>
+</select>
+</div>
+<div class="py-5 flex items-center justify-between gap-4">
+<div>
+<span class="block font-label text-sm font-medium text-on-surface">Attendance Reminder</span>
+<p class="font-body text-xs text-on-surface-variant mt-0.5">Prompt to mark student attendance 5 minutes after class starts.</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-secondary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary/20" data-toggle="" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-secondary shadow-sm transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+<div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<label class="block font-label text-sm font-medium text-on-surface" for="timezone-select">Timezone</label>
+<p class="font-body text-xs text-on-surface-variant mt-0.5">Used for your weekly schedule and student calendar invites.</p>
+</div>
+<select class="w-full sm:w-64 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-sm text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/15" id="timezone-select">
+<option selected="" value="Asia/Kuala_Lumpur">(UTC+08:00) Kuala Lumpur</option>
+<option value="Asia/Singapore">(UTC+08:00) Singapore</option>
+<option value="Asia/Tokyo">(UTC+09:00) Tokyo</option>
+<option value="Europe/London">(UTC+00:00) London</option>
+<option value="America/New_York">(UTC-05:00) New York</option>
+</select>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-8 shadow-sm">
+<div class="pb-5 border-b border-outline-variant/40">
+<h2 class="font-headline text-lg font-semibold text-on-surface">Notifications</h2>
+<p class="mt-1 font-body text-sm text-on-surface-variant">Choose which quiet alerts you receive during your teaching day.</p>
+</div>
+<div class="divide-y divide-outline-variant/40">
+<div class="py-5 flex items-center justify-between gap-4">
+<div>
+<span class="block font-label text-sm font-medium text-on-surface">Session Reminders</span>
+<p class="font-body text-xs text-on-surface-variant mt-0.5">Receive a gentle notification 15 minutes before each scheduled class.</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-secondary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary/20" data-toggle="" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-secondary shadow-sm transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+<div class="pt-5 flex items-center justify-between gap-4">
+<div>
+<span class="block font-label text-sm font-medium text-on-surface">Pending Note Alerts</span>
+<p class="font-body text-xs text-on-surface-variant mt-0.5">Daily summary of completed sessions that still need lesson notes.</p>
+</div>
+<button aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-outline-variant transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary/20" data-toggle="" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-secondary shadow-sm transition duration-200 ease-in-out translate-x-0"></span>
+</button>
+</div>
+</div>
+</section>
+<div class="flex items-center justify-end gap-4 pt-2">
+<span class="text-xs font-medium text-secondary opacity-0 transition-opacity duration-300" id="save-status">Changes saved</span>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-medium hover:bg-primary transition-colors duration-200" id="save-btn" type="button">
+              Save Preferences
+            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    document.querySelectorAll('[data-toggle]').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const isChecked = toggle.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        toggle.setAttribute('aria-checked', String(nextState));
+        const knob = toggle.querySelector('span');
+        if (nextState) {
+          toggle.classList.remove('bg-outline-variant');
+          toggle.classList.add('bg-secondary');
+          knob.classList.remove('translate-x-0');
+          knob.classList.add('translate-x-5');
+        } else {
+          toggle.classList.remove('bg-secondary');
+          toggle.classList.add('bg-outline-variant');
+          knob.classList.remove('translate-x-5');
+          knob.classList.add('translate-x-0');
+        }
+      });
+    });
+
+    const saveBtn = document.getElementById('save-btn');
+    const saveStatus = document.getElementById('save-status');
+    saveBtn.addEventListener('click', () => {
+      saveStatus.classList.remove('opacity-0');
+      saveStatus.classList.add('opacity-100');
+      setTimeout(() => {
+        saveStatus.classList.remove('opacity-100');
+        saveStatus.classList.add('opacity-0');
+      }, 2200);
+    });
+  </script>
+
+
+
+
+</body></html>
+
+<!-- Instrimate - Reports (Desktop) -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instrimate — Reports</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#d3e4fe",
+            "outline-variant": "#c6c6cd",
+            "primary-fixed": "#dae2fd",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "on-background": "#0b1c30",
+            "primary": "#000000",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-tint": "#565e74",
+            "inverse-surface": "#213145",
+            "tertiary-fixed": "#6ffbbe",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "background": "#f8f9ff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-primary-container": "#7c839b",
+            "on-primary-fixed": "#131b2e",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary": "#006a61",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "secondary-container": "#86f2e4",
+            "surface-container-low": "#eff4ff",
+            "on-surface-variant": "#45464d",
+            "tertiary": "#000000",
+            "outline": "#76777d",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed-variant": "#005236",
+            "tertiary-container": "#002113",
+            "tertiary-fixed-dim": "#4edea3",
+            "primary-fixed-dim": "#bec6e0",
+            "on-tertiary-container": "#009668",
+            "on-secondary-container": "#006f66",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#005049",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#89f5e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="flex min-h-screen">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="fixed top-0 left-0 z-30 docked full-height w-64 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between h-screen px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Instrimate logo" class="w-9 h-9 rounded-lg object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk"/>
+<div class="flex flex-col">
+<span class="font-headline text-xl font-bold text-primary dark:text-inverse-primary tracking-tight leading-none">Instrimate</span>
+<span class="font-body text-xs text-on-surface-variant dark:text-surface-variant mt-1">Teacher Workspace</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>My Classes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Schedule</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-sm font-body text-secondary dark:text-secondary-fixed font-semibold border-l-2 border-secondary dark:border-secondary-fixed bg-surface-container-low/70 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Profile -->
+<div class="pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<img alt="Ahmad S. profile" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrC-Syc87FKAASnT0OclH8Ru3CtwrrYuSBJfLtK0qYE3rxNFb7pgjxF2HF2LW1ApW0qm1yzSGbBzmac7IjyAvD17Ha_G-QMNLZIZzXdd5KlmkKIv8bD6BRil2hrPDbriHJrquh5qi5Z_HHSv3fsLiIZ6Ly1XZ3fk3QvCkszwja2YtkrB2wwizBnTocj7scd6Bt7WXjTligNFjKnCxMOaeoyo7cl9aXjWrYGMuOq8wE8"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-medium text-on-surface truncate">Ahmad S. · Senior ESL Instructor</span>
+</div>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen bg-surface">
+<div class="max-w-5xl mx-auto px-10 py-12">
+<!-- Page Header -->
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+<div>
+<h1 class="font-headline text-3xl font-bold text-on-surface tracking-tight">Reports</h1>
+<p class="font-body text-base text-on-surface-variant mt-2">Generate and export attendance, session, and student progress reports</p>
+</div>
+<div class="shrink-0">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary text-sm font-medium transition-colors duration-200" id="generate-report-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span>Generate Report</span>
+</button>
+</div>
+</header>
+<!-- Filter Bar Card -->
+<section aria-label="Report filters" class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-5 mb-10">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-4">
+<!-- Report Type Segmented Control -->
+<div aria-label="Report type" class="inline-flex items-center p-1 rounded-lg bg-surface-container-low border border-outline-variant/50" role="group">
+<button aria-pressed="true" class="report-type-btn px-3.5 py-1.5 rounded-md text-xs font-medium bg-surface-container-lowest text-on-surface shadow-sm transition-all duration-150" data-type="classes" type="button">
+                  Classes
+                </button>
+<button aria-pressed="false" class="report-type-btn px-3.5 py-1.5 rounded-md text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all duration-150" data-type="students" type="button">
+                  Students
+                </button>
+</div>
+<!-- Period Selector Pills -->
+<div aria-label="Report period" class="inline-flex items-center gap-1.5" role="group">
+<button aria-pressed="false" class="period-pill px-3 py-1.5 rounded-full text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" data-period="daily" type="button">
+                  Daily
+                </button>
+<button aria-pressed="true" class="period-pill px-3 py-1.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary border border-secondary/30 transition-colors duration-150" data-period="weekly" type="button">
+                  Weekly
+                </button>
+<button aria-pressed="false" class="period-pill px-3 py-1.5 rounded-full text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" data-period="monthly" type="button">
+                  Monthly
+                </button>
+<button aria-pressed="false" class="period-pill px-3 py-1.5 rounded-full text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" data-period="yearly" type="button">
+                  Yearly
+                </button>
+</div>
+<!-- Target Dropdown -->
+<div class="relative">
+<select aria-label="Target class or group" class="rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface py-1.5 pl-3 pr-8 focus:border-secondary focus:ring-2 focus:ring-secondary/15 outline-none transition-all" id="target-select">
+<option value="all">All Classes</option>
+<option value="interchange-3-a">Interchange 3 – Group A</option>
+<option value="b2-academic">B2 Upper-Intermediate · Academic Writing</option>
+<option value="c1-business">C1 Advanced · Business Communication</option>
+<option value="ielts-prep">IELTS Prep · Listening &amp; Note-Taking</option>
+</select>
+</div>
+</div>
+<!-- Date Range Indicator -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low/70 text-xs font-medium text-on-surface-variant tabular-nums">
+<span class="material-symbols-outlined text-[16px] text-secondary">date_range</span>
+<span id="date-range-label">Oct 14 – Oct 20, 2024</span>
+</div>
+</div>
+</section>
+<!-- Report Preview Section -->
+<section aria-label="Report preview">
+<!-- Preview Header & Export Toolbar -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline text-lg font-semibold text-on-surface tracking-tight">Report Preview</h2>
+<p class="font-body text-xs text-on-surface-variant mt-0.5" id="preview-subtitle">Showing weekly attendance summary across all active classes</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">description</span>
+<span>Export TXT</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">table_view</span>
+<span>Export Excel (.xlsx)</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">csv</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- 3 Minimal KPI Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+<div class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-5">
+<p class="font-body text-xs font-medium text-on-surface-variant">Average Attendance</p>
+<p class="font-headline text-2xl font-bold text-on-surface tabular-nums mt-2">94%</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-5">
+<p class="font-body text-xs font-medium text-on-surface-variant">Sessions Completed</p>
+<p class="font-headline text-2xl font-bold text-on-surface tabular-nums mt-2">12</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-5">
+<p class="font-body text-xs font-medium text-on-surface-variant">Active Students</p>
+<p class="font-headline text-2xl font-bold text-on-surface tabular-nums mt-2">35</p>
+</div>
+</div>
+<!-- Clean, Scannable Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 bg-surface-container-low/50">
+<th class="py-3.5 px-6 text-xs font-medium text-on-surface-variant">Name</th>
+<th class="py-3.5 px-4 text-xs font-medium text-on-surface-variant text-right">Sessions</th>
+<th class="py-3.5 px-4 text-xs font-medium text-on-surface-variant text-right">Present</th>
+<th class="py-3.5 px-4 text-xs font-medium text-on-surface-variant text-right">Late</th>
+<th class="py-3.5 px-4 text-xs font-medium text-on-surface-variant text-right">Absent</th>
+<th class="py-3.5 px-6 text-xs font-medium text-on-surface-variant text-right">Attendance Rate</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 text-sm tabular-nums" id="report-table-body">
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-4 px-6 font-medium text-on-surface">Interchange 3 – Group A</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">3</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">34</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">1</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">1</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">94%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-4 px-6 font-medium text-on-surface">B2 Upper-Intermediate · Academic Writing</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">3</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">68</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">2</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">2</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">94%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-4 px-6 font-medium text-on-surface">C1 Advanced · Business Communication</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">2</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">35</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">1</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">0</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">97%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-4 px-6 font-medium text-on-surface">IELTS Prep · Listening &amp; Note-Taking</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">2</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">27</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">1</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">2</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">90%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-4 px-6 font-medium text-on-surface">B1 Intermediate · Conversational Fluency</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">2</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">41</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">1</td>
+<td class="py-4 px-4 text-on-surface-variant text-right">2</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">93%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    // Report Type segmented control
+    const reportTypeBtns = document.querySelectorAll('.report-type-btn');
+    const previewSubtitle = document.getElementById('preview-subtitle');
+
+    reportTypeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        reportTypeBtns.forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+
+        const typeLabel = btn.dataset.type === 'classes' ? 'all active classes' : 'active students';
+        previewSubtitle.textContent = `Showing weekly attendance summary across ${typeLabel}`;
+      });
+    });
+
+    // Period selector pills
+    const periodPills = document.querySelectorAll('.period-pill');
+    const dateRangeLabel = document.getElementById('date-range-label');
+    const periodRanges = {
+      daily: 'Oct 20, 2024',
+      weekly: 'Oct 14 – Oct 20, 2024',
+      monthly: 'Oct 1 – Oct 31, 2024',
+      yearly: 'Jan 1 – Dec 31, 2024'
+    };
+
+    periodPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        periodPills.forEach(p => {
+          p.setAttribute('aria-pressed', 'false');
+          p.classList.remove('bg-secondary/10', 'text-secondary', 'border', 'border-secondary/30');
+          p.classList.add('text-on-surface-variant');
+        });
+        pill.setAttribute('aria-pressed', 'true');
+        pill.classList.add('bg-secondary/10', 'text-secondary', 'border', 'border-secondary/30');
+        pill.classList.remove('text-on-surface-variant');
+
+        dateRangeLabel.textContent = periodRanges[pill.dataset.period] || 'Oct 14 – Oct 20, 2024';
+      });
+    });
+  </script>
+</body></html>
+
+<!-- Instrimate - Students (Desktop) -->
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Instrimate — Students</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#d3e4fe",
+            "outline-variant": "#c6c6cd",
+            "primary-fixed": "#dae2fd",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "on-background": "#0b1c30",
+            "primary": "#000000",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-tint": "#565e74",
+            "inverse-surface": "#213145",
+            "tertiary-fixed": "#6ffbbe",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "background": "#f8f9ff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-primary-container": "#7c839b",
+            "on-primary-fixed": "#131b2e",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary": "#006a61",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "secondary-container": "#86f2e4",
+            "surface-container-low": "#eff4ff",
+            "on-surface-variant": "#45464d",
+            "tertiary": "#000000",
+            "outline": "#76777d",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed-variant": "#005236",
+            "tertiary-container": "#002113",
+            "tertiary-fixed-dim": "#4edea3",
+            "primary-fixed-dim": "#bec6e0",
+            "on-tertiary-container": "#009668",
+            "on-secondary-container": "#006f66",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#005049",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#89f5e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="flex min-h-screen">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="fixed top-0 left-0 z-30 docked full-height w-64 h-screen bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between px-4 py-6">
+<div class="space-y-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<img class="w-9 h-9 rounded-lg object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk">
+<div class="min-w-0">
+<div class="font-headline text-xl font-bold text-primary dark:text-inverse-primary tracking-tight leading-tight">Instrimate</div>
+<div class="font-body text-xs text-on-surface-variant dark:text-surface-variant truncate">Teacher Workspace</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>My Classes</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-sm font-body text-secondary dark:text-secondary-fixed font-semibold border-l-2 border-secondary dark:border-secondary-fixed bg-surface-container-low/60 hover:bg-surface-container-low dark:hover:bg-surface-tint transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Reports</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-body text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Profile -->
+<div class="pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<img class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline-variant" src="https://lh3.googleusercontent.com/aida/ALJJyrC-Syc87FKAASnT0OclH8Ru3CtwrrYuSBJfLtK0qYE3rxNFb7pgjxF2HF2LW1ApW0qm1yzSGbBzmac7IjyAvD17Ha_G-QMNLZIZzXdd5KlmkKIv8bD6BRil2hrPDbriHJrquh5qi5Z_HHSv3fsLiIZ6Ly1XZ3fk3QvCkszwja2YtkrB2wwizBnTocj7scd6Bt7WXjTligNFjKnCxMOaeoyo7cl9aXjWrYGMuOq8wE8">
+<div class="min-w-0 flex-1">
+<p class="text-xs font-medium text-on-surface truncate">Ahmad S. · Senior ESL Instructor</p>
+</div>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen bg-surface">
+<div class="max-w-[1440px] mx-auto px-10 py-10 space-y-8">
+<!-- Calm Minimal Header -->
+<header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="space-y-1">
+<h1 class="font-headline text-[2rem] font-semibold leading-[2.5rem] tracking-[-0.02em] text-on-surface">Students</h1>
+<p class="font-body text-[0.9375rem] text-on-surface-variant tabular-nums">78 Active Students</p>
+</div>
+<button class="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-primary-container text-on-primary text-sm font-medium hover:bg-on-primary-fixed-variant transition-all duration-150 hover:-translate-y-[0.5px] focus:outline-none focus:ring-2 focus:ring-secondary/30" id="openAddStudentBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Student</span>
+</button>
+</header>
+<!-- Search & Class Filter Bar -->
+<section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-[20px] text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-secondary/15 focus:outline-none transition-colors" id="studentSearchInput" placeholder="Search by student name..." type="text">
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<select aria-label="Filter by class" class="h-10 pl-3.5 pr-9 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/15 focus:outline-none transition-colors cursor-pointer" id="classFilterSelect">
+<option value="all">All Classes</option>
+<option value="Business English B2">Business English B2</option>
+<option value="IELTS Academic Prep">IELTS Academic Prep</option>
+<option value="Conversational Fluency A2">Conversational Fluency A2</option>
+<option value="Executive Pronunciation">Executive Pronunciation</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Spacious, Uncluttered Students Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0_1px_3px_0_rgba(15,23,42,0.03),0_1px_2px_-1px_rgba(15,23,42,0.02)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/70 bg-surface-container-low/40">
+<th class="py-3.5 pl-6 pr-4 text-xs font-semibold tracking-wide text-on-surface-variant font-label" scope="col">Student</th>
+<th class="py-3.5 px-4 text-xs font-semibold tracking-wide text-on-surface-variant font-label" scope="col">Enrolled Class</th>
+<th class="py-3.5 px-4 text-xs font-semibold tracking-wide text-on-surface-variant font-label" scope="col">Attendance Rate</th>
+<th class="py-3.5 px-4 text-xs font-semibold tracking-wide text-on-surface-variant font-label" scope="col">Last Session Note</th>
+<th class="py-3.5 pl-4 pr-6 text-right text-xs font-semibold tracking-wide text-on-surface-variant font-label" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 text-sm" id="studentsTableBody">
+<!-- Row 1 -->
+<tr class="student-row group hover:bg-surface-container-low/50 transition-colors duration-150" data-class="Business English B2" data-name="Lina Al-Mansoor">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface font-headline font-semibold text-xs flex items-center justify-center shrink-0">LA</div>
+<div>
+<div class="font-medium text-on-surface">Lina Al-Mansoor</div>
+<div class="text-xs text-outline">Arabic · Joined Sep 2024</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">Business English B2</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed/40 text-on-tertiary-fixed-variant border border-tertiary-fixed-dim/50 tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                      96% Present
+                    </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                      Completed · Oct 22
+                    </span>
+</td>
+<td class="py-4 pl-4 pr-6 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low border border-transparent hover:border-outline-variant/60 transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="student-row group hover:bg-surface-container-low/50 transition-colors duration-150" data-class="IELTS Academic Prep" data-name="Kenji Takahashi">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed font-headline font-semibold text-xs flex items-center justify-center shrink-0">KT</div>
+<div>
+<div class="font-medium text-on-surface">Kenji Takahashi</div>
+<div class="text-xs text-outline">Japanese · Joined Oct 2024</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">IELTS Academic Prep</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed/40 text-on-tertiary-fixed-variant border border-tertiary-fixed-dim/50 tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                      92% Present
+                    </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">edit_note</span>
+                      Pending · Today
+                    </span>
+</td>
+<td class="py-4 pl-4 pr-6 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-secondary hover:bg-secondary-container/40 border border-transparent transition-colors" type="button">
+<span>Log Note</span>
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="student-row group hover:bg-surface-container-low/50 transition-colors duration-150" data-class="Conversational Fluency A2" data-name="Sofia Morales">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-full bg-secondary-container/60 text-on-secondary-container font-headline font-semibold text-xs flex items-center justify-center shrink-0">SM</div>
+<div>
+<div class="font-medium text-on-surface">Sofia Morales</div>
+<div class="text-xs text-outline">Spanish · Joined Aug 2024</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">Conversational Fluency A2</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed/40 text-on-tertiary-fixed-variant border border-tertiary-fixed-dim/50 tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                      98% Present
+                    </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                      Completed · Oct 21
+                    </span>
+</td>
+<td class="py-4 pl-4 pr-6 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low border border-transparent hover:border-outline-variant/60 transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="student-row group hover:bg-surface-container-low/50 transition-colors duration-150" data-class="Executive Pronunciation" data-name="Mateo Rossi">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface font-headline font-semibold text-xs flex items-center justify-center shrink-0">MR</div>
+<div>
+<div class="font-medium text-on-surface">Mateo Rossi</div>
+<div class="text-xs text-outline">Italian · Joined Jul 2024</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">Executive Pronunciation</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-error-container/60 text-on-error-container border border-error/20 tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                      78% Present
+                    </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+                      Draft · Oct 19
+                    </span>
+</td>
+<td class="py-4 pl-4 pr-6 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low border border-transparent hover:border-outline-variant/60 transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="student-row group hover:bg-surface-container-low/50 transition-colors duration-150" data-class="IELTS Academic Prep" data-name="Hana Kim">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed font-headline font-semibold text-xs flex items-center justify-center shrink-0">HK</div>
+<div>
+<div class="font-medium text-on-surface">Hana Kim</div>
+<div class="text-xs text-outline">Korean · Joined Sep 2024</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">IELTS Academic Prep</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed/40 text-on-tertiary-fixed-variant border border-tertiary-fixed-dim/50 tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                      94% Present
+                    </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                      Completed · Oct 20
+                    </span>
+</td>
+<td class="py-4 pl-4 pr-6 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low border border-transparent hover:border-outline-variant/60 transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="student-row group hover:bg-surface-container-low/50 transition-colors duration-150" data-class="Business English B2" data-name="Yusuf Demir">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-full bg-secondary-container/60 text-on-secondary-container font-headline font-semibold text-xs flex items-center justify-center shrink-0">YD</div>
+<div>
+<div class="font-medium text-on-surface">Yusuf Demir</div>
+<div class="text-xs text-outline">Turkish · Joined Oct 2024</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">Business English B2</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed/40 text-on-tertiary-fixed-variant border border-tertiary-fixed-dim/50 tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                      91% Present
+                    </span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                      Completed · Oct 18
+                    </span>
+</td>
+<td class="py-4 pl-4 pr-6 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low border border-transparent hover:border-outline-variant/60 transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-16 px-6 text-center space-y-2" id="emptyState">
+<span class="material-symbols-outlined text-[32px] text-outline">person_search</span>
+<p class="font-headline text-base font-semibold text-on-surface">No matching students</p>
+<p class="text-sm text-on-surface-variant">Try adjusting your search or class filter.</p>
+</div>
+<!-- Table Footer -->
+<div class="px-6 py-3.5 border-t border-outline-variant/60 bg-surface-container-low/30 flex items-center justify-between text-xs text-on-surface-variant tabular-nums">
+<span id="showingCountText">Showing 6 of 78 active students</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Add Student Modal (Tier 3) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-on-surface/20 backdrop-blur-sm p-4" id="addStudentModal">
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline text-lg font-semibold text-on-surface">Add Student</h2>
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="space-y-4" id="addStudentForm">
+<div class="space-y-1.5">
+<label class="block text-xs font-medium text-on-surface-variant" for="newStudentName">Full Name</label>
+<input class="w-full h-10 px-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-secondary/15 focus:outline-none" id="newStudentName" placeholder="e.g. Elena Rostova" required="" type="text">
+</div>
+<div class="space-y-1.5">
+<label class="block text-xs font-medium text-on-surface-variant" for="newStudentClass">Enrolled Class</label>
+<select class="w-full h-10 px-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/15 focus:outline-none" id="newStudentClass">
+<option value="Business English B2">Business English B2</option>
+<option value="IELTS Academic Prep">IELTS Academic Prep</option>
+<option value="Conversational Fluency A2">Conversational Fluency A2</option>
+<option value="Executive Pronunciation">Executive Pronunciation</option>
+</select>
+</div>
+<div class="flex items-center justify-end gap-2.5 pt-2">
+<button class="h-10 px-4 rounded-lg border border-outline-variant text-sm font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" id="cancelModalBtn" type="button">Cancel</button>
+<button class="h-10 px-5 rounded-lg bg-secondary text-on-secondary text-sm font-medium hover:bg-on-secondary-container transition-colors" type="submit">Save Student</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById('studentSearchInput');
+    const classFilter = document.getElementById('classFilterSelect');
+    const rows = Array.from(document.querySelectorAll('.student-row'));
+    const emptyState = document.getElementById('emptyState');
+    const showingCountText = document.getElementById('showingCountText');
+
+    function filterStudents() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedClass = classFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const name = row.dataset.name.toLowerCase();
+        const studentClass = row.dataset.class;
+        const matchesSearch = name.includes(query);
+        const matchesClass = selectedClass === 'all' || studentClass === selectedClass;
+
+        if (matchesSearch && matchesClass) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+      showingCountText.textContent = `Showing ${visibleCount} of 78 active students`;
+    }
+
+    searchInput.addEventListener('input', filterStudents);
+    classFilter.addEventListener('change', filterStudents);
+
+    // Modal interactions
+    const modal = document.getElementById('addStudentModal');
+    const openBtn = document.getElementById('openAddStudentBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const cancelBtn = document.getElementById('cancelModalBtn');
+    const form = document.getElementById('addStudentForm');
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      form.reset();
+    }
+
+    openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeModal();
+    });
+  </script>
+
+
+
+
+</body></html>
+
+<!-- Instrimate - Schedule (Desktop) -->
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Schedule — Instrimate Teacher Workspace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#d3e4fe",
+            "outline-variant": "#c6c6cd",
+            "primary-fixed": "#dae2fd",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "on-background": "#0b1c30",
+            "primary": "#000000",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-tint": "#565e74",
+            "inverse-surface": "#213145",
+            "tertiary-fixed": "#6ffbbe",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "background": "#f8f9ff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-primary-container": "#7c839b",
+            "on-primary-fixed": "#131b2e",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary": "#006a61",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "secondary-container": "#86f2e4",
+            "surface-container-low": "#eff4ff",
+            "on-surface-variant": "#45464d",
+            "tertiary": "#000000",
+            "outline": "#76777d",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed-variant": "#005236",
+            "tertiary-container": "#002113",
+            "tertiary-fixed-dim": "#4edea3",
+            "primary-fixed-dim": "#bec6e0",
+            "on-tertiary-container": "#009668",
+            "on-secondary-container": "#006f66",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#005049",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#89f5e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      font-feature-settings: "tnum" on, "lnum" on;
+    }
+    .font-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Left SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between h-screen w-64 px-4 py-6 shrink-0">
+<div class="flex flex-col gap-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Instrimate logo" class="w-9 h-9 rounded-lg object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk">
+<div class="flex flex-col">
+<span class="font-headline text-xl font-bold text-primary dark:text-inverse-primary tracking-tight leading-none">Instrimate</span>
+<span class="font-body text-xs text-on-surface-variant dark:text-surface-variant mt-1">Teacher Workspace</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>My Classes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Students</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-sm text-secondary dark:text-secondary-fixed font-semibold border-l-2 border-secondary dark:border-secondary-fixed bg-surface-container-low/60 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span>Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#"><span class="material-symbols-outlined">bar_chart</span>
+<span>Reports</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Profile -->
+<div class="pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-200" href="#">
+<img alt="Ahmad S." class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrC-Syc87FKAASnT0OclH8Ru3CtwrrYuSBJfLtK0qYE3rxNFb7pgjxF2HF2LW1ApW0qm1yzSGbBzmac7IjyAvD17Ha_G-QMNLZIZzXdd5KlmkKIv8bD6BRil2hrPDbriHJrquh5qi5Z_HHSv3fsLiIZ6Ly1XZ3fk3QvCkszwja2YtkrB2wwizBnTocj7scd6Bt7WXjTligNFjKnCxMOaeoyo7cl9aXjWrYGMuOq8wE8">
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-medium text-on-surface truncate">Ahmad S. · Senior ESL Instructor</span>
+</div>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface overflow-hidden">
+<!-- Top Header -->
+<header class="px-10 pt-8 pb-6 flex items-center justify-between border-b border-outline-variant/50 bg-surface shrink-0">
+<div class="flex items-baseline gap-5">
+<h1 class="font-headline text-3xl font-semibold text-on-surface tracking-tight">Schedule</h1>
+<span class="text-sm font-medium text-on-surface-variant">May 12 – May 18, 2025</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Date Navigation -->
+<div class="flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-lg p-1">
+<button aria-label="Previous week" class="p-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-3 py-1 text-xs font-medium text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button">
+              Today
+            </button>
+<button aria-label="Next week" class="p-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Week / Day Toggle -->
+<div aria-label="Calendar view toggle" class="inline-flex items-center bg-surface-container-low border border-outline-variant/70 rounded-lg p-1" role="group">
+<button class="px-4 py-1.5 text-xs font-semibold rounded bg-surface-container-lowest text-on-surface shadow-sm transition-all" id="btn-week" type="button">
+              Week
+            </button>
+<button class="px-4 py-1.5 text-xs font-medium rounded text-on-surface-variant hover:text-on-surface transition-all" id="btn-day" type="button">
+              Day
+            </button>
+</div>
+</div>
+</header>
+<!-- Calendar Grid Container -->
+<div class="flex-1 overflow-y-auto px-10 py-8">
+<div class="max-w-[1440px] mx-auto bg-surface-container-lowest border border-outline-variant/80 rounded-xl overflow-hidden shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]">
+<!-- Days Header Row -->
+<div class="grid grid-cols-[76px_repeat(7,minmax(0,1fr))] border-b border-outline-variant/60 bg-surface-container-low/40">
+<div class="py-4 px-3 text-right text-[11px] font-medium text-on-surface-variant/70 uppercase tracking-wider">
+              GMT+7
+            </div>
+<div class="py-3.5 px-3 border-l border-outline-variant/50 text-center">
+<div class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">Mon</div>
+<div class="mt-1 text-base font-semibold text-on-surface">12</div>
+</div>
+<div class="py-3.5 px-3 border-l border-outline-variant/50 text-center">
+<div class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">Tue</div>
+<div class="mt-1 text-base font-semibold text-on-surface">13</div>
+</div>
+<div class="py-3.5 px-3 border-l border-outline-variant/50 text-center bg-secondary-container/20">
+<div class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Wed</div>
+<div class="mt-1 inline-flex items-center justify-center w-7 h-7 rounded-full bg-secondary text-on-secondary text-sm font-semibold">14</div>
+</div>
+<div class="py-3.5 px-3 border-l border-outline-variant/50 text-center">
+<div class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">Thu</div>
+<div class="mt-1 text-base font-semibold text-on-surface">15</div>
+</div>
+<div class="py-3.5 px-3 border-l border-outline-variant/50 text-center">
+<div class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">Fri</div>
+<div class="mt-1 text-base font-semibold text-on-surface">16</div>
+</div>
+<div class="py-3.5 px-3 border-l border-outline-variant/50 text-center">
+<div class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">Sat</div>
+<div class="mt-1 text-base font-semibold text-on-surface-variant">17</div>
+</div>
+<div class="py-3.5 px-3 border-l border-outline-variant/50 text-center">
+<div class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">Sun</div>
+<div class="mt-1 text-base font-semibold text-on-surface-variant">18</div>
+</div>
+</div>
+<!-- Time Grid Body -->
+<div class="relative grid grid-cols-[76px_repeat(7,minmax(0,1fr))]">
+<!-- Time Labels Column -->
+<div class="flex flex-col text-right pr-3 text-xs text-on-surface-variant/80 font-medium">
+<div class="h-24 pt-2">09:00</div>
+<div class="h-24 pt-2">10:00</div>
+<div class="h-24 pt-2">11:00</div>
+<div class="h-24 pt-2">12:00</div>
+<div class="h-24 pt-2">13:00</div>
+<div class="h-24 pt-2">14:00</div>
+<div class="h-24 pt-2">15:00</div>
+<div class="h-24 pt-2">16:00</div>
+<div class="h-24 pt-2">17:00</div>
+</div>
+<!-- Monday (12) -->
+<div class="relative border-l border-outline-variant/50">
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24"></div>
+<!-- Kids Starter English (09:00 - 10:30) -->
+<button class="class-card text-left absolute top-2 left-1.5 right-1.5 h-[132px] p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70 hover:border-secondary/60 hover:bg-surface-container-low transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">Kids Starter English</span>
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container shrink-0" title="Completed"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">09:00 – 10:30</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 204</span>
+</div>
+</button>
+<!-- 1-on-1 Speaking (14:00 - 15:00) -->
+<button class="class-card text-left absolute top-[484px] left-1.5 right-1.5 h-[88px] p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/80 hover:border-secondary/60 transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">1-on-1 Speaking</span>
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container shrink-0" title="Completed"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">14:00 – 15:00</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">videocam</span>
+<span>Online · Zoom</span>
+</div>
+</button>
+</div>
+<!-- Tuesday (13) -->
+<div class="relative border-l border-outline-variant/50">
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24"></div>
+<!-- Interchange 3 - Group A (10:00 - 11:30) -->
+<button class="class-card text-left absolute top-[100px] left-1.5 right-1.5 h-[132px] p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70 hover:border-secondary/60 hover:bg-surface-container-low transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">Interchange 3 - Group A</span>
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container shrink-0" title="Completed"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">10:00 – 11:30</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 301</span>
+</div>
+</button>
+<!-- TOEFL iBT Prep (15:00 - 17:00) -->
+<button class="class-card text-left absolute top-[580px] left-1.5 right-1.5 h-[180px] p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70 hover:border-secondary/60 hover:bg-surface-container-low transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">TOEFL iBT Prep</span>
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container shrink-0" title="Completed"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">15:00 – 17:00</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 105</span>
+</div>
+</button>
+</div>
+<!-- Wednesday (14) - Today -->
+<div class="relative border-l border-outline-variant/50 bg-secondary-container/10">
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24"></div>
+<!-- Current Time Indicator (11:20) -->
+<div class="absolute top-[224px] left-0 right-0 flex items-center pointer-events-none z-10">
+<div class="w-2 h-2 rounded-full bg-secondary -ml-1"></div>
+<div class="flex-1 h-[1.5px] bg-secondary"></div>
+</div>
+<!-- Kids Starter English (09:00 - 10:30) -->
+<button class="class-card text-left absolute top-2 left-1.5 right-1.5 h-[132px] p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/80 hover:border-secondary/60 transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">Kids Starter English</span>
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container shrink-0" title="Completed"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">09:00 – 10:30</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 204</span>
+</div>
+</button>
+<!-- 1-on-1 Speaking (13:30 - 14:30) -->
+<button class="class-card text-left absolute top-[436px] left-1.5 right-1.5 h-[88px] p-3 rounded-lg bg-surface-container-lowest border border-secondary/50 shadow-sm hover:border-secondary transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">1-on-1 Speaking</span>
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Upcoming"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">13:30 – 14:30</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">videocam</span>
+<span>Online · Zoom</span>
+</div>
+</button>
+</div>
+<!-- Thursday (15) -->
+<div class="relative border-l border-outline-variant/50">
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24"></div>
+<!-- Interchange 3 - Group A (10:00 - 11:30) -->
+<button class="class-card text-left absolute top-[100px] left-1.5 right-1.5 h-[132px] p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70 hover:border-secondary/60 hover:bg-surface-container-low transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">Interchange 3 - Group A</span>
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Scheduled"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">10:00 – 11:30</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 301</span>
+</div>
+</button>
+<!-- TOEFL iBT Prep (15:00 - 17:00) -->
+<button class="class-card text-left absolute top-[580px] left-1.5 right-1.5 h-[180px] p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70 hover:border-secondary/60 hover:bg-surface-container-low transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">TOEFL iBT Prep</span>
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Scheduled"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">15:00 – 17:00</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 105</span>
+</div>
+</button>
+</div>
+<!-- Friday (16) -->
+<div class="relative border-l border-outline-variant/50">
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24"></div>
+<!-- Kids Starter English (09:00 - 10:30) -->
+<button class="class-card text-left absolute top-2 left-1.5 right-1.5 h-[132px] p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70 hover:border-secondary/60 hover:bg-surface-container-low transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">Kids Starter English</span>
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Scheduled"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">09:00 – 10:30</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 204</span>
+</div>
+</button>
+<!-- 1-on-1 Speaking (11:30 - 12:30) -->
+<button class="class-card text-left absolute top-[244px] left-1.5 right-1.5 h-[88px] p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/80 hover:border-secondary/60 transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">1-on-1 Speaking</span>
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Scheduled"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">11:30 – 12:30</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">videocam</span>
+<span>Online · Zoom</span>
+</div>
+</button>
+</div>
+<!-- Saturday (17) -->
+<div class="relative border-l border-outline-variant/50 bg-surface-container-low/20">
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24"></div>
+<!-- TOEFL iBT Prep (10:00 - 12:00) -->
+<button class="class-card text-left absolute top-[100px] left-1.5 right-1.5 h-[180px] p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/80 hover:border-secondary/60 transition-all flex flex-col justify-between group" type="button">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-on-surface leading-snug group-hover:text-secondary transition-colors">TOEFL iBT Prep</span>
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Scheduled"></span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">10:00 – 12:00</p>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined !text-[14px]">meeting_room</span>
+<span>Room 105</span>
+</div>
+</button>
+</div>
+<!-- Sunday (18) -->
+<div class="relative border-l border-outline-variant/50 bg-surface-container-low/20">
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24 border-b border-outline-variant/30"></div>
+<div class="h-24"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const btnWeek = document.getElementById('btn-week');
+    const btnDay = document.getElementById('btn-day');
+
+    btnWeek.addEventListener('click', () => {
+      btnWeek.className = 'px-4 py-1.5 text-xs font-semibold rounded bg-surface-container-lowest text-on-surface shadow-sm transition-all';
+      btnDay.className = 'px-4 py-1.5 text-xs font-medium rounded text-on-surface-variant hover:text-on-surface transition-all';
+    });
+
+    btnDay.addEventListener('click', () => {
+      btnDay.className = 'px-4 py-1.5 text-xs font-semibold rounded bg-surface-container-lowest text-on-surface shadow-sm transition-all';
+      btnWeek.className = 'px-4 py-1.5 text-xs font-medium rounded text-on-surface-variant hover:text-on-surface transition-all';
+    });
+  </script>
+
+
+
+
+</body></html>
+
+<!-- Instrimate - My Classes (Desktop) -->
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Instrimate — My Classes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#d3e4fe",
+            "outline-variant": "#c6c6cd",
+            "primary-fixed": "#dae2fd",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "on-background": "#0b1c30",
+            "primary": "#000000",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-tint": "#565e74",
+            "inverse-surface": "#213145",
+            "tertiary-fixed": "#6ffbbe",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "background": "#f8f9ff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-primary-container": "#7c839b",
+            "on-primary-fixed": "#131b2e",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary": "#006a61",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "secondary-container": "#86f2e4",
+            "surface-container-low": "#eff4ff",
+            "on-surface-variant": "#45464d",
+            "tertiary": "#000000",
+            "outline": "#76777d",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed-variant": "#005236",
+            "tertiary-container": "#002113",
+            "tertiary-fixed-dim": "#4edea3",
+            "primary-fixed-dim": "#bec6e0",
+            "on-tertiary-container": "#009668",
+            "on-secondary-container": "#006f66",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#005049",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#89f5e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 w-64 h-screen bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between px-4 py-6 z-20">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Instrimate logo" class="w-9 h-9 rounded-lg object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk">
+<div class="flex flex-col">
+<span class="font-headline text-xl font-bold text-primary dark:text-inverse-primary tracking-tight leading-tight">Instrimate</span>
+<span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant">Teacher Workspace</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-sm text-secondary dark:text-secondary-fixed font-semibold border-l-2 border-secondary dark:border-secondary-fixed bg-surface-container-low/60 hover:bg-surface-container-low dark:hover:bg-surface-tint transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &quot;FILL&quot; 1;">school</span>
+<span>My Classes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Reports</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-tint hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Profile -->
+<div class="pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-tint transition-colors duration-200 group" href="#">
+<img alt="Ahmad S." class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrC-Syc87FKAASnT0OclH8Ru3CtwrrYuSBJfLtK0qYE3rxNFb7pgjxF2HF2LW1ApW0qm1yzSGbBzmac7IjyAvD17Ha_G-QMNLZIZzXdd5KlmkKIv8bD6BRil2hrPDbriHJrquh5qi5Z_HHSv3fsLiIZ6Ly1XZ3fk3QvCkszwja2YtkrB2wwizBnTocj7scd6Bt7WXjTligNFjKnCxMOaeoyo7cl9aXjWrYGMuOq8wE8">
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Ahmad S.</span>
+<span class="text-[11px] text-on-surface-variant truncate">Senior ESL Instructor</span>
+</div>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen">
+<div class="max-w-[1200px] mx-auto px-10 py-10">
+<!-- Page Header -->
+<header class="flex items-center justify-between mb-8">
+<div>
+<h1 class="font-headline text-3xl font-bold text-on-surface tracking-tight">My Classes</h1>
+<p class="text-sm text-on-surface-variant mt-1">Manage your active cohorts, schedules, and student rosters.</p>
+</div>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-medium hover:bg-on-primary-fixed-variant transition-all duration-150 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Class</span>
+</button>
+</header>
+<!-- Filter Pills -->
+<div aria-label="Class status filter" class="flex items-center gap-2 mb-8" role="tablist">
+<button class="filter-pill px-4 py-1.5 rounded-full text-sm font-medium bg-primary-container text-on-primary transition-colors duration-150" data-filter="all" type="button">
+            All Classes
+          </button>
+<button class="filter-pill px-4 py-1.5 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" data-filter="active" type="button">
+            Active
+          </button>
+<button class="filter-pill px-4 py-1.5 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" data-filter="archived" type="button">
+            Archived
+          </button>
+</div>
+<!-- 2-Column Grid of Class Cards -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="classes-grid">
+<!-- Card 1: Interchange 3 - Group A -->
+<article class="class-card bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-6 flex flex-col justify-between hover:border-outline transition-colors duration-200 shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]" data-status="active">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-container/60 text-on-secondary-container mb-2.5">
+                    Active
+                  </span>
+<h2 class="font-headline text-lg font-semibold text-on-surface tracking-tight">Interchange 3 - Group A</h2>
+</div>
+<button aria-label="Class options" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="space-y-2.5 pt-3 border-t border-surface-container-low text-sm text-on-surface-variant">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">schedule</span>
+<span class="tabular-nums">Mon, Wed · 09:00 – 10:30 AM</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">location_on</span>
+<span>Room 204 · North Wing</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">group</span>
+<span class="tabular-nums">14 Students</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-surface-container-low">
+<span class="text-xs font-medium text-on-surface-variant">Next: Today, 09:00 AM</span>
+<div class="flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+                  View Roster
+                </a>
+<a class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary text-on-secondary hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+                  Take Roll Call
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 2: TOEFL iBT Prep - Intensive -->
+<article class="class-card bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-6 flex flex-col justify-between hover:border-outline transition-colors duration-200 shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]" data-status="active">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-container/60 text-on-secondary-container mb-2.5">
+                    Active
+                  </span>
+<h2 class="font-headline text-lg font-semibold text-on-surface tracking-tight">TOEFL iBT Prep - Intensive</h2>
+</div>
+<button aria-label="Class options" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="space-y-2.5 pt-3 border-t border-surface-container-low text-sm text-on-surface-variant">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">schedule</span>
+<span class="tabular-nums">Tue, Thu · 02:00 – 04:00 PM</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">location_on</span>
+<span>Room 301 · Seminar Hall</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">group</span>
+<span class="tabular-nums">9 Students</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-surface-container-low">
+<span class="text-xs font-medium text-on-surface-variant">Next: Tomorrow, 02:00 PM</span>
+<div class="flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+                  View Roster
+                </a>
+<a class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary text-on-secondary hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+                  Take Roll Call
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 3: Kids Starter English - Level 1 -->
+<article class="class-card bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-6 flex flex-col justify-between hover:border-outline transition-colors duration-200 shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]" data-status="active">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-container/60 text-on-secondary-container mb-2.5">
+                    Active
+                  </span>
+<h2 class="font-headline text-lg font-semibold text-on-surface tracking-tight">Kids Starter English - Level 1</h2>
+</div>
+<button aria-label="Class options" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="space-y-2.5 pt-3 border-t border-surface-container-low text-sm text-on-surface-variant">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">schedule</span>
+<span class="tabular-nums">Sat · 10:00 – 11:30 AM</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">location_on</span>
+<span>Room 102 · Garden Studio</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">group</span>
+<span class="tabular-nums">12 Students</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-surface-container-low">
+<span class="text-xs font-medium text-on-surface-variant">Next: Saturday, 10:00 AM</span>
+<div class="flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+                  View Roster
+                </a>
+<a class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary text-on-secondary hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+                  Take Roll Call
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 4: 1-on-1 Speaking: Farhad Rahimi -->
+<article class="class-card bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-6 flex flex-col justify-between hover:border-outline transition-colors duration-200 shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]" data-status="active">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed mb-2.5">
+                    1-on-1 Tutoring
+                  </span>
+<h2 class="font-headline text-lg font-semibold text-on-surface tracking-tight">1-on-1 Speaking: Farhad Rahimi</h2>
+</div>
+<button aria-label="Class options" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="space-y-2.5 pt-3 border-t border-surface-container-low text-sm text-on-surface-variant">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">schedule</span>
+<span class="tabular-nums">Wed, Fri · 04:30 – 05:30 PM</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">videocam</span>
+<span>Online · Zoom Room B</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/80">person</span>
+<span class="tabular-nums">1 Student</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-surface-container-low">
+<span class="text-xs font-medium text-on-surface-variant">Next: Today, 04:30 PM</span>
+<div class="flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+                  View Roster
+                </a>
+<a class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary text-on-secondary hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+                  Take Roll Call
+                </a>
+</div>
+</div>
+</article>
+</section>
+</div>
+</main>
+</div>
+<script>
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary');
+          p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        });
+        pill.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        pill.classList.add('bg-primary-container', 'text-on-primary');
+
+        const filter = pill.getAttribute('data-filter');
+        document.querySelectorAll('.class-card').forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-status') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+
+
+
+</body></html>
+
+<!-- Instrimate - Teacher Dashboard (Desktop) -->
+<!DOCTYPE html><html lang="en" style="width: 1280px; height: 960px; overflow: hidden; position: relative;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#dce9ff",
+            "background": "#f8f9ff",
+            "outline": "#76777d",
+            "on-secondary-container": "#006f66",
+            "tertiary": "#000000",
+            "primary-container": "#131b2e",
+            "surface-container-low": "#eff4ff",
+            "primary-fixed-dim": "#bec6e0",
+            "surface-container-highest": "#d3e4fe",
+            "inverse-surface": "#213145",
+            "on-secondary-fixed-variant": "#005049",
+            "tertiary-fixed-dim": "#4edea3",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#7c839b",
+            "surface-tint": "#565e74",
+            "surface": "#f8f9ff",
+            "tertiary-fixed": "#6ffbbe",
+            "primary-fixed": "#dae2fd",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#005236",
+            "tertiary-container": "#002113",
+            "on-background": "#0b1c30",
+            "on-surface": "#0b1c30",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#009668",
+            "surface-dim": "#cbdbf5",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-surface-variant": "#45464d",
+            "surface-variant": "#d3e4fe",
+            "inverse-primary": "#bec6e0",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "surface-container": "#e5eeff",
+            "primary": "#000000",
+            "inverse-on-surface": "#eaf1ff",
+            "secondary": "#006a61",
+            "secondary-fixed": "#89f5e7",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed": "#00201d",
+            "secondary-container": "#86f2e4",
+            "on-primary-fixed": "#131b2e",
+            "on-tertiary-fixed": "#002113",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "outline-variant": "#c6c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Clean, Uncluttered Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none">
+<div class="flex flex-col">
+<!-- Official Instrimate Logo -->
+<div class="h-20 px-6 flex items-center gap-3">
+<img alt="Instrimate Logo" class="w-8 h-8 object-contain inline-block shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk">
+<div class="flex flex-col">
+<span class="font-headline text-lg text-on-surface tracking-tight leading-none font-bold">Instrimate</span>
+<span class="font-label text-xs text-on-surface-variant font-medium mt-1">Teacher Workspace</span>
+</div>
+</div>
+<!-- Essential Navigation Links -->
+<nav class="flex flex-col gap-1.5 px-4 pt-4">
+<a aria-current="page" class="flex items-center gap-3 px-4 py-2.5 font-semibold transition-all bg-surface-container-low text-secondary border-l-2 border-secondary rounded-r-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label text-sm">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="font-label text-sm font-medium">My Classes</span>
+</a><a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" href="#"><span class="material-symbols-outlined text-[20px]">person</span><span class="font-label text-sm font-medium">Students</span></a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label text-sm font-medium">Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-label text-sm font-medium">Reports</span></a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Teacher Profile Avatar -->
+<div class="p-4">
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center gap-3">
+<img alt="Ahmad S." class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrC-Syc87FKAASnT0OclH8Ru3CtwrrYuSBJfLtK0qYE3rxNFb7pgjxF2HF2LW1ApW0qm1yzSGbBzmac7IjyAvD17Ha_G-QMNLZIZzXdd5KlmkKIv8bD6BRil2hrPDbriHJrquh5qi5Z_HHSv3fsLiIZ6Ly1XZ3fk3QvCkszwja2YtkrB2wwizBnTocj7scd6Bt7WXjTligNFjKnCxMOaeoyo7cl9aXjWrYGMuOq8wE8">
+<div class="flex flex-col min-w-0">
+<span class="font-label text-sm text-on-surface font-semibold truncate leading-tight">Ahmad S.</span>
+<span class="font-label text-xs text-on-surface-variant truncate leading-tight mt-0.5">Senior ESL Instructor</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Spacious Main Area -->
+<div class="pl-64">
+<main class="w-full bg-surface min-h-screen">
+<div class="max-w-5xl mx-auto px-12 py-12 flex flex-col gap-12">
+<!-- Calm Greeting Header + Single Primary CTA -->
+<header class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+<div class="flex flex-col gap-2">
+<span class="font-label text-sm text-on-surface-variant font-medium">
+              Wednesday, May 14, 2025
+            </span>
+<h1 class="font-headline text-3xl text-on-surface tracking-tight font-bold">
+              Good morning, Teacher Ahmad
+            </h1>
+<p class="font-body text-base text-on-surface-variant">
+              You have 3 classes scheduled today. Next session begins at 4:30 PM in Room 204.
+            </p>
+</div>
+<div class="shrink-0">
+<button class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary hover:bg-inverse-surface font-label text-sm font-semibold shadow-sm transition-colors" type="button">
+<span>Take Roll Call</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</header>
+<!-- 3 Minimal Summary Stat Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="p-7 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(11,28,48,0.04)] flex flex-col gap-2">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Lessons Today</span>
+<span class="font-display text-4xl font-bold text-on-surface leading-tight">3</span>
+<span class="font-body text-sm text-on-surface-variant">1 completed, 2 upcoming</span>
+</div>
+<div class="p-7 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(11,28,48,0.04)] flex flex-col gap-2">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Active Students</span>
+<span class="font-display text-4xl font-bold text-on-surface leading-tight">78</span>
+<span class="font-body text-sm text-on-surface-variant">Across 4 active groups</span>
+</div>
+<div class="p-7 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(11,28,48,0.04)] flex flex-col gap-2">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Pending Notes</span>
+<span class="font-display text-4xl font-bold text-on-surface leading-tight">5</span>
+<span class="font-body text-sm text-on-surface-variant">Session logs to review</span>
+</div>
+</section>
+<!-- Focused 'Today's Schedule' List -->
+<section class="flex flex-col gap-5">
+<h2 class="font-headline text-xl text-on-surface font-bold tracking-tight">
+            Today's Schedule
+          </h2>
+<div class="rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(11,28,48,0.04)] divide-y divide-surface-container-low">
+<!-- Class 1 -->
+<div class="px-7 py-5 flex items-center justify-between gap-6">
+<div class="flex items-center gap-8 min-w-0">
+<span class="font-label text-sm font-medium text-on-surface-variant w-36 shrink-0">09:00 AM – 10:15 AM</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline text-base font-semibold text-on-surface truncate">Kids Starter English – Level 1</span>
+<span class="font-body text-sm text-on-surface-variant truncate">Room 102 · 18 Students</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-label text-sm text-on-surface-variant font-medium">Completed</span>
+</div>
+</div>
+<!-- Class 2 -->
+<div class="px-7 py-5 flex items-center justify-between gap-6 bg-surface-container-low/40">
+<div class="flex items-center gap-8 min-w-0">
+<span class="font-label text-sm font-semibold text-on-surface w-36 shrink-0">04:30 PM – 06:00 PM</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline text-base font-semibold text-on-surface truncate">Interchange 3 – Group A</span>
+<span class="font-body text-sm text-on-surface-variant truncate">Room 204 · 24 Students</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label text-sm text-secondary font-semibold">Next up · 35m</span>
+</div>
+</div>
+<!-- Class 3 -->
+<div class="px-7 py-5 flex items-center justify-between gap-6">
+<div class="flex items-center gap-8 min-w-0">
+<span class="font-label text-sm font-medium text-on-surface-variant w-36 shrink-0">06:15 PM – 07:45 PM</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline text-base font-semibold text-on-surface truncate">TOEFL iBT Prep – Intensive</span>
+<span class="font-body text-sm text-on-surface-variant truncate">Language Lab B · 16 Students</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+<span class="font-label text-sm text-on-surface-variant font-medium">Scheduled</span>
+</div>
+</div>
+<!-- Class 4 -->
+<div class="px-7 py-5 flex items-center justify-between gap-6">
+<div class="flex items-center gap-8 min-w-0">
+<span class="font-label text-sm font-medium text-on-surface-variant w-36 shrink-0">08:00 PM – 08:45 PM</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline text-base font-semibold text-on-surface truncate">1-on-1 Speaking: Farhad Rahimi</span>
+<span class="font-body text-sm text-on-surface-variant truncate">Online Studio · Individual</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+<span class="font-label text-sm text-on-surface-variant font-medium">Scheduled</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+
+
+
+
+
+
+
+</body></html>

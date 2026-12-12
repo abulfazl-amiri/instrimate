@@ -114,6 +114,9 @@ jobs:
             }
           '
 
+      - name: Apply Prisma migrations
+        run: pnpm --filter ./apps/server db:deploy
+
       - name: Integration tests
         run: pnpm test:integration:coverage
 

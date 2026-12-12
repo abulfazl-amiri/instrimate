@@ -136,3 +136,40 @@ pnpm --filter ./apps/server lint
 pnpm test:integration
 pnpm test:integration:coverage
 ```
+
+## Deploy on Render
+
+Create a Render Web Service for this repository with the repository root as its
+root directory and deploy production from `main`. Create a Render PostgreSQL
+database and a Redis-compatible Key Value service separately, preferably in the
+same region as the Web Service.
+
+Configure the Web Service with:
+
+```text
+Build command:       corepack enable && pnpm install --frozen-lockfile && pnpm --filter ./apps/server db:generate && pnpm --filter ./apps/server build
+Start command:       pnpm --filter ./apps/server start
+Pre-deploy command:  pnpm --filter ./apps/server db:deploy
+Health check path:   /api/v1/healthz
+```
+
+Pre-deploy commands depend on the Render service plan. If unavailable, run
+migrations as a separate deployment step before promoting the new application
+version. Configure Render to deploy only after the GitHub Actions CI checks
+pass.
+
+Set these variables in the Render Web Service environment, not in a committed
+`.env` file:
+
+- `DATABASE_URL`: the PostgreSQL service's internal connection URL
+- `REDIS_URL`: the Key Value service's internal connection URL
+- `NODE_ENV`: `production`
+- `JWT_SECRET`: a newly generated, strong secret
+- `CLIENT_URL` and `CORS_ORIGINS`: the deployed web app's origin(s)
+- Production email-provider settings
+
+The initial Prisma migration creates the schema for a new, empty database. If
+the production database already has tables created with `db:push`, baseline its
+migration history before running `db:deploy`; do not apply the initial
+migration directly to that database. Back up the database before production
+migrations.

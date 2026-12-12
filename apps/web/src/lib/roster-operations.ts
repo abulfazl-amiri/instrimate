@@ -1,10 +1,22 @@
 import { graphqlRequest } from "./graphql-client";
 
+export type ClassSummary = {
+  id: string;
+  name: string;
+  status: "ACTIVE" | "ARCHIVED";
+};
+
+export type StudentSummary = {
+  id: string;
+  name: string;
+};
+
 export type ClassRecord = {
   id: string;
   name: string;
   description: string | null;
   status: "ACTIVE" | "ARCHIVED";
+  students?: StudentSummary[];
 };
 
 export type StudentRecord = {
@@ -13,6 +25,7 @@ export type StudentRecord = {
   phone: string | null;
   guardianName: string | null;
   guardianPhone: string | null;
+  classes?: ClassSummary[];
 };
 
 export type ClassSessionStatus = "SCHEDULED" | "HELD" | "CANCELLED";
@@ -106,7 +119,10 @@ export async function fetchClasses(
   return graphqlRequest<{ classes: PaginatedResult<ClassRecord> }, { filter: typeof filter }>(
     `query RosterClasses($filter: ClassFilterInput) {
       classes(filter: $filter) {
-        items { ${CLASS_FIELDS} }
+        items {
+          ${CLASS_FIELDS}
+          students { id name }
+        }
         totalCount page limit
       }
     }`,
@@ -117,7 +133,7 @@ export async function fetchClasses(
 
 export async function fetchClass(context: RequestContext, id: string) {
   return graphqlRequest<{
-    class: ClassRecord & { students: StudentRecord[] };
+    class: Omit<ClassRecord, "students"> & { students: StudentRecord[] };
   }, { id: string }>(
     `query RosterClass($id: ID!) {
       class(id: $id) {
@@ -172,7 +188,10 @@ export async function fetchStudents(
   return graphqlRequest<{ students: PaginatedResult<StudentRecord> }, { filter: typeof filter }>(
     `query RosterStudents($filter: StudentFilterInput) {
       students(filter: $filter) {
-        items { ${STUDENT_FIELDS} }
+        items {
+          ${STUDENT_FIELDS}
+          classes { id name status }
+        }
         totalCount page limit
       }
     }`,
@@ -183,7 +202,7 @@ export async function fetchStudents(
 
 export async function fetchStudent(context: RequestContext, id: string) {
   return graphqlRequest<{
-    student: StudentRecord & { classes: ClassRecord[] };
+    student: Omit<StudentRecord, "classes"> & { classes: ClassRecord[] };
   }, { id: string }>(
     `query RosterStudent($id: ID!) {
       student(id: $id) {

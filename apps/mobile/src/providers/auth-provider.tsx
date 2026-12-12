@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -9,18 +10,22 @@ import {
 
 import {
   clearStoredTokens,
+  fetchMe,
   getStoredAccessToken,
   getStoredRefreshToken,
   logout,
   refreshTokens,
   storeTokens,
   type TokenPair,
+  type UserProfile,
 } from "../lib/api";
 
 type AuthContextValue = {
   accessToken: string | null;
+  user: UserProfile | null;
   isLoading: boolean;
   setSession: (tokens: TokenPair) => Promise<void>;
+  refreshUser: () => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -28,6 +33,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: PropsWithChildren) {
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -38,16 +44,23 @@ export function AuthProvider({ children }: PropsWithChildren) {
           getStoredAccessToken(),
           getStoredRefreshToken(),
         ]);
-        if (!storedRefreshToken) {
-          if (!cancelled) setAccessToken(storedAccessToken);
-          return;
+        let activeToken = storedAccessToken;
+        if (storedRefreshToken) {
+          const refreshed = await refreshTokens(storedRefreshToken);
+          await storeTokens(refreshed);
+          activeToken = refreshed.accessToken;
         }
-        const refreshed = await refreshTokens(storedRefreshToken);
-        await storeTokens(refreshed);
-        if (!cancelled) setAccessToken(refreshed.accessToken);
+        if (!cancelled) setAccessToken(activeToken);
+        if (activeToken) {
+          const me = await fetchMe(activeToken);
+          if (!cancelled) setUser(me);
+        }
       } catch {
         await clearStoredTokens();
-        if (!cancelled) setAccessToken(null);
+        if (!cancelled) {
+          setAccessToken(null);
+          setUser(null);
+        }
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -57,12 +70,33 @@ export function AuthProvider({ children }: PropsWithChildren) {
     };
   }, []);
 
-  const setSession = async (tokens: TokenPair) => {
+  useEffect(() => {
+    if (!accessToken) return;
+    let active = true;
+    void fetchMe(accessToken)
+      .then((me) => {
+        if (active) setUser(me);
+      })
+      .catch(() => {
+        // Handled per-screen on GraphQL requests.
+      });
+    return () => {
+      active = false;
+    };
+  }, [accessToken]);
+
+  const setSession = useCallback(async (tokens: TokenPair) => {
     await storeTokens(tokens);
     setAccessToken(tokens.accessToken);
-  };
+  }, []);
 
-  const signOut = async () => {
+  const refreshUser = useCallback(async () => {
+    if (!accessToken) return;
+    const me = await fetchMe(accessToken);
+    setUser(me);
+  }, [accessToken]);
+
+  const signOut = useCallback(async () => {
     const refreshToken = await getStoredRefreshToken();
     if (refreshToken) {
       try {
@@ -73,11 +107,19 @@ export function AuthProvider({ children }: PropsWithChildren) {
     }
     await clearStoredTokens();
     setAccessToken(null);
-  };
+    setUser(null);
+  }, []);
 
   const value = useMemo(
-    () => ({ accessToken, isLoading, setSession, signOut }),
-    [accessToken, isLoading],
+    () => ({
+      accessToken,
+      user: accessToken ? user : null,
+      isLoading,
+      setSession,
+      refreshUser,
+      signOut,
+    }),
+    [accessToken, user, isLoading, setSession, refreshUser, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

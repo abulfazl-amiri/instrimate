@@ -1,10 +1,12 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
+import { useLocale } from "next-intl";
+import { useEffect, useState } from "react";
 import { AuthProvider } from "@/lib/auth-context";
 
 export function Providers({ children }: Readonly<{ children: React.ReactNode }>) {
+  const locale = useLocale();
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -14,6 +16,11 @@ export function Providers({ children }: Readonly<{ children: React.ReactNode }>)
         },
       }),
   );
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "fa" ? "rtl" : "ltr";
+  }, [locale]);
 
   return (
     <QueryClientProvider client={queryClient}>

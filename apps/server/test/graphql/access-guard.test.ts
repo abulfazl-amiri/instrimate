@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import jwt from "jsonwebtoken";
+import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { createVerifiedUser, expectGqlError, expectGqlOk, gql, ME } from "../helpers/api.js";
@@ -23,6 +24,10 @@ function sign(payload: object, options: jwt.SignOptions = {}, secret = process.e
 }
 
 describe("public operations", () => {
+  it("answers the HTTP health check without a token", async () => {
+    await request(t.http).get("/api/v1/healthz").expect(200, { status: "ok" });
+  });
+
   it("answers health without a token", async () => {
     const data = expectGqlOk(await gql<{ health: string }>(t, "query { health }"));
     expect(data.health).toBe("ok");

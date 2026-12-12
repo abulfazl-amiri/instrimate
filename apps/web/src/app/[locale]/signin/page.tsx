@@ -55,13 +55,13 @@ export default function SigninPage() {
         footer={
           <div className="space-y-2">
             <p>
-              <Link className="font-medium text-indigo-700 underline" href={`/${locale}/forgot-password`}>
+              <Link className="font-medium text-secondary underline hover:text-on-secondary-fixed-variant" href={`/${locale}/forgot-password`}>
                 {t("forgotPassword")}
               </Link>
             </p>
             <p>
               {t("needAccount")}{" "}
-              <Link className="font-medium text-indigo-700 underline" href={`/${locale}/signup`}>
+              <Link className="font-medium text-secondary underline hover:text-on-secondary-fixed-variant" href={`/${locale}/signup`}>
                 {t("signupLink")}
               </Link>
             </p>

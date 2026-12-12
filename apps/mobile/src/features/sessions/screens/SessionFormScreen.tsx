@@ -58,7 +58,7 @@ function mergePickerValue(
 
 export default function SessionFormScreen() {
   const { accessToken } = useAuth();
-  const { locale, t, directionStyle, textStyle, writingDirectionStyle } =
+  const { locale, isRTL, t, directionStyle, textStyle, writingDirectionStyle } =
     useLocalization();
   const params = useLocalSearchParams<{ id: string }>();
   const classId = typeof params.id === "string" ? params.id : "";
@@ -156,7 +156,7 @@ export default function SessionFormScreen() {
       contentContainerStyle={[styles.container, directionStyle]}
     >
       <Pressable onPress={() => router.back()}>
-        <Text style={[styles.back, textStyle]}>← {t("back")}</Text>
+        <Text style={[styles.back, textStyle]}>{isRTL ? "→" : "←"} {t("back")}</Text>
       </Pressable>
       <Text style={[styles.title, textStyle]}>{t("createSession")}</Text>
 
@@ -308,24 +308,25 @@ export default function SessionFormScreen() {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    padding: theme.spacing.lg,
-    backgroundColor: theme.color.canvas,
+    padding: 20,
+    paddingBottom: 36,
+    backgroundColor: theme.color.surface,
   },
   back: {
-    color: theme.color.teal,
+    color: theme.color.secondary,
     fontSize: 14,
     fontWeight: "600",
-    marginBottom: theme.spacing.lg,
+    marginBottom: 18,
   },
   title: {
-    color: theme.color.navy,
-    fontSize: 28,
-    lineHeight: 36,
+    color: theme.color.onSurface,
+    fontSize: 26,
+    lineHeight: 34,
     fontWeight: "700",
-    marginBottom: theme.spacing.lg,
+    marginBottom: 20,
   },
   label: {
-    color: theme.color.body,
+    color: theme.color.onSurfaceVariant,
     fontSize: 13,
     fontWeight: "600",
     marginBottom: 6,
@@ -334,8 +335,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     flexWrap: "wrap",
-    gap: theme.spacing.sm,
-    marginBottom: theme.spacing.md,
+    gap: 10,
+    marginBottom: 16,
   },
   pickerField: {
     flex: 1,
@@ -344,13 +345,13 @@ const styles = StyleSheet.create({
     minHeight: 48,
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.color.white,
+    borderColor: theme.color.outlineVariant,
+    borderRadius: 12,
+    backgroundColor: theme.color.surfaceContainerLowest,
     paddingHorizontal: 14,
   },
   pickerValue: {
-    color: theme.color.navy,
+    color: theme.color.onSurface,
     fontSize: 14,
   },
   secondaryButton: {
@@ -358,89 +359,89 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.color.white,
+    borderColor: theme.color.outlineVariant,
+    borderRadius: 12,
+    backgroundColor: theme.color.surfaceContainerLowest,
     paddingHorizontal: 14,
-    marginBottom: theme.spacing.md,
+    marginBottom: 16,
   },
   secondaryButtonText: {
-    color: theme.color.tealDark,
+    color: theme.color.secondary,
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   link: {
-    color: theme.color.rose,
+    color: theme.color.error,
     fontSize: 12,
-    fontWeight: "700",
-    padding: theme.spacing.sm,
+    fontWeight: "600",
+    padding: 8,
   },
   input: {
     height: 48,
     borderWidth: 1,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.color.white,
+    borderColor: theme.color.outlineVariant,
+    borderRadius: 12,
+    backgroundColor: theme.color.surfaceContainerLowest,
     paddingHorizontal: 14,
-    marginBottom: theme.spacing.md,
-    color: theme.color.navy,
+    marginBottom: 16,
+    color: theme.color.onSurface,
   },
   statusRow: {
     flexDirection: "row",
-    gap: theme.spacing.sm,
-    marginBottom: theme.spacing.md,
+    gap: 8,
+    marginBottom: 16,
   },
   statusOption: {
     minHeight: 40,
     borderWidth: 1,
-    borderColor: theme.color.border,
+    borderColor: theme.color.outlineVariant,
     borderRadius: 999,
-    backgroundColor: theme.color.white,
+    backgroundColor: theme.color.surfaceContainerLowest,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 12,
+    paddingHorizontal: 13,
   },
   statusActive: {
-    borderColor: theme.color.teal,
-    backgroundColor: "#F0FDFA",
+    borderColor: theme.color.secondary,
+    backgroundColor: theme.color.secondaryContainer,
   },
   statusText: {
-    color: theme.color.body,
+    color: theme.color.onSurfaceVariant,
     fontSize: 12,
     fontWeight: "600",
   },
   statusTextActive: {
-    color: theme.color.tealDark,
+    color: theme.color.onSecondaryContainer,
   },
   iosPicker: {
     borderWidth: 1,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.lg,
-    backgroundColor: theme.color.white,
-    marginBottom: theme.spacing.md,
+    borderColor: theme.color.outlineVariant,
+    borderRadius: 14,
+    backgroundColor: theme.color.surfaceContainerLowest,
+    marginBottom: 16,
     overflow: "hidden",
   },
   saveButton: {
     minHeight: 48,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.color.teal,
+    borderRadius: 12,
+    backgroundColor: theme.color.primary,
     paddingHorizontal: 16,
-    marginTop: theme.spacing.md,
+    marginTop: 16,
   },
   saveButtonText: {
-    color: theme.color.white,
+    color: theme.color.onPrimary,
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   buttonDisabled: {
     opacity: 0.6,
   },
   error: {
-    color: theme.color.rose,
+    color: theme.color.error,
     fontSize: 14,
     lineHeight: 21,
-    marginTop: theme.spacing.sm,
+    marginTop: 8,
   },
 });
