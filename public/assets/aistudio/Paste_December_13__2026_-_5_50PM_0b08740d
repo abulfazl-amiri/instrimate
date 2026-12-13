@@ -1,0 +1,1431 @@
+<!-- Instrimate - SaaS Landing Page (Mobile) -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;color:#0b1c30;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'surface-container-high': '#dce9ff', 'secondary-container': '#86f2e4', 'secondary': '#006a61', 'primary-fixed-dim': '#bec6e0', 'on-secondary': '#ffffff', 'tertiary-fixed': '#6ffbbe', 'tertiary-fixed-dim': '#4edea3', 'on-surface-variant': '#45464d', 'on-primary': '#ffffff', 'primary-fixed': '#dae2fd', 'on-primary-fixed': '#131b2e', 'tertiary-container': '#002113', 'surface-container-low': '#eff4ff', 'outline-variant': '#c6c6cd', 'on-secondary-container': '#006f66', 'primary-container': '#131b2e', 'surface-variant': '#d3e4fe', 'on-background': '#0b1c30', 'on-primary-fixed-variant': '#3f465c', 'inverse-primary': '#bec6e0', 'on-tertiary-fixed-variant': '#005236', 'surface-container-lowest': '#ffffff', 'surface-container': '#e5eeff', 'on-secondary-fixed-variant': '#005049', 'background': '#f8f9ff', 'surface': '#f8f9ff', 'on-tertiary-fixed': '#002113', 'secondary-fixed': '#89f5e7', 'primary': '#000000', 'inverse-on-surface': '#eaf1ff', 'on-error': '#ffffff', 'surface-dim': '#cbdbf5', 'on-tertiary-container': '#009668', 'surface-bright': '#f8f9ff', 'on-surface': '#0b1c30', 'on-primary-container': '#7c839b', 'inverse-surface': '#213145', 'on-error-container': '#93000a', 'on-secondary-fixed': '#00201d', 'surface-container-highest': '#d3e4fe', 'error': '#ba1a1a', 'secondary-fixed-dim': '#6bd8cb', 'error-container': '#ffdad6', 'surface-tint': '#565e74', 'outline': '#76777d', 'on-tertiary': '#ffffff', 'tertiary': '#000000' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'space-lg': '1.5rem', 'space-xl': '2.5rem', 'gutter': '1.5rem', 'space-sm': '0.5rem', 'gutter-mobile': '1rem', 'margin-mobile': '1rem', 'margin': '2rem', 'space-xs': '0.25rem', 'space-md': '1rem' }, 'fontFamily': { 'headline-xl': ['Plus Jakarta Sans'], 'headline-sm': ['Plus Jakarta Sans'], 'display-lg-mobile': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'body-lg': ['Inter'], 'body-md': ['Inter'], 'body-sm': ['Inter'], 'label-sm': ['Inter'], 'label-md': ['Inter'], 'display-lg': ['Plus Jakarta Sans'], 'headline-xl-mobile': ['Plus Jakarta Sans'] }, 'fontSize': { 'headline-xl': ['2rem', { 'lineHeight': '2.5rem', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'headline-sm': ['1.125rem', { 'lineHeight': '1.625rem', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'display-lg-mobile': ['2.25rem', { 'lineHeight': '2.75rem', 'letterSpacing': '-0.025em', 'fontWeight': '700' }], 'headline-lg': ['1.5rem', { 'lineHeight': '2rem', 'letterSpacing': '-0.015em', 'fontWeight': '600' }], 'body-lg': ['1.125rem', { 'lineHeight': '1.75rem', 'letterSpacing': '-0.005em', 'fontWeight': '400' }], 'body-md': ['0.9375rem', { 'lineHeight': '1.5rem', 'letterSpacing': '0em', 'fontWeight': '400' }], 'body-sm': ['0.8125rem', { 'lineHeight': '1.25rem', 'letterSpacing': '0em', 'fontWeight': '400' }], 'label-sm': ['0.75rem', { 'lineHeight': '1rem', 'letterSpacing': '0.025em', 'fontWeight': '600' }], 'label-md': ['0.875rem', { 'lineHeight': '1.25rem', 'letterSpacing': '0.005em', 'fontWeight': '500' }], 'display-lg': ['3rem', { 'lineHeight': '3.5rem', 'letterSpacing': '-0.03em', 'fontWeight': '700' }], 'headline-xl-mobile': ['1.75rem', { 'lineHeight': '2.25rem', 'letterSpacing': '-0.015em', 'fontWeight': '600' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between"><a class="flex items-center gap-2.5 min-h-[44px] min-w-[44px] pr-2 focus:outline-none" data-path="overview" href="#"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk" alt="Instrimate Logo" class="w-7 h-7 object-contain inline-block flex-shrink-0"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-none">Instrimate</span><span class="font-label-sm text-[10px] tracking-wider uppercase text-on-surface-variant leading-tight mt-0.5">Calm EdTech</span></div></a><div class="flex items-center gap-1.5"><button class="min-h-[44px] min-w-[44px] px-2 flex items-center justify-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px] mr-1">translate</span><span class="font-label-sm text-label-sm">EN</span><span class="text-outline text-[11px] mx-1">/</span><span class="font-label-sm text-label-sm opacity-60">فا</span></button><a class="hidden sm:inline-flex min-h-[44px] px-3.5 items-center justify-center rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-neutral-800 transition-colors" data-path="get-started" href="#">Start Free</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full text-on-surface">
+<!-- 1. MOBILE HERO SECTION -->
+<section class="px-gutter-mobile pt-space-md pb-space-lg flex flex-col gap-space-md">
+<!-- Audience Badge -->
+<div class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-[15px]">spa</span>
+<span class="font-label-sm text-label-sm">For Private &amp; Language Center Teachers</span>
+</div>
+<!-- Main Headline & Subtitle -->
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile tracking-tight text-on-surface">
+        Replace scattered notebooks with one <span class="text-secondary italic font-semibold">calm</span> teaching workspace.
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Effortlessly manage classes, track attendance in 30 seconds, and keep student records organized in one serene place.
+      </p>
+</div>
+<!-- CTAs -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<a class="w-full min-h-[48px] rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-transform" href="#interactive-demo">
+<span>Get started free</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="w-full min-h-[48px] rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors" href="#interactive-demo">
+<span class="material-symbols-outlined text-[18px] text-secondary">play_circle</span>
+<span>Explore interactive demo</span>
+</a>
+</div>
+<!-- Trust Micro-copy -->
+<div class="flex items-center justify-center gap-2 text-center text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+<span>Free for individual educators • No credit card • English &amp; فارسی</span>
+</div>
+<!-- Interactive Live Attendance Card Mockup -->
+<div class="mt-space-sm bg-surface-container-lowest rounded-xl shadow-md p-space-md flex flex-col gap-space-md" id="interactive-demo">
+<!-- Card Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">school</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm leading-tight text-on-surface">Interchange 3</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px]">Room 4</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Today • 04:30 PM – 06:00 PM</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-headline-sm text-headline-sm text-secondary font-bold" id="attendanceRateText">80%</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Present rate</span>
+</div>
+</div>
+<!-- Quick Attendance List: 5 Students -->
+<div class="flex flex-col gap-space-xs" id="attendanceList">
+<!-- Student 1 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors" data-student="Farhad Rahimi">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[11px] flex items-center justify-center font-bold">FR</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Farhad Rahimi</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Dari / EN</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-full shadow-sm">
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed shadow-sm" onclick="setAttendance(this, 'P')" type="button">P</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'L')" type="button">L</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'A')" type="button">A</button>
+</div>
+</div>
+<!-- Student 2 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors" data-student="Maryam Sediqi">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[11px] flex items-center justify-center font-bold">MS</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Maryam Sediqi</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Pashto / EN</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-full shadow-sm">
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed shadow-sm" onclick="setAttendance(this, 'P')" type="button">P</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'L')" type="button">L</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'A')" type="button">A</button>
+</div>
+</div>
+<!-- Student 3 (Late) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors" data-student="Omid Karimi">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[11px] flex items-center justify-center font-bold">OK</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Omid Karimi</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Dari / EN</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-full shadow-sm">
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'P')" type="button">P</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-surface-container-high text-on-surface shadow-sm" onclick="setAttendance(this, 'L')" type="button">L</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'A')" type="button">A</button>
+</div>
+</div>
+<!-- Student 4 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors" data-student="Zahra Alizadeh">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[11px] flex items-center justify-center font-bold">ZA</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Zahra Alizadeh</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Dari / EN</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-full shadow-sm">
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed shadow-sm" onclick="setAttendance(this, 'P')" type="button">P</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'L')" type="button">L</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'A')" type="button">A</button>
+</div>
+</div>
+<!-- Student 5 (Absent) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors" data-student="Bilal Ahmad">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[11px] flex items-center justify-center font-bold">BA</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Bilal Ahmad</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Pashto / EN</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-full shadow-sm">
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'P')" type="button">P</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface" onclick="setAttendance(this, 'L')" type="button">L</button>
+<button class="attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-error-container text-on-error-container shadow-sm" onclick="setAttendance(this, 'A')" type="button">A</button>
+</div>
+</div>
+</div>
+<!-- Live Notification Banner & Save Button -->
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-[11px] text-secondary flex items-center gap-1" id="saveStatus">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+          Ready to save
+        </span>
+<button class="min-h-[38px] px-4 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" id="saveRollCallBtn" type="button">
+<span class="material-symbols-outlined text-[17px]">check</span>
+<span>Save Session</span>
+</button>
+</div>
+</div>
+<!-- Editorial Teacher Visual Card -->
+<div class="relative rounded-xl overflow-hidden shadow-sm mt-space-xs">
+<img class="w-full h-44 object-cover" data-alt="A focused female educator in an airy, minimalist Kabul classroom reviewing language learning materials with a warm smile, natural morning sunlight, clean wooden desk, muted teal notebook and smartphone, serene peaceful atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVbzheMXtgKI-PO4iFuf1i-AkUzmcCFZoRTB_jbmPPwktJPDwg8IE550w4h80v5EweXoaQ2rk-USP0GpYCgO1Kt2qRlbAn7hJTL6-cDeZ-rFBeWxZLeqMw3rvBhjJDxnljDI0Fen3MvSfq1AMnFObHki7jgiGDOhY8Pa_RG5Eut9-q1LbByiMcuh61sHFw4lNnvRR005U5nbBxVJIOCKT63F_K2N0PEC_dgrZSrZ4">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent flex items-end p-space-md">
+<p class="text-on-primary font-body-sm text-body-sm leading-snug">
+          "Teaching should be spent connecting with students, not wrestling with messy notebooks."
+        </p>
+</div>
+</div>
+</section>
+<!-- 2. VALUE PROPOSITIONS (Why Teachers Switch) -->
+<section class="px-gutter-mobile py-space-xl bg-surface-container-low flex flex-col gap-space-lg">
+<div class="flex flex-col gap-1 text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">The Shift</span>
+<h2 class="font-headline-lg text-headline-lg tracking-tight text-on-surface">Designed for calm transitions</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">See how simple classroom administration becomes when tools get out of your way.</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Transformation Card 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">content_paste_off</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">arrow_forward</span>
+<div class="w-9 h-9 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">search_check</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span>Rosters &amp; Student Lists</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-semibold">From:</strong> Loose paper rosters prone to tea spills and loss.<br>
+<strong class="text-secondary font-semibold">To:</strong> Clean, searchable digital class directories right in your pocket.
+          </p>
+</div>
+</div>
+<!-- Transformation Card 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">timer_off</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">arrow_forward</span>
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">touch_app</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span>Daily Attendance</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-semibold">From:</strong> 15 minutes of distracting name-calling each class.<br>
+<strong class="text-secondary font-semibold">To:</strong> 30-second fluid tap roll call that preserves classroom energy.
+          </p>
+</div>
+</div>
+<!-- Transformation Card 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">chat_error</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">arrow_forward</span>
+<div class="w-9 h-9 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">folder_managed</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span>Student History &amp; Context</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-semibold">From:</strong> Scattered WhatsApp notes, lost grades, and forgotten absences.<br>
+<strong class="text-secondary font-semibold">To:</strong> Instant comprehensive logs available during parent conversations.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. CORE FEATURES SECTION (Available Now vs Planned) -->
+<section class="px-gutter-mobile py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Purpose-Built Tools</span>
+<h2 class="font-headline-lg text-headline-lg tracking-tight text-on-surface">Everything essential, nothing redundant</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Carefully prioritized to keep you focused on teaching without software bloat.</p>
+</div>
+<!-- Feature Grid / Stack -->
+<div class="flex flex-col gap-space-sm">
+<!-- Feature 1: Available Now -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">view_agenda</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Class &amp; Batch Manager</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Organize morning, evening, and weekend batches. Assign schedules, capacity, and student levels effortlessly.</p>
+</div>
+<!-- Feature 2: Available Now -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">One-Tap Attendance Matrix</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Quick toggle for Present, Late, or Absent. Zero unnecessary popups or multi-step confirmation screens.</p>
+</div>
+<!-- Feature 3: Available Now -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Student Profile &amp; History</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Keep contact details, native language notes, attendance percentage, and behavior memos at your fingertips.</p>
+</div>
+<!-- Feature 4: Available Now -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Session &amp; Lesson Roadmap</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Map units, book chapters, and practice quizzes so you always remember exactly where you left off.</p>
+</div>
+<!-- Feature 5: Planned -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-2 opacity-95">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] font-semibold">Roadmap</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Shareable Parent Progress Cards</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Generate clean monthly WhatsApp-friendly report summaries with one tap. Zero manual report typing.</p>
+</div>
+<!-- Feature 6: Planned -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-2 opacity-95">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">cloud_sync</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] font-semibold">Roadmap</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Offline Classroom Sync</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Record attendance and session notes even with spotty basement or suburban internet. Auto-syncs when reconnected.</p>
+</div>
+</div>
+</section>
+<!-- 4. HOW IT WORKS (3 Simple Steps) -->
+<section class="px-gutter-mobile py-space-xl bg-surface-container-low flex flex-col gap-space-lg">
+<div class="flex flex-col gap-1 text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Effortless Flow</span>
+<h2 class="font-headline-lg text-headline-lg tracking-tight text-on-surface">Up and running in 3 minutes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No training manuals or long onboardings. Created for instant intuition.</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Step 1 -->
+<div class="flex items-start gap-space-md bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center shrink-0">1</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Create class &amp; add students</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Type or paste your student roster. Group them into levels or batch times in seconds.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-space-md bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary font-headline-sm text-headline-sm flex items-center justify-center shrink-0">2</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Open roll call &amp; single tap</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Before lecture starts or during pair work, tap each student's status without breaking class rhythm.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-space-md bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed font-headline-sm text-headline-sm flex items-center justify-center shrink-0">3</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Instant summaries &amp; records</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gain immediate access to monthly percentages, perfect for coordinator reviews and parent inquiries.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. BILINGUAL HIGHLIGHT (English + Dari / فارسی) -->
+<section class="px-gutter-mobile py-space-xl flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">translate</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Bilingual by Design</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">LTR + RTL</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Engineered specifically for international educators and language centers across Kabul, Herat, Mazar, and the global diaspora. Switch seamlessly between English and Persian/Dari with full right-to-left layout alignment.
+      </p>
+<!-- RTL Preview Demonstration Box -->
+<div class="p-space-md rounded-lg bg-surface-container-high flex flex-col gap-2 text-right" dir="rtl">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded bg-surface-container-lowest text-secondary font-bold">پیش‌نمایش فارسی</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">صنف الفبای انگلیسی (شعبه ۲)</span>
+</div>
+<p class="font-headline-sm text-[1.15rem] leading-relaxed text-on-surface font-semibold">
+          مدیریت صنف و حاضری بدون دغدغه و اتلاف وقت
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          «دیگر نیازی به کتابچه‌های کاغذی و محاسبات طولانی آخر ماه نیست. تنها با یک لمس، حاضری شاگردان را ثبت کنید.»
+        </p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+<span>Local calendar support &amp; Persian script typography</span>
+</div>
+</div>
+</section>
+<!-- 6. TRANSPARENT PRICING FOR TEACHERS -->
+<section class="px-gutter-mobile py-space-xl bg-surface-container-low flex flex-col gap-space-lg">
+<div class="flex flex-col gap-1 text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Fair &amp; Sustainable</span>
+<h2 class="font-headline-lg text-headline-lg tracking-tight text-on-surface">Honest pricing for educators</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Start free, upgrade only if your studio or private teaching expands.</p>
+</div>
+<!-- Pricing Cards Stack -->
+<div class="flex flex-col gap-space-md">
+<!-- Free Plan -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Free Tier</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Everything an individual teacher needs</p>
+</div>
+<span class="px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[11px] font-semibold">Active Free</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface font-bold">$0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ forever</span>
+</div>
+<div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Up to 4 active classes</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Up to 100 students total</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Fast one-tap daily roll call</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>English &amp; Dari / فارسی language modes</span>
+</div>
+</div>
+<button class="w-full min-h-[46px] rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm active:scale-98 transition-transform" type="button">
+          Start Teaching Free
+        </button>
+</div>
+<!-- Pro Plan (Planned) -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Pro Instructor</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">For full-time independent tutors &amp; studios</p>
+</div>
+<span class="px-2 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-[11px] font-semibold">Upcoming</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface font-bold">$1.99</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ month</span>
+</div>
+<div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Unlimited classes &amp; student roster</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Full offline synchronization</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Monthly PDF export &amp; parent cards</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Priority educator email support</span>
+</div>
+</div>
+<button class="w-full min-h-[46px] rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md cursor-not-allowed opacity-80" disabled="" type="button">
+          Notify Me When Pro Launches
+        </button>
+</div>
+</div>
+</section>
+<!-- 7. FOUNDER NOTE & STORY -->
+<section class="px-gutter-mobile py-space-xl flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Warm friendly headshot portrait of an educational founder and ESL instructor, natural soft ambient lighting, clean minimal background with calm teal undertones, confident and empathetic expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlV2qYQxPU2jgxSaNdsK_OowYuMhruuYCyVSAWHf_vVmfUuSwxtNiDQS3hIlTFyZ_HFzZf66xbt9sCuzeed4mLDpgjr6Od2bXRZIfnv-I3rX4BKC9FXbygtEZWCejV1qadrRkzHgosTPGUjZhZLhW1EfSrBbTLA3nqEqWWLk2O2kLNqI-zOLODu3ark1tcUmJwUpMvjpPoNBmW7wzB-pZ9VrKhemCQRz2lLvYG3Do">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">A Note From the Founder</h3>
+<span class="font-label-sm text-label-sm text-secondary">Former ESL Instructor</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<p>
+          "I spent seven years teaching English in private academies. Every semester was the same: ink-stained fingers, scribbled attendance ledgers, and twenty minutes lost at the start of every evening class just making sure everyone was accounted for."
+        </p>
+<p>
+          "Instrimate was built to do one thing exceptionally well: restore peace to a teacher's day. No hyperactive gamification, no unnecessary popups—just the calmest digital surface you'll ever use."
+        </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm text-on-surface">
+<span class="font-semibold">K. Ahmad</span>
+<span class="text-on-surface-variant">Lead Designer &amp; Teacher</span>
+</div>
+</div>
+</section>
+<!-- 8. FINAL MOBILE CTA -->
+<section class="px-gutter-mobile py-space-xl bg-surface-container-high flex flex-col gap-space-md text-center rounded-2xl mx-gutter-mobile mb-space-lg shadow-sm">
+<div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center mx-auto shadow-md">
+<span class="material-symbols-outlined text-[24px]">self_improvement</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile tracking-tight text-on-surface">
+        Ready for a calmer classroom?
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Join hundreds of tutors who have traded paper clutter for serene, confident teaching.
+      </p>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<button class="w-full min-h-[48px] rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md active:scale-98 transition-transform" type="button">
+<span>Get started free today</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Setup takes less than 60 seconds • Completely free</span>
+</div>
+</section>
+</div>
+<!-- Interactive Client-side Script for Demo Attendance Simulation -->
+<script>
+  function setAttendance(button, status) {
+    const parentContainer = button.closest('div');
+    const buttons = parentContainer.querySelectorAll('.attendance-btn');
+    
+    // Reset all buttons in this row
+    buttons.forEach(btn => {
+      btn.className = 'attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] text-on-surface-variant hover:text-on-surface';
+    });
+
+    // Apply active state according to status
+    if (status === 'P') {
+      button.className = 'attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed shadow-sm';
+    } else if (status === 'L') {
+      button.className = 'attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-surface-container-high text-on-surface shadow-sm';
+    } else if (status === 'A') {
+      button.className = 'attendance-btn px-2.5 py-1 rounded-full text-label-sm text-[11px] font-semibold bg-error-container text-on-error-container shadow-sm';
+    }
+
+    // Recalculate attendance rate
+    recalcAttendanceRate();
+  }
+
+  function recalcAttendanceRate() {
+    const list = document.getElementById('attendanceList');
+    if (!list) return;
+    const rows = list.querySelectorAll('[data-student]');
+    let presentCount = 0;
+    
+    rows.forEach(row => {
+      const activeP = row.querySelector('.bg-tertiary-fixed');
+      if (activeP) {
+        presentCount++;
+      }
+    });
+
+    const percentage = Math.round((presentCount / rows.length) * 100);
+    const rateElem = document.getElementById('attendanceRateText');
+    if (rateElem) {
+      rateElem.textContent = percentage + '%';
+    }
+
+    const statusElem = document.getElementById('saveStatus');
+    if (statusElem) {
+      statusElem.innerHTML = '<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span> Unsaved changes';
+    }
+  }
+
+  // Save session simulation
+  document.getElementById('saveRollCallBtn')?.addEventListener('click', function() {
+    const statusElem = document.getElementById('saveStatus');
+    if (statusElem) {
+      statusElem.innerHTML = '<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span> Saved just now';
+    }
+    this.classList.add('scale-95');
+    setTimeout(() => {
+      this.classList.remove('scale-95');
+    }, 150);
+  });
+</script><footer class="w-full px-gutter-mobile pt-space-xl pb-space-lg mt-auto bg-surface-container-low shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="max-w-md mx-auto flex flex-col gap-space-md"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk" alt="Instrimate Logo" class="w-7 h-7 object-contain inline-block flex-shrink-0"><span class="font-headline-sm text-headline-sm text-on-surface">Instrimate</span></div><div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm bg-surface-container rounded-full px-2.5 py-1"><span class="material-symbols-outlined text-[15px]">language</span><span>English (US)</span></div></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">The calmest tool a teacher owns. Built for independent educators, studio instructors, and academic tutors seeking effortless presence.</p><div class="flex flex-wrap items-center gap-x-space-md gap-y-space-xs font-label-sm text-label-sm text-on-surface-variant"><a class="min-h-[44px] inline-flex items-center hover:text-on-surface" data-path="features" href="#">Features</a><a class="min-h-[44px] inline-flex items-center hover:text-on-surface" data-path="pricing" href="#">Pricing</a><a class="min-h-[44px] inline-flex items-center hover:text-on-surface" data-path="privacy-policy" href="#">Privacy</a><a class="min-h-[44px] inline-flex items-center hover:text-on-surface" data-path="teacher-terms" href="#">Terms</a></div><div class="flex items-center justify-between pt-space-sm"><span class="font-label-sm text-[11px] text-outline">© 2025 Instrimate Inc.</span><span class="font-label-sm text-[11px] text-secondary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>Systems operational</span></div></div></footer></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-on-surface font-semibold"><div class="flex justify-around items-center h-16 px-gutter-mobile max-w-md mx-auto"><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] transition-colors text-on-surface font-semibold" data-path="overview" href="#"><span class="material-symbols-outlined text-[22px]">cottage</span><span class="font-label-sm text-[10px]">Home</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#"><span class="material-symbols-outlined text-[22px]">layers</span><span class="font-label-sm text-[10px]">Features</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#"><span class="material-symbols-outlined text-[22px]">local_offer</span><span class="font-label-sm text-[10px]">Plans</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="educator-reviews" href="#"><span class="material-symbols-outlined text-[22px]">chat_bubble</span><span class="font-label-sm text-[10px]">Stories</span></a></div></nav>
+
+
+
+
+
+</body></html>
+
+<!-- Instrimate - SaaS Landing Page (Desktop) -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'surface-container-high': '#dce9ff', 'secondary-container': '#86f2e4', 'secondary': '#006a61', 'primary-fixed-dim': '#bec6e0', 'on-secondary': '#ffffff', 'tertiary-fixed': '#6ffbbe', 'tertiary-fixed-dim': '#4edea3', 'on-surface-variant': '#45464d', 'on-primary': '#ffffff', 'primary-fixed': '#dae2fd', 'on-primary-fixed': '#131b2e', 'tertiary-container': '#002113', 'surface-container-low': '#eff4ff', 'outline-variant': '#c6c6cd', 'on-secondary-container': '#006f66', 'primary-container': '#131b2e', 'surface-variant': '#d3e4fe', 'on-background': '#0b1c30', 'on-primary-fixed-variant': '#3f465c', 'inverse-primary': '#bec6e0', 'on-tertiary-fixed-variant': '#005236', 'surface-container-lowest': '#ffffff', 'surface-container': '#e5eeff', 'on-secondary-fixed-variant': '#005049', 'background': '#f8f9ff', 'surface': '#f8f9ff', 'on-tertiary-fixed': '#002113', 'secondary-fixed': '#89f5e7', 'primary': '#000000', 'inverse-on-surface': '#eaf1ff', 'on-error': '#ffffff', 'surface-dim': '#cbdbf5', 'on-tertiary-container': '#009668', 'surface-bright': '#f8f9ff', 'on-surface': '#0b1c30', 'on-primary-container': '#7c839b', 'inverse-surface': '#213145', 'on-error-container': '#93000a', 'on-secondary-fixed': '#00201d', 'surface-container-highest': '#d3e4fe', 'error': '#ba1a1a', 'secondary-fixed-dim': '#6bd8cb', 'error-container': '#ffdad6', 'surface-tint': '#565e74', 'outline': '#76777d', 'on-tertiary': '#ffffff', 'tertiary': '#000000' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'space-lg': '1.5rem', 'space-xl': '2.5rem', 'gutter': '1.5rem', 'space-sm': '0.5rem', 'gutter-mobile': '1rem', 'margin-mobile': '1rem', 'margin': '2rem', 'space-xs': '0.25rem', 'space-md': '1rem' }, 'fontFamily': { 'headline-xl': ['Plus Jakarta Sans'], 'headline-sm': ['Plus Jakarta Sans'], 'display-lg-mobile': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'body-lg': ['Inter'], 'body-md': ['Inter'], 'body-sm': ['Inter'], 'label-sm': ['Inter'], 'label-md': ['Inter'], 'display-lg': ['Plus Jakarta Sans'], 'headline-xl-mobile': ['Plus Jakarta Sans'] }, 'fontSize': { 'headline-xl': ['2rem', { 'lineHeight': '2.5rem', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'headline-sm': ['1.125rem', { 'lineHeight': '1.625rem', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'display-lg-mobile': ['2.25rem', { 'lineHeight': '2.75rem', 'letterSpacing': '-0.025em', 'fontWeight': '700' }], 'headline-lg': ['1.5rem', { 'lineHeight': '2rem', 'letterSpacing': '-0.015em', 'fontWeight': '600' }], 'body-lg': ['1.125rem', { 'lineHeight': '1.75rem', 'letterSpacing': '-0.005em', 'fontWeight': '400' }], 'body-md': ['0.9375rem', { 'lineHeight': '1.5rem', 'letterSpacing': '0em', 'fontWeight': '400' }], 'body-sm': ['0.8125rem', { 'lineHeight': '1.25rem', 'letterSpacing': '0em', 'fontWeight': '400' }], 'label-sm': ['0.75rem', { 'lineHeight': '1rem', 'letterSpacing': '0.025em', 'fontWeight': '600' }], 'label-md': ['0.875rem', { 'lineHeight': '1.25rem', 'letterSpacing': '0.005em', 'fontWeight': '500' }], 'display-lg': ['3rem', { 'lineHeight': '3.5rem', 'letterSpacing': '-0.03em', 'fontWeight': '700' }], 'headline-xl-mobile': ['1.75rem', { 'lineHeight': '2.25rem', 'letterSpacing': '-0.015em', 'fontWeight': '600' }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(11,28,48,0.04)]"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk" alt="Instrimate Logo" class="w-8 h-8 object-contain inline-block shrink-0"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">Instrimate</span></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-on-surface font-semibold"><a aria-current="page" class="transition-colors text-on-surface font-semibold" data-path="features" href="#">Features</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="product-showcase" href="#">Product Showcase</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-story" href="#">About &amp; Story</a></nav><div class="flex items-center gap-space-sm"><div class="hidden sm:flex items-center bg-surface-container-low p-space-xs rounded-full"><button class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all" type="button">EN</button><button class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" type="button">فارسی</button></div><a class="px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="sign-in" href="#">Sign In</a><a class="h-10 px-space-md rounded-lg font-label-md text-label-md bg-primary-container text-surface-container-lowest hover:bg-inverse-surface transition-all flex items-center justify-center shadow-[0_1px_3px_rgba(15,23,42,0.08)]" data-path="get-started" href="#">Get Started Free</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- 1. HERO SECTION -->
+<section class="relative w-full max-w-[1440px] mx-auto px-margin flex flex-col items-center py-16">
+<!-- Ambient Teal Glow -->
+<div class="absolute top-12 w-96 h-96 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- Audience Pill Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-low shadow-sm mb-space-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Designed for independent &amp; tutoring center teachers</span>
+</div>
+<!-- Core Headline & Subtitle -->
+<h1 class="font-display-lg text-display-lg text-on-surface text-center max-w-4xl tracking-tight mb-space-md">
+      Replace scattered notebooks with one calm teaching workspace.
+    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-center max-w-2xl mb-space-lg leading-relaxed">
+      Instrimate gives independent and language center teachers an effortless way to manage classes, track daily attendance, and organize student progress in one clutter-free space.
+    </p>
+<!-- Dual CTAs -->
+<div class="flex flex-col sm:flex-row items-center gap-space-sm mb-space-md w-full justify-center">
+<a class="w-full sm:w-auto h-12 px-space-lg rounded-xl bg-primary-container text-on-primary hover:bg-inverse-surface transition-all flex items-center justify-center gap-space-xs shadow-md font-label-md text-label-md" href="#get-started">
+<span>Get started free</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto h-12 px-space-lg rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-sm transition-all flex items-center justify-center gap-space-xs font-label-md text-label-md" href="#interactive-showcase">
+<span class="material-symbols-outlined text-secondary text-[18px]">play_circle</span>
+<span>Explore interactive preview</span>
+</a>
+</div>
+<!-- Micro-trust note -->
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mb-space-xl">
+      Free for individual educators <span class="mx-1.5 opacity-40">•</span> No credit card required <span class="mx-1.5 opacity-40">•</span> English &amp; فارسی ready
+    </p>
+<!-- HERO VISUAL CENTERPIECE: Realistic Teacher Dashboard UI Mockup -->
+<div class="w-full max-w-5xl rounded-xl bg-surface-container-lowest overflow-hidden p-space-md sm:p-space-lg flex flex-col gap-space-md shadow-sm">
+<!-- Top Bar: Teacher Profile & Global Metrics -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-md bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface font-semibold font-headline-sm text-headline-sm">
+            AR
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Teacher Ahmad R.</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm">Active Session</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kabul English Center • Spring 2025 Term</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-sm w-full md:w-auto">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">4</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Batches</span>
+</div>
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">78</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Learners</span>
+</div>
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-secondary font-semibold">94%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Today's Rate</span>
+</div>
+</div>
+</div>
+<!-- Class Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Class 1 (Current Active) -->
+<div class="p-space-md rounded-lg bg-surface-container-low shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary font-medium uppercase tracking-wider">Now In Session</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5">Interchange 3 - Group A</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">MWF • 4:00 PM - 5:30 PM (Room 204)</p>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Curriculum Progress</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Unit 8 of 16 (68%)</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 68%;"></div>
+</div>
+</div>
+</div>
+<!-- Class 2 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Next • 5:45 PM</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5">TOEFL Prep Intensive</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">T/Th • 5:45 PM - 7:15 PM (Lab B)</p>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Curriculum Progress</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Speaking Section (45%)</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-on-surface-variant rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+<!-- Class 3 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Daily • 2:00 PM</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5">Kids Starter - Group B</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sat-Thu • 2:00 PM - 3:15 PM (Hall 1)</p>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Curriculum Progress</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Alphabet &amp; Phonics (82%)</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Attendance Interactive Matrix Mockup -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-xs">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Daily Attendance: Interchange 3 - Group A</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Wednesday Session • Lesson 24: "Passive Voice in Media"</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm hover:bg-surface-container-high transition-colors" type="button">
+              Mark All Present
+            </button>
+<button class="px-space-md py-1.5 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm shadow-sm hover:bg-on-secondary-container transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>1-Tap Commit</span>
+</button>
+</div>
+</div>
+<!-- Student Attendance Rows -->
+<div class="flex flex-col gap-1.5">
+<!-- Student 1: Farhad -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-label-md text-label-md text-on-surface shrink-0">
+                FA
+              </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-medium truncate">Farhad Alizadeh</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Dari &amp; Pashto • 96% Term Attendance</p>
+</div>
+</div>
+<!-- Segmented 3-Way Pill -->
+<div class="inline-flex p-0.5 rounded-full bg-surface-container-low shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold shadow-xs">Present</span>
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Late</span>
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Absent</span>
+</div>
+</div>
+<!-- Student 2: Maryam -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-label-md text-label-md text-on-surface shrink-0">
+                MH
+              </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-medium truncate">Maryam Habibi</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Dari • Homework Submitted (Score: 10/10)</p>
+</div>
+</div>
+<div class="inline-flex p-0.5 rounded-full bg-surface-container-low shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold shadow-xs">Present</span>
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Late</span>
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Absent</span>
+</div>
+</div>
+<!-- Student 3: Zahra -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-label-md text-label-md text-on-surface shrink-0">
+                ZK
+              </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-medium truncate">Zahra Karimi</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Dari • Arrived 15m late (Exam makeup pending)</p>
+</div>
+</div>
+<div class="inline-flex p-0.5 rounded-full bg-surface-container-low shrink-0">
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Present</span>
+<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold shadow-xs">Late (15m)</span>
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Absent</span>
+</div>
+</div>
+<!-- Student 4: Omid -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-label-md text-label-md text-on-surface shrink-0">
+                ON
+              </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-medium truncate">Omid Nawabi</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pashto • Parent notified via SMS</p>
+</div>
+</div>
+<div class="inline-flex p-0.5 rounded-full bg-surface-container-low shrink-0">
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Present</span>
+<span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm opacity-60">Late</span>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold shadow-xs">Excused</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. TRUST / VALUE PROPOSITION: The Problems Instrimate Solves -->
+<section class="w-full bg-surface-container-low py-16">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="text-center max-w-3xl mx-auto mb-space-xl">
+<span class="font-label-md text-label-md text-secondary font-semibold uppercase tracking-wider">Calm Productivity</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-space-xs font-semibold">
+          Teaching is demanding. Organizing your classes shouldn't be.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+          Built specifically around the practical daily realities of educational centers, tutoring clinics, and independent language tutors.
+        </p>
+</div>
+<!-- 4 Problem-Solution Comparison Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+<p class="font-label-sm text-label-sm text-error font-medium line-through mb-1">Scattered paper notebooks</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">One permanent roster</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Ditch dog-eared registers. Instant searchable rosters keep contact details, batch histories, and enrollment dates permanently synchronized.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Zero lost pages</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[22px]">timer</span>
+</div>
+<p class="font-label-sm text-label-sm text-error font-medium line-through mb-1">Tedious attendance tallying</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">30-second rapid marks</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              No manual tick marks or spreadsheet formulas. Automated monthly percentages compute continuously in the background as you teach.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Real-time percentages</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[22px]">contacts</span>
+</div>
+<p class="font-label-sm text-label-sm text-error font-medium line-through mb-1">Losing student contact notes</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Holistic student cards</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Store guardian phone numbers, specific pronunciation hurdles, and payment or tuition slips safely in one private card.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Parent contact in 1-tap</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[22px]">summarize</span>
+</div>
+<p class="font-label-sm text-label-sm text-error font-medium line-through mb-1">Stressful center reporting</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Instant sheet exports</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Hand clean attendance and exam summaries straight to your academic director or center supervisor without hours of weekend prep.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Director-ready logs</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. CORE FEATURES -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-16" id="features">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<span class="font-label-md text-label-md text-secondary font-semibold uppercase tracking-wider">Features</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-space-xs font-semibold">Everything needed to guide your learners</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Carefully proportioned capabilities designed to preserve your energy for teaching, not software troubleshooting.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Feature 1 (Available) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">class</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Unified Class Management</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Separate morning institute batches from evening private tutorials. Schedule room numbers, days, and lesson cadences with zero overlap.
+          </p>
+</div>
+
+</div>
+<!-- Feature 2 (Available) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">how_to_reg</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Rapid Daily Attendance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Mark an entire hall of 30 learners in under 40 seconds. Supports one-tap 'Mark All Present' and instant granular toggling for lates and leaves.
+          </p>
+</div>
+
+</div>
+<!-- Feature 3 (Available) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">person_pin</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Student Roster &amp; Profiles</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Record personal goals, guardian WhatsApp numbers, and unique academic notes. Never forget which student needs speaking encouragement.
+          </p>
+</div>
+
+</div>
+<!-- Feature 4 (Available) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">route</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">Available Now</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Sessions &amp; Course Roadmaps</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Maintain unit progression checkpoints. Keep track of textbook chapters, assignment due dates, and mid-term exam schedules across months.
+          </p>
+</div>
+
+</div>
+<!-- Feature 5 (Planned) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">Planned • Pro</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Automated Progress Reports</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Generate polished, one-click PDF cards for parents and center managers. Share directly to WhatsApp or Telegram with zero design formatting.
+          </p>
+</div>
+
+</div>
+<!-- Feature 6 (Planned) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">wifi_off</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">Planned • Pro</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Offline Synchronization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Teach without stress when center Wi-Fi drops or mobile cellular coverage fluctuates. Data queues locally and pushes when back online.
+          </p>
+</div>
+
+</div>
+</div>
+</section>
+<!-- 4. HOW IT WORKS: Simple 3-step teacher workflow -->
+<section class="w-full bg-surface-container-low py-16" id="how-it-works">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-md text-label-md text-secondary font-semibold uppercase tracking-wider">Effortless Flow</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-space-xs font-semibold">
+          From classroom bell to completed log in three calm steps.
+        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Step 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm relative flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-semibold mb-space-md">
+              1
+            </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Set up classes in 2 minutes</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Enter your center name, room slot, and paste your student names straight from an Excel roster, message thread, or paper list.
+            </p>
+</div>
+
+</div>
+<!-- Step 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm relative flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center font-headline-sm text-headline-sm font-semibold mb-space-md">
+              2
+            </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Conduct session &amp; tap attendance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Open your mobile phone or laptop. Tap through roll-call in seconds, make quick notes for absent students, and commit with one tap.
+            </p>
+</div>
+
+</div>
+<!-- Step 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm relative flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-semibold mb-space-md">
+              3
+            </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">Stay calm &amp; keep everyone informed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Automatic percentages give you, center supervisors, and curious parents total clarity throughout the semester without extra tallying.
+            </p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+<!-- 5. PRODUCT SHOWCASE: Expanded Teacher Workspace Preview -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-16" id="interactive-showcase">
+<div class="text-center max-w-2xl mx-auto mb-space-lg">
+<span class="font-label-md text-label-md text-secondary font-semibold uppercase tracking-wider">Product Showcase</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-space-xs font-semibold">An interface that respects your attention</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+        No flashing badges, no gamification tokens. Just clean educational tools built with generous space and intentional typography.
+      </p>
+</div>
+<!-- Interactive View Container -->
+<div class="w-full rounded-xl bg-surface-container-lowest overflow-hidden p-space-md sm:p-space-xl flex flex-col gap-space-lg shadow-sm">
+<!-- Showcase Navigation Tabs -->
+<div class="flex items-center justify-center gap-space-xs p-1 rounded-full bg-surface-container-low w-fit mx-auto">
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm font-semibold" type="button">
+          Daily Attendance Matrix
+        </button>
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          Student Detail Profile
+        </button>
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          Course Syllabus Tracker
+        </button>
+</div>
+<!-- Rich UI Split Panel View -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left: Class Detail and Active Student Focus (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-secondary font-semibold">Focused Student Record</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">Enrolled • Paid</span>
+</div>
+<div class="flex items-start gap-space-md mb-space-md">
+<div class="w-14 h-14 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-headline-lg text-headline-lg font-semibold shrink-0">
+                MK
+              </div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold">Maryam Khaliq</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Class: Interchange 3 - Group A • Student ID: #2025-084</p>
+<div class="flex items-center gap-space-md mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">📞 +93 79 123 4567</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">92% Term Attendance</span>
+</div>
+</div>
+</div>
+<!-- Notes Section with Calm Micro-interaction feel -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold uppercase tracking-wider">Teacher Observation Note</span>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                "Exemplary essay organization on Unit 4 writing task. Recommend assigning extra listening practice exercises for rapid connected speech accents."
+              </p>
+<span class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Logged yesterday after afternoon lab</span>
+</div>
+</div>
+<!-- Attendance Trend mini-chart preview -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Attendance Log • Last 8 Weeks</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Consistent Record</span>
+</div>
+<!-- Simple clean visual inline SVG trend bar -->
+<div class="flex items-end gap-2 h-16 pt-2">
+<div class="flex-1 bg-secondary-container rounded-t h-full"></div>
+<div class="flex-1 bg-secondary-container rounded-t h-full"></div>
+<div class="flex-1 bg-secondary-container rounded-t h-full"></div>
+<div class="flex-1 bg-secondary-container rounded-t h-4/5"></div>
+<div class="flex-1 bg-secondary-container rounded-t h-full"></div>
+<div class="flex-1 bg-secondary-container rounded-t h-full"></div>
+<div class="flex-1 bg-amber-200 rounded-t h-3/5"></div>
+<div class="flex-1 bg-secondary-container rounded-t h-full"></div>
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span>Wk 1</span>
+<span>Wk 4</span>
+<span>Wk 8 (Current)</span>
+</div>
+</div>
+</div>
+<!-- Right: Syllabus Progression Timeline (5 cols) -->
+<div class="lg:col-span-5 p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-md">
+<div class="flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Course Syllabus Roadmap</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">16 Units Total</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface">Unit 1-6: Foundations</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Done</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface">Unit 7: Past Perfect Tense</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Done</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[20px]">play_circle</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Unit 8: Passive Voice in Media</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">In Progress</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between opacity-60">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">radio_button_unchecked</span>
+<span class="font-label-md text-label-md text-on-surface">Unit 9: Conditional Modals</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Scheduled</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between opacity-60">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">event</span>
+<span class="font-label-md text-label-md text-on-surface">Mid-Term Assessment</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Week 10</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. BILINGUAL & RTL / LTR FIRST-CLASS SUPPORT -->
+<section class="w-full bg-surface-container-low py-16">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Left Explanatory Text (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-lowest shadow-sm w-fit">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Bilingual by Origin</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold leading-tight">
+            Built for Afghan and regional classrooms with authentic Persian (فارسی) support.
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Unlike Western-centric tools with clumsy Google-translated RTL interfaces, Instrimate treats Persian (Dari / فارسی) as a first-class language. The entire layout, numerical systems, and attendance matrices flow naturally right-to-left.
+          </p>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-secondary text-[20px]">format_textdirection_r_to_l</span>
+<span>Full native RTL visual flow &amp; Persian typography</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-secondary text-[20px]">language</span>
+<span>1-tap instant toggle between English and فارسی</span>
+</div>
+</div>
+</div>
+<!-- Right Side-by-side Dual Cards (7 cols) -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- English Interface Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">English (LTR)</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Active</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Class Attendance Sheet</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Interchange Level 2 • Room 102</p>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">Bilal Noori</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Present</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">Zubair Wardak</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Present</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm text-on-surface-variant font-label-sm text-label-sm">
+              Standard Western Latin orientation
+            </div>
+</div>
+<!-- Persian / Dari Interface Card (Authentic RTL) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between text-right" dir="rtl">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">فارسی دری (RTL)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm">فعال</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">حاضری صنفی و راپور روزانه</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">سطح پیشرفته انترچنج • اتاق شماره ۱۰۲</p>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">بلال نوری</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">حاضر</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">زبیر وردک</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">حاضر</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm text-on-surface-variant font-label-sm text-label-sm">
+              طراحی راست‌به‌چپ ویژه مراکز آموزشی
+            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. TRANSPARENT, HONEST PRICING -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-16" id="pricing">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-md text-label-md text-secondary font-semibold uppercase tracking-wider">Transparent &amp; Accessible</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-space-xs font-semibold">
+        Affordable by design for working educators.
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+        No predatory trials, no surprise credit card renewals. We keep our overhead low to keep this tool accessible to every teacher worldwide.
+      </p>
+</div>
+<!-- Pricing Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg max-w-4xl mx-auto items-stretch">
+<!-- Tier 1: Free Forever -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-space-md">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold">Free Tier</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ideal for independent tutors &amp; single-center teachers</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Free Forever</span>
+</div>
+<div class="flex items-baseline gap-1 mb-space-lg">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">$0</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ month forever</span>
+</div>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Up to 3 active teaching batches</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Up to 90 students total roster</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Rapid daily attendance tracking</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Syllabus progress logging</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Basic CSV attendance export</span>
+</div>
+</div>
+</div>
+<div>
+<a class="w-full h-12 rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md font-semibold flex items-center justify-center" href="#get-started">
+            Start Teaching for Free
+          </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-2">Zero payment details requested</p>
+</div>
+</div>
+<!-- Tier 2: Pro Tier -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/30 rounded-bl-full pointer-events-none"></div>
+<div>
+<div class="flex justify-between items-start mb-space-md">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold">Pro Tier</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">For full-time institute faculty &amp; language academies</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Planned Release</span>
+</div>
+<div class="flex items-baseline gap-1 mb-space-lg">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">$2.99</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ month</span>
+</div>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span><strong>Unlimited</strong> active classes &amp; students</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Printable Parent Progress Cards (PDF &amp; PNG)</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Term attendance analytics &amp; trend reports</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Offline synchronization (No internet required)</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+<span>Custom institute branded report headers</span>
+</div>
+</div>
+</div>
+<div>
+<a class="w-full h-12 rounded-xl bg-primary-container text-on-primary hover:bg-inverse-surface transition-colors font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs shadow-sm" href="#pro-waitlist">
+<span>Join Pro Waitlist</span>
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-2">Locked lifetime pricing for early adopters</p>
+</div>
+</div>
+</div>
+<!-- Clarification Badge -->
+<div class="mt-space-lg flex items-center justify-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>Strictly no hidden fees, no credit cards required, and zero forced auto-renewals.</span>
+</div>
+</section>
+<!-- 8. FOUNDER STORY -->
+<section class="w-full bg-surface-container-low py-16" id="about-story">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="max-w-4xl mx-auto p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-xl items-center">
+<!-- Visual Portrait Placeholder -->
+<div class="w-36 h-36 rounded-2xl bg-surface-container-high overflow-hidden shrink-0 shadow-sm flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Warm and authentic portrait of Ahmad, an ESL instructor and founder, standing thoughtfully by a clean whiteboard in a quiet modern classroom, wearing a minimal knit sweater, soft daylight, muted teal and deep navy accents in background, tranquil atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTdbK2YK5m2pi9GHAJv2YodmvIsbK19Kr0S-0OAmdx7TX2YSNADj6uVP-Ci49wCa3pdJV1WuM38LppBJpwxi3eklWYRQGIdEWC6Un3P5H2sggivrO7i85VoUU_GdrVKmoTExnOm_rfxd6eNTZIb78AT1XwYqwSg7XaJvLjOH13mzibpAgXKBCzml0nu-LIavpINKoq2Y4UsHPaR8GluJU-OAch0Qw0EzD0cqHuWfk">
+</div>
+<!-- Narrative Content -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-secondary font-semibold uppercase tracking-wider">The Story Behind Instrimate</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold">
+            Built by an English Teacher in Kabul
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            "After years of managing six back-to-back classes with torn paper attendance books and chaotic WhatsApp parent groups, Instrimate was born out of pure necessity. Modern software is often bloated with gamified badges and complicated analytics that make teachers feel more tired, not less."
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            "Instrimate is built to give educators the calm dignity, precision, and organization they deserve so they can focus on their students."
+          </p>
+<div class="pt-space-xs flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Ahmad S.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">— Founder &amp; ESL Instructor</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. FINAL CALL TO ACTION (High-Contrast Navy Card) -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-16" id="get-started">
+<div class="rounded-xl bg-primary-container text-on-primary p-space-xl flex flex-col items-center text-center relative overflow-hidden">
+<!-- Background Ambient Ring -->
+<div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-secondary/15 blur-3xl pointer-events-none"></div>
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-lowest/10 backdrop-blur-md mb-space-md">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-surface-container-low font-medium">Ready in under two minutes</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-surface-container-lowest max-w-2xl font-bold tracking-tight mb-space-sm">
+        Bring calm to your next teaching session.
+      </h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-xl mb-space-lg leading-relaxed">
+        Join independent tutors and academy teachers who have retired their paper registers for a tranquil digital workspace.
+      </p>
+<!-- Quick Signup Form -->
+<form class="w-full max-w-md flex flex-col sm:flex-row gap-space-xs mb-space-md" id="signup-form">
+<input class="h-12 px-space-md rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 outline-none focus:ring-2 focus:ring-secondary-container flex-1 text-body-md font-body-md shadow-inner" placeholder="Enter your email address" required="" type="email">
+<button class="h-12 px-space-lg rounded-xl bg-secondary text-on-secondary hover:bg-on-secondary-container transition-all font-label-md text-label-md font-semibold shadow-md flex items-center justify-center gap-space-xs shrink-0" type="submit">
+<span>Get Started Free</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">
+        No credit card needed • Free forever tier available • Switch between English &amp; فارسی anytime
+      </p>
+</div>
+</section>
+</div>
+<script>
+  // Micro-interaction for quick signup form simulation
+  document.getElementById('signup-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> <span>Preparing workspace...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span> <span>Workspace Ready!</span>';
+        btn.classList.remove('bg-secondary');
+        btn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+      }, 700);
+    }
+  });
+</script></main><footer class="w-full bg-surface-container-low"><div class="max-w-[1440px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg mb-space-xl"><div class="md:col-span-5 flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBYsiRvhEe6U-WTB5CM4UdI_6-v32NeTevWoFH4DpFr80iiHJI6e0Cxf9r8Nvjvalg4VKwYzR6jCDrjup2RAZHyNQd2ECYpSjo3TlIxIbJJidPRrMbsQoPxOKuek_xdsjklEfHkBySmQIeD03NOsFgI3qHrx5cVX2p47y3KVbfMFwiseeJrMDK8EwG9aEP1_Mfy1aefFFu7K2WTgCB3H1DY1joqi841w1iBS9MDGQk" alt="Instrimate Logo" class="w-8 h-8 object-contain inline-block shrink-0"><span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Instrimate</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">The calmest tool a teacher owns. Built for independent educators and language institutions navigating full teaching schedules with tranquil ease.</p></div><div class="md:col-span-2 flex flex-col gap-space-sm"><h4 class="font-label-md text-label-md text-on-surface font-semibold">Product</h4><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How It Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="product-showcase" href="#">Showcase</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a></div><div class="md:col-span-2 flex flex-col gap-space-sm"><h4 class="font-label-md text-label-md text-on-surface font-semibold">Company</h4><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-story" href="#">About &amp; Story</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="manifesto" href="#">Pedagogy First</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></div><div class="md:col-span-3 flex flex-col gap-space-sm"><h4 class="font-label-md text-label-md text-on-surface font-semibold">Locale &amp; Language</h4><p class="font-body-sm text-body-sm text-on-surface-variant">Switch interface localization seamlessly.</p><div class="inline-flex items-center bg-surface-container-highest p-space-xs rounded-full w-fit"><button class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-[0_1px_2px_rgba(0,0,0,0.04)]" type="button">English (US)</button><button class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">فارسی (دری)</button></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Instrimate Technologies Inc. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="security" href="#">Security</a></div></div></div></footer>
+
+
+
+
+
+
+
+
+
+</body></html>

@@ -76,6 +76,18 @@ POST /api/v1/auth/confirm-password
 `retryAfterSeconds` is the remaining resend cooldown. The response also
 includes the standard `Retry-After` header while a cooldown is active.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:3028b3bd40dede3f348000d327337cd21fabaeb940f87a0173e56e1658ecc863 -->
+
+### Pro waitlist
+
+`POST /api/v1/waitlist` accepts a JSON body with an `email` field and requires no
+account. It returns `204 No Content` after storing the address in PostgreSQL or
+if it is already registered. Invalid email addresses return `422`.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 ### Users
 
 Available GraphQL operations include:
