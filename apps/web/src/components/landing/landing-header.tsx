@@ -102,7 +102,7 @@ export function LandingHeader() {
           {isAuthenticated ? (
             <Link
               href={`/${locale}/home`}
-              className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-primary-container px-4 text-sm font-semibold whitespace-nowrap text-on-primary transition-colors hover:bg-inverse-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+              className="hidden h-10 shrink-0 items-center justify-center rounded-lg bg-primary-container px-4 text-sm font-semibold whitespace-nowrap text-on-primary transition-colors hover:bg-inverse-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:inline-flex"
             >
               {t("openWorkspace")}
             </Link>
@@ -116,7 +116,7 @@ export function LandingHeader() {
               </Link>
               <Link
                 href={`/${locale}/signup`}
-                className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-primary-container px-3.5 text-sm font-semibold whitespace-nowrap text-on-primary shadow-xs transition-colors hover:bg-inverse-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:px-4"
+                className="hidden h-10 shrink-0 items-center justify-center rounded-lg bg-primary-container px-3.5 text-sm font-semibold whitespace-nowrap text-on-primary shadow-xs transition-colors hover:bg-inverse-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:inline-flex sm:px-4"
               >
                 {t("getStarted")}
               </Link>
@@ -150,8 +150,8 @@ export function LandingHeader() {
             ))}
           </nav>
 
-          {!isAuthenticated ? (
-            <div className="mt-3 flex flex-col gap-2 border-t border-outline-variant/20 pt-3 sm:hidden">
+          <div className="mt-3 flex flex-col gap-2 border-t border-outline-variant/20 pt-3 sm:hidden">
+            {!isAuthenticated ? (
               <Link
                 href={`/${locale}/signin`}
                 onClick={() => setMobileMenuOpen(false)}
@@ -159,15 +159,15 @@ export function LandingHeader() {
               >
                 {t("signIn")}
               </Link>
-              <Link
-                href={`/${locale}/signup`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-11 items-center justify-center rounded-lg bg-primary-container px-4 text-sm font-semibold text-on-primary"
-              >
-                {t("getStarted")}
-              </Link>
-            </div>
-          ) : null}
+            ) : null}
+            <Link
+              href={`/${locale}/${isAuthenticated ? "home" : "signup"}`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary-container px-4 text-sm font-semibold text-on-primary"
+            >
+              {isAuthenticated ? t("openWorkspace") : t("getStarted")}
+            </Link>
+          </div>
         </div>
       ) : null}
     </header>

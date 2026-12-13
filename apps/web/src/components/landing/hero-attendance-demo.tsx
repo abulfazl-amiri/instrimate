@@ -76,7 +76,7 @@ export function HeroAttendanceDemo() {
     <section className="relative mx-auto flex w-full max-w-7xl flex-col items-center px-4 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-6 -z-10 h-80 w-80 rounded-full bg-secondary-container/25 blur-3xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute top-6 -z-10 h-80 w-80 max-w-full rounded-full bg-secondary-container/25 blur-3xl sm:h-96 sm:w-96"
       />
 
       <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-secondary/15 bg-surface-container-low px-4 py-1.5 text-xs font-semibold text-on-surface-variant shadow-xs sm:text-sm">

@@ -318,21 +318,39 @@ export function PricingSection() {
   const t = useTranslations("Landing");
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [waitlistEmail, setWaitlistEmail] = useState("");
+  const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
   const [waitlistJoined, setWaitlistJoined] = useState(false);
   const [waitlistError, setWaitlistError] = useState<string | null>(null);
 
   const freeFeatures = ["f1", "f2", "f3", "f4", "f5"] as const;
   const proFeatures = ["f1", "f2", "f3", "f4", "f5"] as const;
 
-  const handleWaitlistSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleWaitlistSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (waitlistSubmitting) return;
     const trimmed = waitlistEmail.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setWaitlistError(t("ctaEmailError"));
       return;
     }
     setWaitlistError(null);
-    setWaitlistJoined(true);
+    setWaitlistSubmitting(true);
+    try {
+      const response = await fetch("/api/v1/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed }),
+      });
+      if (response.status === 204) {
+        setWaitlistJoined(true);
+      } else {
+        setWaitlistError(t(response.status === 422 ? "ctaEmailError" : "pricingPro.waitlistError"));
+      }
+    } catch {
+      setWaitlistError(t("pricingPro.waitlistError"));
+    } finally {
+      setWaitlistSubmitting(false);
+    }
   };
 
   return (
@@ -445,6 +463,7 @@ export function PricingSection() {
                 <div className="flex gap-2">
                   <input
                     type="email"
+                    disabled={waitlistSubmitting}
                     value={waitlistEmail}
                     onChange={(event) => setWaitlistEmail(event.target.value)}
                     placeholder={t("pricingPro.waitlistPlaceholder")}
@@ -452,13 +471,14 @@ export function PricingSection() {
                   />
                   <button
                     type="submit"
-                    className="h-11 shrink-0 rounded-xl bg-primary-container px-4 text-xs font-semibold whitespace-nowrap text-on-primary transition-colors hover:bg-inverse-surface"
+                    disabled={waitlistSubmitting}
+                    className="h-11 shrink-0 rounded-xl bg-primary-container px-4 text-xs font-semibold whitespace-nowrap text-on-primary transition-colors hover:bg-inverse-surface disabled:opacity-60"
                   >
                     {t("pricingPro.waitlistSubmit")}
                   </button>
                 </div>
                 {waitlistError ? (
-                  <p className="text-xs font-medium text-error">{waitlistError}</p>
+                  <p role="alert" className="text-xs font-medium text-error">{waitlistError}</p>
                 ) : null}
               </form>
             ) : (

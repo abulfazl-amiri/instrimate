@@ -230,6 +230,7 @@
       "cta": "Join Pro Waitlist",
       "waitlistPlaceholder": "teacher@academy.org",
       "waitlistSubmit": "Notify Me",
+      "waitlistError": "We couldn’t add you to the waitlist. Please try again.",
       "waitlistSuccess": "You are on the early-access Pro notification list.",
       "footnote": "Early adopter pricing locked when Pro launches"
     },

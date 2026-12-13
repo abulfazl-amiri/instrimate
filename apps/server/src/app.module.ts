@@ -16,6 +16,7 @@ import { EnrollmentsModule } from "./features/enrollments/enrollments.module.js"
 import { StudentsModule } from "./features/students/students.module.js";
 import { TeacherDashboardModule } from "./features/teacher-dashboard/teacher-dashboard.module.js";
 import { UsersModule } from "./features/users/users.module.js";
+import { WaitlistController } from "./features/waitlist/waitlist.controller.js";
 
 @Module({
   imports: [
@@ -36,7 +37,7 @@ import { UsersModule } from "./features/users/users.module.js";
     EnrollmentsModule,
     TeacherDashboardModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, WaitlistController],
   providers: [AppResolver],
 })
 export default class AppModule {}
