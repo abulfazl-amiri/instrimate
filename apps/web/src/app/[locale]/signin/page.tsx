@@ -15,7 +15,7 @@ import {
   RedirectAuthenticated,
   SubmitButton,
 } from "@/components/auth-ui";
-import { authRequest } from "@/lib/auth-api";
+import { AuthApiError, authRequest } from "@/lib/auth-api";
 import { useAuth } from "@/lib/auth-context";
 
 type SigninInput = { email: string; password: string };
@@ -40,6 +40,17 @@ export default function SigninPage() {
   } = useForm<SigninInput>({ resolver: zodResolver(schema) });
   const signin = useMutation({
     mutationFn: (input: SigninInput) => authRequest<{ token: string }>("signin", input),
+    onError: (error, input) => {
+      if (
+        error instanceof AuthApiError &&
+        error.status === 403 &&
+        error.message === "Email must be verified before signing in"
+      ) {
+        router.replace(
+          `/${locale}/verify-email?email=${encodeURIComponent(input.email)}&resend=1`,
+        );
+      }
+    },
     onSuccess: async ({ token }) => {
       await authenticate(token);
       router.replace(`/${locale}/home`);
