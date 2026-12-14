@@ -24,12 +24,17 @@ type ResendVerificationResponse = {
 };
 const INITIAL_RESEND_COOLDOWN_SECONDS = 60;
 
-export function VerifyEmailForm({ initialEmail }: Readonly<{ initialEmail: string }>) {
+export function VerifyEmailForm({
+  initialEmail,
+  allowImmediateResend = false,
+}: Readonly<{ initialEmail: string; allowImmediateResend?: boolean }>) {
   const t = useTranslations("Auth");
   const locale = useLocale();
   const router = useRouter();
   const { authenticate } = useAuth();
-  const [secondsLeft, setSecondsLeft] = useState(INITIAL_RESEND_COOLDOWN_SECONDS);
+  const [secondsLeft, setSecondsLeft] = useState(
+    allowImmediateResend ? 0 : INITIAL_RESEND_COOLDOWN_SECONDS,
+  );
   const schema = useMemo(
     () =>
       z.object({
@@ -94,6 +99,11 @@ export function VerifyEmailForm({ initialEmail }: Readonly<{ initialEmail: strin
                   : null
             }
           />
+          {resend.isSuccess ? (
+            <p role="status" className="text-sm text-on-surface-variant">
+              {t("resendCheckInbox")}
+            </p>
+          ) : null}
           <FormField
             label={t("email")}
             type="email"

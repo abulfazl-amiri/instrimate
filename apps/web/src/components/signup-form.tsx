@@ -15,7 +15,7 @@ import {
   RedirectAuthenticated,
   SubmitButton,
 } from "@/components/auth-ui";
-import { authRequest } from "@/lib/auth-api";
+import { AuthApiError, authRequest } from "@/lib/auth-api";
 
 type SignupInput = { name: string; email: string; password: string };
 
@@ -50,6 +50,11 @@ export function SignupForm({ initialEmail = "" }: Readonly<{ initialEmail?: stri
       router.push(`/${locale}/verify-email?email=${encodeURIComponent(input.email)}`);
     },
   });
+  const recoveryEmail =
+    signup.error instanceof AuthApiError &&
+    (signup.error.status === 409 || signup.error.status >= 500)
+      ? signup.variables?.email
+      : undefined;
 
   return (
     <>
@@ -71,6 +76,17 @@ export function SignupForm({ initialEmail = "" }: Readonly<{ initialEmail?: stri
       >
         <form className="space-y-4" onSubmit={handleSubmit((input) => signup.mutate(input))}>
           <FormError message={signup.error instanceof Error ? signup.error.message : null} />
+          {recoveryEmail ? (
+            <p className="text-sm text-on-surface-variant">
+              {t("signupRecoveryHint")}{" "}
+              <Link
+                className="font-medium text-secondary underline hover:text-on-secondary-fixed-variant"
+                href={`/${locale}/verify-email?email=${encodeURIComponent(recoveryEmail)}&resend=1`}
+              >
+                {t("continueVerification")}
+              </Link>
+            </p>
+          ) : null}
           <FormField
             label={t("name")}
             autoComplete="name"
